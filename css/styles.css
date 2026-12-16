@@ -1,0 +1,22 @@
+@layer theme, base, base-propia, componentes, animaciones, components, utilities;
+
+@layer base-propia {
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: hidden;
+  }
+}
+
+@layer componentes {
+}
+
+@layer animaciones {
+}
