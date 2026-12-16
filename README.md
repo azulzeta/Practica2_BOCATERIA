@@ -263,5 +263,23 @@ if (reducirMovimiento) intro.progress(1);   // directos al final
 
 
 
+Concepto; bocateria de barrio desde 1960 que busca una sensacion de comunidad en el local; un sitio donde reunirse, disfrutar de la comida y de la gente del barrio de toda la vida. La web, seguira una estetica tipica de bar español, pero con un estilo moderno. La web, que tiene que seguir los parametros de scroll del brifieng, tendra varios puntos interactivos.
+
+Estara estructurado en 2 html (index.html e info.html).
+
+En el index aparecera la mayor parte de la informacion de la bocateria. 
+- Barra central de menu en la parte superior.
+- Pantalla de inicio con el logo del local.
+- Texto de inicio que introduce lo que es el local + bocata en formato 3d.
+- Carta del local; scroll horizontal mostrando 6 bocatas.
+- Galería de fotos que gente sube al local.
+- Juego interactivo de pintar tu propia servilleta para ganar premios.
+- Foto del local. Al clickarla te lleva al otro html (info.html).
+
+En el info.html aparecera el resto de la informacion.
+- Historia de como se creo la bocateria
+- Ubicacion de la bocateria.
+- Horario de la bocateria.
+- Reserva tu bocata.
 
 
