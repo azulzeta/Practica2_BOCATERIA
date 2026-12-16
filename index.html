@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="overscroll-y-none">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>MUCHA MANCHA</title>
-  <link rel="icon" type="image/png" href="media/img/logo-favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="media/img/logo-favicon2.png">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/oit4vkh.css">
   <link rel="stylesheet" href="css/styles.css">
 
@@ -20,36 +20,16 @@
       --color-gris: #BDBCBA;
       --color-blanco: #FFFFFF;
       --color-negro: #000000;
+
       --font-titulo: "cc-matinee-idol", sans-serif;
       --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+
       --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
 
       --breakpoint-*: initial;
       --breakpoint-sm: 393px;
       --breakpoint-md: 1024px;
       --breakpoint-lg: 1440px;
-    }
-
-    /* En responsive el fondo conserva tamaño grande, cubre el alto de la pantalla y recorta los laterales con un ajuste mínimo */
-    #fondo-servilleta {
-      background-image: url('media/img/servilleta-fondo.png');
-      background-position: center top;
-      background-repeat: repeat-y;
-      background-size: max(100vw, clamp(1000px, 145svh, 1440px)) auto;
-    }
-
-    /* Visor 3D centrado a pantalla completa sin avisos ni iconos de gesto */
-    model-viewer.bocadillo-fullscreen {
-      width: 100%;
-      height: 100svh;
-      background-color: transparent;
-      --poster-color: transparent;
-      --interaction-prompt-display: none;
-    }
-
-    model-viewer.bocadillo-fullscreen #ar-prompt,
-    model-viewer.bocadillo-fullscreen [slot="ar-button"] {
-      display: none !important;
     }
   </style>
 
@@ -60,83 +40,176 @@
   <script defer src="js/main.js"></script>
 </head>
 
-<body class="relative min-h-screen bg-blanco font-texto text-negro antialiased">
-  <div id="fondo-servilleta" aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 min-h-full will-change-transform"></div>
+<body class="relative min-h-screen overscroll-y-none bg-blanco font-texto text-negro antialiased">
 
-  <header class="fixed inset-x-0 top-0 z-50 px-margen pt-3 md:pt-5">
-    <div class="relative flex items-center justify-between">
+  <div
+    id="fondo-servilleta"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 -z-10 bg-[url('media/img/servilleta-fondo.png')] bg-top bg-repeat-y bg-size-[max(100vw,clamp(1000px,145svh,1440px))_auto]">
+  </div>
 
-      <!-- Logo pequeño en el lado izquierdo -->
-      <a href="#inicio" aria-label="Volver al inicio" class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
-        <img src="media/img/logo-favicon.png" alt="Logo Mucha Mancha" class="h-10 w-auto object-contain md:h-11">
+  <header
+    id="cabecera"
+    data-scrolling="false"
+    class="fixed inset-x-0 top-0 z-50 isolate px-margen pt-3 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:z-0 after:bg-negro/1 after:opacity-0 after:transition-opacity after:duration-300 data-[scrolling=true]:after:opacity-100 md:pt-5 md:after:-bottom-5">
+
+    <div class="relative z-10 flex items-center justify-between">
+
+      <a
+        href="#inicio"
+        aria-label="Volver al inicio"
+        class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
+        <img
+          src="media/img/logo-favicon2.png"
+          alt="Logo Mucha Mancha"
+          class="h-10 w-auto object-contain md:h-11">
       </a>
 
-      <!-- Navegación: rectángulos en fila desde 1024px (md+), y menú persiana por debajo de 1024px -->
       <nav aria-label="Principal" class="flex items-center md:mx-auto">
-        <!-- Persiana blanca que baja suavemente desde arriba en < 1024px, fila centrada desde 1024px (md+) -->
-        <div id="enlaces-menu" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-10 flex h-dvh -translate-y-full flex-col justify-start overflow-y-auto bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] md:pointer-events-auto md:static md:z-auto md:flex md:h-auto md:w-auto md:translate-y-0 md:flex-row md:items-center md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:transition-none">
+
+        <div
+          id="enlaces-menu"
+          class="pointer-events-none fixed inset-x-0 top-0 z-10 flex h-dvh -translate-y-full flex-col justify-start overflow-y-auto bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] md:pointer-events-auto md:static md:z-auto md:flex md:h-auto md:w-auto md:translate-y-0 md:flex-row md:items-center md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:transition-none">
+
           <ul class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
+
             <li class="w-full md:w-auto">
-              <a href="#carta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Carta</a>
+              <a
+                href="#carta"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Carta
+              </a>
             </li>
+
             <li class="w-full md:w-auto">
-              <a href="#galeria" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Galería</a>
+              <a
+                href="#galeria"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Galería
+              </a>
             </li>
+
             <li class="w-full md:w-auto">
-              <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Servilletas</a>
+              <a
+                href="#servilleta"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Servilletas
+              </a>
             </li>
+
             <li class="w-full md:w-auto">
-              <a href="info.html" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
+              <a
+                href="info.html"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Información
+              </a>
             </li>
+
           </ul>
         </div>
 
-        <!-- Botón circular a la derecha por debajo de 1024px: 3 rayas -> cruz -->
-        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="enlaces-menu" aria-label="Abrir menú" class="relative z-20 flex size-10 shrink-0 items-center justify-center rounded-full bg-negro text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon md:hidden">
-          <!-- Icono 3 rayas (hamburguesa) -->
-          <svg id="icono-menu-abrir" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="size-5">
+        <button
+          id="boton-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="enlaces-menu"
+          aria-label="Abrir menú"
+          class="relative z-20 flex size-10 shrink-0 items-center justify-center rounded-full bg-negro text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon md:hidden">
+
+          <svg
+            id="icono-menu-abrir"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="size-5">
             <path d="M4 7h16" />
             <path d="M4 12h16" />
             <path d="M4 17h16" />
           </svg>
-          <!-- Icono cruz (cerrar) -->
-          <svg id="icono-menu-cerrar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="hidden size-5">
+
+          <svg
+            id="icono-menu-cerrar"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="hidden size-5">
             <path d="M6 6l12 12" />
             <path d="M18 6L6 18" />
           </svg>
+
         </button>
       </nav>
-
     </div>
   </header>
 
   <main>
-    <section id="inicio" class="flex min-h-svh items-start justify-center px-margen pt-28 md:items-center md:pt-20">
+
+    <section
+      id="inicio"
+      class="relative flex min-h-svh items-start justify-center overflow-clip px-margen pt-28 md:items-center md:pt-20">
+
       <h1 class="m-0 flex w-full justify-center">
-        <img src="media/img/logo-favicon.png" alt="Mucha Mancha, mejores bocadillos de Madrid, desde 1960" class="mx-auto block h-auto w-[clamp(16.5rem,52vw,34rem)] max-w-full opacity-99 mix-blend-multiply">
+        <span class="relative block w-[clamp(16.5rem,52vw,34rem)] max-w-full">
+
+          <img
+            src="media/img/logo-favicon2.png"
+            alt="Mucha Mancha, mejores bocadillos de Madrid, desde 1960"
+            class="mx-auto block h-auto w-full max-w-full opacity-99 mix-blend-multiply">
+
+          <img src="media/img/mancha-1.png" alt="" aria-hidden="true" data-mancha data-giro="-12" draggable="false" class="pointer-events-none absolute -left-[4%] top-[2%] w-[48%] select-none will-change-transform">
+          <img src="media/img/mancha-2.png" alt="" aria-hidden="true" data-mancha data-giro="8" draggable="false" class="pointer-events-none absolute left-[34%] top-[14%] w-[30%] select-none will-change-transform">
+          <img src="media/img/mancha-3.png" alt="" aria-hidden="true" data-mancha data-giro="-20" draggable="false" class="pointer-events-none absolute left-[28%] top-[46%] w-[26%] select-none will-change-transform">
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" data-mancha data-giro="6" draggable="false" class="pointer-events-none absolute left-[64%] top-[0%] w-[34%] select-none will-change-transform">
+          <img src="media/img/mancha-5.png" alt="" aria-hidden="true" data-mancha data-giro="-4" draggable="false" class="pointer-events-none absolute -left-[6%] top-[38%] w-[56%] select-none will-change-transform">
+          <img src="media/img/mancha-6.png" alt="" aria-hidden="true" data-mancha data-giro="16" draggable="false" class="pointer-events-none absolute left-[60%] top-[56%] w-[28%] select-none will-change-transform">
+
+        </span>
       </h1>
     </section>
 
-    <section id="presentacion" class="flex min-h-svh w-full items-center justify-center p-0">
+    <section
+      id="presentacion"
+      class="flex min-h-svh w-full items-center justify-center p-0">
+
       <model-viewer
         src="models/bocatabueno.glb"
         poster="poster.webp"
+        alt="Bocadillo de Mucha Mancha en 3D girando sobre sí mismo"
         auto-rotate
         auto-rotate-delay="0"
-        rotation-per-second="20deg"
+        rotation-per-second="15deg"
         camera-controls
         disable-zoom
+        disable-pan
         interaction-prompt="none"
-        camera-orbit="0deg 78deg auto"
-        min-camera-orbit="auto 78deg auto"
-        max-camera-orbit="auto 78deg auto"
+        camera-orbit="0deg 83deg auto"
+        min-camera-orbit="auto 73deg auto"
+        max-camera-orbit="auto 83deg auto"
         tone-mapping="neutral"
-        shadow-intensity="1"
-        class="bocadillo-fullscreen"
-      >
-        <div class="progress-bar hide" slot="progress-bar">
-          <div class="update-bar"></div>
+        exposure="0.6"
+        shadow-intensity="0.4"
+        class="h-svh w-full cursor-grab touch-pan-y bg-transparent [--poster-color:transparent] active:cursor-grabbing">
+
+        <div
+          id="carga-modelo"
+          slot="progress-bar"
+          class="absolute inset-0 flex flex-col items-center justify-center gap-4 transition-opacity duration-500">
+          <p class="animar-pulso-carga m-0 font-titulo text-3xl">
+            Cargando bocata… <span id="carga-porcentaje">0</span> %
+          </p>
+          <div class="h-3 w-56 overflow-hidden rounded-full border-2 border-negro bg-blanco">
+            <div id="carga-relleno" class="h-full w-0 bg-tomate"></div>
+          </div>
         </div>
+
       </model-viewer>
     </section>
 
@@ -144,10 +217,10 @@
     <section id="galeria" class="px-margen"></section>
     <section id="servilleta" class="px-margen"></section>
     <section id="local" class="px-margen"></section>
+
   </main>
 
-  <footer class="px-margen">
+  <footer class="px-margen"></footer>
 
-  </footer>
 </body>
 </html>

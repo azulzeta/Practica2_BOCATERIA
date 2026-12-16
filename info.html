@@ -1,28 +1,35 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="overscroll-y-none">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Información | MUCHA MANCHA</title>
-  <link rel="icon" type="image/png" href="media/img/logo-favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="media/img/logo-favicon2.png">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/oit4vkh.css">
   <link rel="stylesheet" href="css/styles.css">
-  
+
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
   <style type="text/tailwindcss">
     @theme static {
       --color-tomate: #CC3F26;
       --color-chicle: #E19FC1;
-      --color-azulon: #1E25F1;
-      --color-ceniza: #BDBCBA;
+      --color-azulon: #312783;
+      --color-gris: #BDBCBA;
       --color-blanco: #FFFFFF;
       --color-negro: #000000;
+
       --font-titulo: "cc-matinee-idol", sans-serif;
       --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+
       --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
+
+      --breakpoint-*: initial;
+      --breakpoint-sm: 393px;
+      --breakpoint-md: 1024px;
+      --breakpoint-lg: 1440px;
     }
   </style>
 
@@ -32,24 +39,125 @@
   <script defer src="js/main.js"></script>
 </head>
 
-<body class="min-h-screen bg-blanco font-texto text-negro antialiased">
-  <div id="fondo-servilleta" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-screen bg-[url('media/img/servilleta-fondo.png')] bg-size-[100%_auto] bg-top bg-repeat-y will-change-transform"></div>
-  <header class="px-margen">
-    <nav>
-        
-    </nav>
+<body class="relative min-h-screen overscroll-y-none bg-blanco font-texto text-negro antialiased">
+
+  <div
+    id="fondo-servilleta"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 -z-10 bg-[url('media/img/servilleta-fondo.png')] bg-top bg-repeat-y bg-size-[max(100vw,clamp(1000px,145svh,1440px))_auto]">
+  </div>
+
+  <header
+    id="cabecera"
+    data-scrolling="false"
+    class="fixed inset-x-0 top-0 z-50 isolate px-margen pt-3 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:z-0 after:bg-negro/1 after:opacity-0 after:transition-opacity after:duration-300 data-[scrolling=true]:after:opacity-100 md:pt-5 md:after:-bottom-5">
+
+    <div class="relative z-10 flex items-center justify-between">
+
+      <a
+        href="index.html"
+        aria-label="Volver al inicio"
+        class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
+        <img
+          src="media/img/logo-favicon2.png"
+          alt="Logo Mucha Mancha"
+          class="h-10 w-auto object-contain md:h-11">
+      </a>
+
+      <nav aria-label="Principal" class="flex items-center md:mx-auto">
+
+        <div
+          id="enlaces-menu"
+          class="pointer-events-none fixed inset-x-0 top-0 z-10 flex h-dvh -translate-y-full flex-col justify-start overflow-y-auto bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] md:pointer-events-auto md:static md:z-auto md:flex md:h-auto md:w-auto md:translate-y-0 md:flex-row md:items-center md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:transition-none">
+
+          <ul class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
+
+            <li class="w-full md:w-auto">
+              <a
+                href="index.html#carta"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Carta
+              </a>
+            </li>
+
+            <li class="w-full md:w-auto">
+              <a
+                href="index.html#galeria"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Galería
+              </a>
+            </li>
+
+            <li class="w-full md:w-auto">
+              <a
+                href="index.html#servilleta"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Servilletas
+              </a>
+            </li>
+
+            <li class="w-full md:w-auto">
+              <a
+                href="info.html"
+                aria-current="page"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Información
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+        <button
+          id="boton-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="enlaces-menu"
+          aria-label="Abrir menú"
+          class="relative z-20 flex size-10 shrink-0 items-center justify-center rounded-full bg-negro text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon md:hidden">
+
+          <svg
+            id="icono-menu-abrir"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="size-5">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+
+          <svg
+            id="icono-menu-cerrar"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="hidden size-5">
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+          </svg>
+
+        </button>
+      </nav>
+    </div>
   </header>
 
   <main>
-    <section id="historia" class="px-margen"></section>
+    <section id="historia" class="px-margen pt-28 md:pt-32"></section>
     <section id="ubicacion" class="px-margen"></section>
     <section id="horario" class="px-margen"></section>
     <section id="reserva" class="px-margen"></section>
   </main>
 
-  <footer class="px-margen">
+  <footer class="px-margen"></footer>
 
-  </footer>
 </body>
-
 </html>

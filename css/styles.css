@@ -10,6 +10,10 @@
     scroll-behavior: auto !important;
   }
 
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
   .lenis.lenis-stopped {
     overflow: hidden;
   }
@@ -19,9 +23,23 @@
 }
 
 @layer animaciones {
-}
+  @keyframes pulso-carga {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.4;
+    }
+  }
 
-html,
-body {
-  overscroll-behavior-y: none;
+  .animar-pulso-carga {
+    animation: pulso-carga 1.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animar-pulso-carga {
+      animation: none;
+    }
+  }
 }
