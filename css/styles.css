@@ -20,3 +20,8 @@
 
 @layer animaciones {
 }
+
+html,
+body {
+  overscroll-behavior-y: none;
+}
