@@ -29,6 +29,14 @@
       --breakpoint-md: 1024px;
       --breakpoint-lg: 1440px;
     }
+
+    /* En responsive el fondo conserva tamaño grande, cubre el alto de la pantalla y recorta los laterales con un ajuste mínimo */
+    #fondo-servilleta {
+      background-image: url('media/img/servilleta-fondo.png');
+      background-position: center top;
+      background-repeat: repeat-y;
+      background-size: max(100vw, clamp(1000px, 145svh, 1440px)) auto;
+    }
   </style>
 
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
@@ -39,58 +47,59 @@
 </head>
 
 <body class="min-h-screen bg-blanco font-texto text-negro antialiased">
-  <div id="fondo-servilleta" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-screen bg-[url('media/img/servilleta-fondo.png')] bg-size-[100%_auto] bg-top bg-repeat-y will-change-transform"></div>
+  <div id="fondo-servilleta" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-svh will-change-transform"></div>
 
-  <header class="fixed inset-x-0 top-0 z-50 px-margen pt-3 lg:pt-5">
-  <div class="relative flex items-center justify-between">
+  <header class="fixed inset-x-0 top-0 z-50 px-margen pt-3 md:pt-5">
+    <div class="relative flex items-center justify-between">
 
-    <!-- Logo pequeño en el lado izquierdo -->
-    <a href="#inicio" aria-label="Volver al inicio" class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
-      <img src="media/img/logo-favicon.png" alt="Logo Mucha Mancha" class="h-10 w-auto object-contain lg:h-11">
-    </a>
+      <!-- Logo pequeño en el lado izquierdo -->
+      <a href="#inicio" aria-label="Volver al inicio" class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
+        <img src="media/img/logo-favicon.png" alt="Logo Mucha Mancha" class="h-10 w-auto object-contain md:h-11">
+      </a>
 
-    <!-- Navegación: rectángulos en fila en lg+, y menú que sube suavemente desde abajo en < lg -->
-    <nav aria-label="Principal" class="flex items-center lg:mx-auto">
-      <!-- Overlay blanco: sube suavemente desde abajo en < lg, fila centrada en lg+ -->
-      <div id="enlaces-menu" aria-hidden="true" class="pointer-events-none fixed inset-0 z-10 flex translate-y-8 flex-col justify-start bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] lg:pointer-events-auto lg:static lg:z-auto lg:flex lg:w-auto lg:translate-y-0 lg:flex-row lg:items-center lg:bg-transparent lg:p-0 lg:opacity-100">
-        <ul class="flex w-full flex-col gap-3 lg:w-auto lg:flex-row lg:items-center lg:gap-4">
-          <li class="w-full lg:w-auto">
-            <a href="#carta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-blanco transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro lg:h-11 lg:w-48 lg:justify-center lg:px-4">Carta</a>
-          </li>
-          <li class="w-full lg:w-auto">
-            <a href="#galeria" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro lg:h-11 lg:w-48 lg:justify-center lg:px-4">Galería</a>
-          </li>
-          <li class="w-full lg:w-auto">
-            <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro lg:h-11 lg:w-48 lg:justify-center lg:px-4">Servilletas</a>
-          </li>
-          <li class="w-full lg:w-auto">
-            <a href="info.html" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-blanco transition hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro lg:h-11 lg:w-48 lg:justify-center lg:px-4">Información</a>
-          </li>
-        </ul>
-      </div>
+      <!-- Navegación: rectángulos en fila desde 1024px (md+), y menú persiana por debajo de 1024px -->
+      <nav aria-label="Principal" class="flex items-center md:mx-auto">
+        <!-- Persiana blanca que baja suavemente desde arriba en < 1024px, fila centrada desde 1024px (md+) -->
+        <div id="enlaces-menu" aria-hidden="true" class="pointer-events-none fixed inset-x-0 top-0 z-10 flex h-dvh -translate-y-full flex-col justify-start overflow-y-auto bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] md:pointer-events-auto md:static md:z-auto md:flex md:h-auto md:w-auto md:translate-y-0 md:flex-row md:items-center md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:transition-none">
+          <ul class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
+            <li class="w-full md:w-auto">
+              <a href="#carta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Carta</a>
+            </li>
+            <li class="w-full md:w-auto">
+              <a href="#galeria" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Galería</a>
+            </li>
+            <li class="w-full md:w-auto">
+              <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Servilletas</a>
+            </li>
+            <li class="w-full md:w-auto">
+              <a href="info.html" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
+            </li>
+          </ul>
+        </div>
 
-      <!-- Botón circular a la derecha en responsive (< lg): 3 rayas -> cruz -->
-      <button id="boton-menu" type="button" aria-expanded="false" aria-controls="enlaces-menu" aria-label="Abrir menú" class="relative z-20 flex size-10 shrink-0 items-center justify-center rounded-full bg-negro text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon lg:hidden">
-        <!-- Icono 3 rayas (hamburguesa) -->
-        <svg id="icono-menu-abrir" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="size-5">
-          <path d="M4 7h16" />
-          <path d="M4 12h16" />
-          <path d="M4 17h16" />
-        </svg>
-        <!-- Icono cruz (cerrar) -->
-        <svg id="icono-menu-cerrar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="hidden size-5">
-          <path d="M6 6l12 12" />
-          <path d="M18 6L6 18" />
-        </svg>
-      </button>
-    </nav>
+        <!-- Botón circular a la derecha por debajo de 1024px: 3 rayas -> cruz -->
+        <button id="boton-menu" type="button" aria-expanded="false" aria-controls="enlaces-menu" aria-label="Abrir menú" class="relative z-20 flex size-10 shrink-0 items-center justify-center rounded-full bg-negro text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon md:hidden">
+          <!-- Icono 3 rayas (hamburguesa) -->
+          <svg id="icono-menu-abrir" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="size-5">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+          <!-- Icono cruz (cerrar) -->
+          <svg id="icono-menu-cerrar" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" class="hidden size-5">
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+          </svg>
+        </button>
+      </nav>
 
-  </div>
-</header>
+    </div>
+  </header>
+
   <main>
-    <section id="inicio" class="flex min-h-svh items-center justify-center px-margen pt-20">
-      <h1 class="m-0">
-        <img src="media/img/logo-favicon.png" alt="Mucha Mancha, mejores bocadillos de Madrid, desde 1960" class="h-auto w-3/5 max-w-sm md:w-full md:max-w-md lg:max-w-lg">
+    <section id="inicio" class="flex min-h-svh items-start justify-center px-margen pt-28 md:items-center md:pt-20">
+      <h1 class="m-0 flex w-full justify-center">
+        <img src="media/img/logo-favicon.png" alt="Mucha Mancha, mejores bocadillos de Madrid, desde 1960" class="mx-auto block h-auto w-[clamp(16.5rem,52vw,34rem)] max-w-full opacity-99 mix-blend-multiply">
       </h1>
     </section>
     <section id="presentacion" class="px-margen"></section>
