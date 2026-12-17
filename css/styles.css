@@ -37,3 +37,40 @@
 
 @layer animaciones {
 }
+
+/* Transición de los botones del menú */
+#cabecera .enlace-menu {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* CAMBIO DE COLORES SOLO EN DESKTOP */
+@media (min-width: 1024px) {
+
+  /* Todos los botones con fondo blanco */
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#carta"],
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#galeria"],
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#servilleta"],
+  #cabecera[data-carta="true"] #enlaces-menu a[href="info.html"] {
+    background-color: #FFFFFF;
+  }
+
+  /* CARTA — ROSA */
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#carta"] {
+    color: #E19FC1;
+  }
+
+  /* GALERÍA — AZUL */
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#galeria"] {
+    color: #312783;
+  }
+
+  /* SERVILLETAS — ROJO */
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#servilleta"] {
+    color: #CC3F26;
+  }
+
+  /* INFORMACIÓN — NEGRO */
+  #cabecera[data-carta="true"] #enlaces-menu a[href="info.html"] {
+    color: #000000;
+  }
+}

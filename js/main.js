@@ -15,6 +15,8 @@ const marquesinaPista = document.getElementById("marquesina-pista");
 const titulo1960 = document.getElementById("titulo-1960");
 const textoHistoria = document.getElementById("texto-historia");
 const textoHistoriaOriginal = textoHistoria ? textoHistoria.textContent.trim().replace(/\s+/g, " ") : "";
+const seccionCarta = document.getElementById("carta");
+const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
@@ -462,6 +464,46 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     });
   }
 
+  
+if (seccionCarta && tarjetasCarta.length > 1) {
+  gsap.set(tarjetasCarta.slice(1), { xPercent: 100 });
+
+  const timelineCarta = gsap.timeline({
+    scrollTrigger: {
+      trigger: seccionCarta,
+      start: "top top",
+      end: () => `+=${(tarjetasCarta.length - 1) * 100}%`,
+      pin: true,
+      scrub: 0.6,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+
+      // Cambiar colores al entrar y salir de CARTA
+      onToggle: (self) => {
+        if (cabecera) {
+          cabecera.dataset.carta = String(self.isActive);
+        }
+      },
+
+      // Sincronizar estado al actualizar ScrollTrigger
+      onRefresh: (self) => {
+        if (cabecera) {
+          cabecera.dataset.carta = String(self.isActive);
+        }
+      },
+    },
+  });
+
+  tarjetasCarta.slice(1).forEach((tarjeta) => {
+    timelineCarta.to(tarjeta, {
+      xPercent: 0,
+      duration: 1,
+      ease: "none",
+    });
+  });
+}
+
+
   actualizarProgresoScroll();
 
   return () => {
@@ -493,6 +535,10 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
 
   if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
   if (textoHistoria && textoHistoriaOriginal) textoHistoria.textContent = textoHistoriaOriginal;
+
+  if (tarjetasCarta.length > 1) {
+    gsap.set(tarjetasCarta.slice(1), { xPercent: 0 });
+  }
 
   actualizarProgresoScroll();
 });
