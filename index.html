@@ -251,7 +251,7 @@
 
           <p
             id="texto-historia"
-            class="m-0 min-w-0 flex-1 pt-14 font-texto text-justify text-xs leading-relaxed font-normal text-negro max-[600px]:w-full max-[600px]:pt-1 max-[600px]:text-xs md:mt-[clamp(3.75rem,6.5vw,5.5rem)] md:pt-0 md:text-[clamp(0.8125rem,0.95vw,0.95rem)]">
+            class="m-0 min-w-0 flex-1 pt-14 font-texto text-justify text-sm leading-relaxed font-normal text-negro max-[600px]:w-full max-[600px]:pt-1 max-[600px]:text-sm md:mt-[clamp(3.75rem,6.5vw,5.5rem)] md:pt-0 md:text-[clamp(0.95rem,1.15vw,1.15rem)]">
             Desde 1960 servimos los bocadillos más generosos de Madrid, con pan recién horneado, ingredientes de primera y recetas de toda la vida en nuestra barra. Entre charlas de barrio y servilletas llenas de salsa, aquí vienes a disfrutar sin miedo a mancharte.
           </p>
         </div>
@@ -268,77 +268,212 @@
         id="carta-escenario"
         class="relative flex h-svh w-full items-center justify-center overflow-hidden">
 
-        
+        <article
+          class="carta-tarjeta absolute inset-0 z-10 flex h-full w-full items-center justify-center overflow-hidden bg-gris will-change-transform">
 
-      <article
-        class="carta-tarjeta absolute inset-0 z-10 flex h-full w-full items-center justify-center overflow-hidden bg-gris will-change-transform">
+          <div class="flex w-full max-w-[1200px] flex-col items-center justify-center px-3 md:flex-row md:px-8">
 
-        <div class="flex w-full max-w-[1200px] flex-col items-center justify-center px-3 md:flex-row md:px-8">
+            <!-- LOGO MUCHO MENÚ -->
+            <img
+              src="media/img/titulo-2.png"
+              alt="Mucho Menú"
+              draggable="false"
+              class="relative z-20 block h-auto w-[clamp(19rem,92vw,32rem)] max-w-full shrink-0 object-contain md:w-[clamp(27rem,52vw,38rem)]">
 
-          <!-- LOGO MUCHO MENÚ -->
-          <img
-            src="media/img/titulo-2.png"
-            alt="Mucho Menú"
-            draggable="false"
-            class="relative z-20 block h-auto w-[clamp(19rem,92vw,32rem)] max-w-full shrink-0 object-contain md:w-[clamp(27rem,52vw,38rem)]"
-          >
+            <!-- RECTÁNGULO CON TEXTO -->
+            <div
+              class="relative z-10 -mt-12 flex min-h-[10rem] w-[72%] max-w-[19rem] translate-x-[5vw] items-end justify-center rounded-[1.5rem] border-[3px] border-azulon bg-[#D9D9D9] px-5 pb-5 pt-4 text-center md:-ml-[8rem] md:mt-[7rem] md:min-h-[9rem] md:w-[clamp(24rem,43vw,32rem)] md:max-w-none md:translate-x-0 md:items-center md:rounded-[2rem] md:border-[4px] md:px-10 md:py-6">
 
-          <!-- RECTÁNGULO CON TEXTO -->
-          <div
-            class="relative z-10 -mt-12 flex min-h-[10rem] w-[72%] max-w-[19rem] translate-x-[5vw] items-end justify-center rounded-[1.5rem] border-[3px] border-azulon bg-[#D9D9D9] px-5 pb-5 pt-4 text-center md:-ml-[8rem] md:mt-[7rem] md:min-h-[9rem] md:w-[clamp(24rem,43vw,32rem)] md:max-w-none md:translate-x-0 md:items-center md:rounded-[2rem] md:border-[4px] md:px-10 md:py-6">
+              <p class="m-0 font-texto text-[clamp(0.9rem,1.5vw,1.2rem)] font-medium uppercase leading-tight text-negro">
+                ¡Descubre nuestros bocatas!
+              </p>
 
-            <p class="m-0 font-texto text-[clamp(0.9rem,1.5vw,1.2rem)] font-medium uppercase leading-tight text-negro">
-              ¡Descubre nuestros bocatas!
-            </p>
+            </div>
 
           </div>
 
-        </div>
-
-      </article>
-
-
-
-        <article
-          class="carta-tarjeta absolute inset-0 z-20 flex h-full w-full bg-azulon will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
         </article>
 
+        <!-- Tarjeta 1 (azulon) -->
         <article
-          class="carta-tarjeta absolute inset-0 z-30 flex h-full w-full bg-chicle will-change-transform">
+          class="carta-tarjeta absolute inset-0 z-20 flex h-full w-full overflow-hidden bg-azulon will-change-transform">
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-tomate bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de jamón y queso:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan</li>
+                <li>Jamón</li>
+                <li>Queso</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-1.png"
+              alt="Bocadillo 1"
+              draggable="false"
+              class="pointer-events-none absolute top-[14%] right-[4%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none -rotate-4 select-none object-contain md:top-[8%] md:right-[10%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
         </article>
 
+        <!-- Tarjeta 2 (chicle) -->
         <article
-          class="carta-tarjeta absolute inset-0 z-40 flex h-full w-full bg-tomate will-change-transform">
+          class="carta-tarjeta absolute inset-0 z-30 flex h-full w-full overflow-hidden bg-chicle will-change-transform">
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-azulon bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de calamares y alioli:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan crujiente</li>
+                <li>Calamares</li>
+                <li>Alioli suave</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-2.png"
+              alt="Bocadillo 2"
+              draggable="false"
+              class="pointer-events-none absolute top-[12%] right-[6%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none rotate-5 select-none object-contain md:top-[6%] md:right-[12%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
         </article>
 
+        <!-- Tarjeta 3 (tomate) -->
         <article
-          class="carta-tarjeta absolute inset-0 z-50 flex h-full w-full bg-azulon will-change-transform">
+          class="carta-tarjeta absolute inset-0 z-40 flex h-full w-full overflow-hidden bg-tomate will-change-transform">
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-negro bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de pollo, salsa y cebolla:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan de barra</li>
+                <li>Pollo desmigado</li>
+                <li>Salsa de la casa</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-3.png"
+              alt="Bocadillo 3"
+              draggable="false"
+              class="pointer-events-none absolute top-[15%] right-[2%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none -rotate-6 select-none object-contain md:top-[9%] md:right-[9%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
         </article>
 
+        <!-- Tarjeta 4 (azulon) -->
         <article
-          class="carta-tarjeta absolute inset-0 z-60 flex h-full w-full bg-chicle will-change-transform">
+          class="carta-tarjeta absolute inset-0 z-50 flex h-full w-full overflow-hidden bg-azulon will-change-transform">
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-chicle bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de lomo y pimientos:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan candeal</li>
+                <li>Lomo a la plancha</li>
+                <li>Pimientos asados</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-4.png"
+              alt="Bocadillo 4"
+              draggable="false"
+              class="pointer-events-none absolute top-[11%] right-[5%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none rotate-4 select-none object-contain md:top-[5%] md:right-[11%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
         </article>
 
+        <!-- Tarjeta 5 (chicle) -->
         <article
-          class="carta-tarjeta absolute inset-0 z-70 flex h-full w-full bg-tomate will-change-transform">
+          class="carta-tarjeta absolute inset-0 z-60 flex h-full w-full overflow-hidden bg-chicle will-change-transform">
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-tomate bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de tortilla y chorizo:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan de pueblo</li>
+                <li>Tortilla jugosa</li>
+                <li>Chorizo curado</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-5.png"
+              alt="Bocadillo 5"
+              draggable="false"
+              class="pointer-events-none absolute top-[14%] right-[3%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none -rotate-5 select-none object-contain md:top-[8%] md:right-[10%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
         </article>
 
+        <!-- Tarjeta 6 (tomate) -->
         <article
-          class="carta-tarjeta absolute inset-0 z-80 flex h-full w-full bg-azulon will-change-transform">
+          class="carta-tarjeta absolute inset-0 z-70 flex h-full w-full overflow-hidden bg-tomate will-change-transform">
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
-          <div class="flex flex-1 items-center justify-center p-margen"></div>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-chicle bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de bravas y costilla:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan tostado</li>
+                <li>Costilla deshuesada</li>
+                <li>Salsa brava</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-6.png"
+              alt="Bocadillo 6"
+              draggable="false"
+              class="pointer-events-none absolute top-[12%] right-[6%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none rotate-6 select-none object-contain md:top-[7%] md:right-[13%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
+        </article>
+
+        <!-- Tarjeta 7 (azulon) -->
+        <article
+          class="carta-tarjeta absolute inset-0 z-80 flex h-full w-full overflow-hidden bg-azulon will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+
+          <div class="relative flex-1 overflow-hidden">
+            <div
+              class="relative z-20 ml-4 mt-24 w-[clamp(11.5rem,46vw,18.5rem)] rounded-[1.4rem] border-[3px] border-tomate bg-[#D9D9D9]/90 p-5 text-negro sm:ml-6 md:ml-8 md:mt-28 md:rounded-[1.8rem] md:border-[4px] md:p-7">
+              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">
+                Bocata de queso curado y membrillo:
+              </p>
+              <ul class="mt-2.5 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
+                <li>Pan de cristal</li>
+                <li>Queso manchego</li>
+                <li>Membrillo</li>
+              </ul>
+            </div>
+
+            <img
+              src="media/img/bocadillo-7.png"
+              alt="Bocadillo 7"
+              draggable="false"
+              class="pointer-events-none absolute top-[13%] right-[4%] z-10 h-auto w-[clamp(24rem,98vw,46rem)] max-w-none -rotate-3 select-none object-contain md:top-[8%] md:right-[10%] md:w-[clamp(38rem,62vw,60rem)]">
+          </div>
         </article>
 
       </div>
