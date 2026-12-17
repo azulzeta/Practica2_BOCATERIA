@@ -1,6 +1,19 @@
 @layer theme, base, base-propia, componentes, animaciones, components, utilities;
 
 @layer base-propia {
+  html,
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
   html.lenis,
   html.lenis body {
     height: auto;
@@ -23,23 +36,4 @@
 }
 
 @layer animaciones {
-  @keyframes pulso-carga {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.4;
-    }
-  }
-
-  .animar-pulso-carga {
-    animation: pulso-carga 1.2s ease-in-out infinite;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .animar-pulso-carga {
-      animation: none;
-    }
-  }
 }

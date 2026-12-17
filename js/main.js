@@ -2,13 +2,17 @@ gsap.registerPlugin(ScrollTrigger);
 
 const cabecera = document.getElementById("cabecera");
 const fondo = document.getElementById("fondo-servilleta");
+const barraProgresoRelleno = document.getElementById("barra-progreso-relleno");
 const botonMenu = document.getElementById("boton-menu");
 const iconoAbrir = document.getElementById("icono-menu-abrir");
 const iconoCerrar = document.getElementById("icono-menu-cerrar");
 const enlacesMenu = document.getElementById("enlaces-menu");
 const itemsMenu = document.querySelectorAll(".enlace-menu");
 const manchas = gsap.utils.toArray("[data-mancha]");
-const visor = document.querySelector("model-viewer");
+
+const setProgresoX = barraProgresoRelleno
+  ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
+  : null;
 
 manchas.forEach((mancha) => {
   const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
@@ -105,32 +109,27 @@ if (cabecera) {
   actualizarCabecera();
 }
 
-if (visor) {
-  const carga = document.getElementById("carga-modelo");
-  const porcentaje = document.getElementById("carga-porcentaje");
-  const relleno = document.getElementById("carga-relleno");
-
-  visor.addEventListener("progress", (evento) => {
-    const valor = evento.detail.totalProgress;
-    porcentaje.textContent = String(Math.round(valor * 100));
-    relleno.style.width = `${valor * 100}%`;
-  });
-
-  visor.addEventListener("load", () => {
-    carga.classList.add("opacity-0", "pointer-events-none");
-  });
-
-  visor.addEventListener("error", () => {
-    carga.querySelector("p").textContent = "No se ha podido cargar el modelo.";
-  });
-}
-
 let finAnimacionInicio = 0;
+
+const obtenerScrollActual = () => {
+  if (window.lenis && typeof window.lenis.scroll === "number") {
+    return window.lenis.scroll;
+  }
+  return window.scrollY || window.pageYOffset || document.documentElement.scrollTop || 0;
+};
+
+const actualizarProgresoScroll = (scroll = obtenerScrollActual()) => {
+  if (!setProgresoX) return;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progreso = Math.min(1, Math.max(0, scroll / maxScroll));
+  setProgresoX(progreso);
+};
 
 const moverFondo = (scroll) => {
   if (fondo) {
     fondo.style.backgroundPositionY = `${-Math.max(0, scroll - finAnimacionInicio)}px`;
   }
+  actualizarProgresoScroll(scroll);
 };
 
 ScrollTrigger.create({
@@ -140,13 +139,19 @@ ScrollTrigger.create({
   onRefresh: (self) => moverFondo(self.scroll()),
 });
 
+window.addEventListener("scroll", () => actualizarProgresoScroll(), { passive: true });
+window.addEventListener("resize", () => actualizarProgresoScroll(), { passive: true });
+
 const movimiento = gsap.matchMedia();
 
 movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   const lenis = new Lenis({ lerp: 0.1 });
   window.lenis = lenis;
 
-  lenis.on("scroll", ScrollTrigger.update);
+  lenis.on("scroll", ({ scroll }) => {
+    ScrollTrigger.update();
+    actualizarProgresoScroll(scroll);
+  });
 
   const actualizarLenis = (tiempo) => lenis.raf(tiempo * 1000);
   gsap.ticker.add(actualizarLenis);
@@ -190,6 +195,8 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     lineaTiempo.to({}, { duration: 0.6 });
   }
 
+  actualizarProgresoScroll();
+
   return () => {
     finAnimacionInicio = 0;
     gsap.ticker.remove(actualizarLenis);
@@ -204,6 +211,8 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
   manchas.forEach((mancha) => {
     gsap.set(mancha, { rotation: Number(mancha.dataset.giro) });
   });
+
+  actualizarProgresoScroll();
 });
 
 document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
@@ -224,4 +233,7 @@ document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
   });
 });
 
-window.addEventListener("load", () => ScrollTrigger.refresh());
+window.addEventListener("load", () => {
+  ScrollTrigger.refresh();
+  actualizarProgresoScroll();
+});
