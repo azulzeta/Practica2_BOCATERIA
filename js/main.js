@@ -9,6 +9,8 @@ const iconoCerrar = document.getElementById("icono-menu-cerrar");
 const enlacesMenu = document.getElementById("enlaces-menu");
 const itemsMenu = document.querySelectorAll(".enlace-menu");
 const manchas = gsap.utils.toArray("[data-mancha]");
+const seccionPresentacion = document.getElementById("presentacion");
+const marquesinaPista = document.getElementById("marquesina-pista");
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
@@ -25,7 +27,13 @@ manchas.forEach((mancha) => {
 });
 
 const BREAKPOINT_MD = 1024;
+const BREAKPOINT_LG = 1440;
 const esEscritorio = () => window.innerWidth >= BREAKPOINT_MD;
+const fotosVisiblesPorAncho = () => {
+  if (window.innerWidth >= BREAKPOINT_LG) return 6;
+  if (window.innerWidth >= BREAKPOINT_MD) return 4;
+  return 3;
+};
 
 if (botonMenu && enlacesMenu) {
   const menuAbierto = () => botonMenu.getAttribute("aria-expanded") === "true";
@@ -195,9 +203,95 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     lineaTiempo.to({}, { duration: 0.6 });
   }
 
+  let intervaloMarquesina = null;
+  let enTransicion = false;
+  let marquesinaActiva = false;
+
+  if (seccionPresentacion && marquesinaPista) {
+    const todasLasFotos = Array.from(marquesinaPista.children);
+
+    const obtenerFotosVisibles = () => todasLasFotos.slice(0, fotosVisiblesPorAncho());
+
+    gsap.set(todasLasFotos, { y: 0, opacity: 1 });
+    gsap.set(obtenerFotosVisibles(), { y: 68, opacity: 0 });
+
+    const avanzarFoto = () => {
+      if (!marquesinaActiva || enTransicion || !marquesinaPista.firstElementChild) return;
+      enTransicion = true;
+
+      const primeraFoto = marquesinaPista.firstElementChild;
+      const anchoPaso = primeraFoto.getBoundingClientRect().width;
+
+      gsap.to(marquesinaPista, {
+        x: -anchoPaso,
+        duration: 0.28,
+        ease: "power2.inOut",
+        onComplete: () => {
+          gsap.set(primeraFoto, { y: 0, opacity: 1 });
+          marquesinaPista.appendChild(primeraFoto);
+          gsap.set(marquesinaPista, { x: 0 });
+          enTransicion = false;
+        },
+      });
+    };
+
+    const iniciarBucleMarquesina = () => {
+      if (marquesinaActiva || intervaloMarquesina !== null) return;
+      marquesinaActiva = true;
+      intervaloMarquesina = window.setInterval(avanzarFoto, 2200);
+    };
+
+    const detenerBucleMarquesina = () => {
+      marquesinaActiva = false;
+      if (intervaloMarquesina !== null) {
+        window.clearInterval(intervaloMarquesina);
+        intervaloMarquesina = null;
+      }
+    };
+
+    const animarEntrada = () => {
+      const visibles = obtenerFotosVisibles();
+      gsap.killTweensOf(visibles);
+      gsap.set(visibles, { y: 68, opacity: 0 });
+      gsap.to(visibles, {
+        y: 0,
+        opacity: 1,
+        duration: 0.65,
+        stagger: 0.16,
+        ease: "power3.out",
+        onComplete: iniciarBucleMarquesina,
+      });
+    };
+
+    const animarSalida = () => {
+      detenerBucleMarquesina();
+      const visibles = obtenerFotosVisibles();
+      gsap.killTweensOf(visibles);
+      gsap.to(visibles, {
+        y: 68,
+        opacity: 0,
+        duration: 0.55,
+        stagger: { each: 0.14, from: "start" },
+        ease: "power2.in",
+      });
+    };
+
+    ScrollTrigger.create({
+      trigger: seccionPresentacion,
+      start: "top top",
+      onEnter: animarEntrada,
+      onEnterBack: animarEntrada,
+      onLeaveBack: animarSalida,
+    });
+  }
+
   actualizarProgresoScroll();
 
   return () => {
+    marquesinaActiva = false;
+    if (intervaloMarquesina !== null) {
+      window.clearInterval(intervaloMarquesina);
+    }
     finAnimacionInicio = 0;
     gsap.ticker.remove(actualizarLenis);
     lenis.destroy();
