@@ -10,11 +10,11 @@ const enlacesMenu = document.getElementById("enlaces-menu");
 const itemsMenu = document.querySelectorAll(".enlace-menu");
 const manchas = gsap.utils.toArray("[data-mancha]");
 const seccionPresentacion = document.getElementById("presentacion");
+const bloquePresentacion = document.getElementById("bloque-presentacion");
 const marquesinaPista = document.getElementById("marquesina-pista");
 const titulo1960 = document.getElementById("titulo-1960");
 const textoHistoria = document.getElementById("texto-historia");
 const textoHistoriaOriginal = textoHistoria ? textoHistoria.textContent.trim().replace(/\s+/g, " ") : "";
-const fotosOriginales = marquesinaPista ? Array.from(marquesinaPista.children) : [];
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
@@ -38,6 +38,44 @@ const fotosVisiblesPorAncho = () => {
   if (window.innerWidth >= BREAKPOINT_MD) return 4;
   return 3;
 };
+
+let secuenciaPresentacionBloqueando = false;
+
+const sincronizarEstadoScroll = () => {
+  const menuEstaAbierto = botonMenu && botonMenu.getAttribute("aria-expanded") === "true";
+  const debeBloquear = Boolean(menuEstaAbierto || secuenciaPresentacionBloqueando);
+
+  document.documentElement.classList.toggle("overflow-hidden", debeBloquear);
+  document.body.classList.toggle("overflow-hidden", debeBloquear);
+
+  if (window.lenis) {
+    if (debeBloquear) {
+      window.lenis.stop();
+    } else {
+      window.lenis.start();
+    }
+  }
+};
+
+window.addEventListener(
+  "wheel",
+  (evento) => {
+    if (secuenciaPresentacionBloqueando) {
+      evento.preventDefault();
+    }
+  },
+  { passive: false }
+);
+
+window.addEventListener(
+  "touchmove",
+  (evento) => {
+    if (secuenciaPresentacionBloqueando) {
+      evento.preventDefault();
+    }
+  },
+  { passive: false }
+);
 
 if (botonMenu && enlacesMenu) {
   const menuAbierto = () => botonMenu.getAttribute("aria-expanded") === "true";
@@ -71,17 +109,7 @@ if (botonMenu && enlacesMenu) {
     enlacesMenu.classList.toggle("pointer-events-auto", abierto);
 
     mostrarItems(escritorio || abierto, !escritorio && abierto);
-
-    document.documentElement.classList.toggle("overflow-hidden", abierto);
-    document.body.classList.toggle("overflow-hidden", abierto);
-
-    if (window.lenis) {
-      if (abierto) {
-        window.lenis.stop();
-      } else {
-        window.lenis.start();
-      }
-    }
+    sincronizarEstadoScroll();
   };
 
   establecerMenu(false);
@@ -121,7 +149,7 @@ if (cabecera) {
   actualizarCabecera();
 }
 
-const tramosFijos = new Map();
+let finAnimacionInicio = 0;
 
 const obtenerScrollActual = () => {
   if (window.lenis && typeof window.lenis.scroll === "number") {
@@ -137,19 +165,9 @@ const actualizarProgresoScroll = (scroll = obtenerScrollActual()) => {
   setProgresoX(progreso);
 };
 
-const desplazamientoFondo = (scroll) => {
-  let fijo = 0;
-
-  tramosFijos.forEach(({ inicio, fin }) => {
-    fijo += Math.min(Math.max(scroll - inicio, 0), fin - inicio);
-  });
-
-  return Math.max(0, scroll - fijo);
-};
-
 const moverFondo = (scroll) => {
   if (fondo) {
-    fondo.style.backgroundPositionY = `${-desplazamientoFondo(scroll)}px`;
+    fondo.style.backgroundPositionY = `${-Math.max(0, scroll - finAnimacionInicio)}px`;
   }
   actualizarProgresoScroll(scroll);
 };
@@ -164,20 +182,12 @@ ScrollTrigger.create({
 window.addEventListener("scroll", () => actualizarProgresoScroll(), { passive: true });
 window.addEventListener("resize", () => actualizarProgresoScroll(), { passive: true });
 
-const fijarAlturaTexto = () => {
-  if (!textoHistoria || !textoHistoriaOriginal) return;
-  const previo = textoHistoria.textContent;
-  textoHistoria.style.minHeight = "";
-  textoHistoria.textContent = textoHistoriaOriginal;
-  textoHistoria.style.minHeight = `${textoHistoria.offsetHeight}px`;
-  textoHistoria.textContent = previo;
-};
-
 const movimiento = gsap.matchMedia();
 
 movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   const lenis = new Lenis({ lerp: 0.1 });
   window.lenis = lenis;
+  sincronizarEstadoScroll();
 
   lenis.on("scroll", ({ scroll }) => {
     ScrollTrigger.update();
@@ -199,7 +209,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
         anticipatePin: 1,
         invalidateOnRefresh: true,
         onRefresh: (self) => {
-          tramosFijos.set("inicio", { inicio: self.start, fin: self.end });
+          finAnimacionInicio = self.end;
           moverFondo(self.scroll());
         },
       },
@@ -226,76 +236,59 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     lineaTiempo.to({}, { duration: 0.6 });
   }
 
-  actualizarProgresoScroll();
+  let intervaloMarquesina = null;
+  let temporizadorBloqueTexto = null;
+  let temporizadorLiberacionScroll = null;
+  let enTransicion = false;
+  let marquesinaActiva = false;
+  let secuenciaCompletada = false;
+  const estadoEscritura = { indice: 0 };
 
-  return () => {
-    tramosFijos.delete("inicio");
-    gsap.ticker.remove(actualizarLenis);
-    lenis.destroy();
-    window.lenis = null;
-  };
-});
+  if (seccionPresentacion && marquesinaPista) {
+    const obtenerFotosActuales = () => Array.from(marquesinaPista.children);
+    const obtenerFotosVisibles = () => obtenerFotosActuales().slice(0, fotosVisiblesPorAncho());
 
-movimiento.add("(prefers-reduced-motion: reduce)", () => {
-  tramosFijos.clear();
+    const obtenerOffsetHeader = () => {
+      const altoCabecera = cabecera ? cabecera.offsetHeight : 0;
+      return Math.max(96, altoCabecera + 28);
+    };
 
-  manchas.forEach((mancha) => {
-    gsap.set(mancha, { rotation: Number(mancha.dataset.giro) });
-  });
+    const fijarAlturaTexto = () => {
+      if (!textoHistoria || !textoHistoriaOriginal) return;
+      const previo = textoHistoria.textContent;
+      textoHistoria.style.minHeight = "";
+      textoHistoria.textContent = textoHistoriaOriginal;
+      textoHistoria.style.minHeight = `${textoHistoria.offsetHeight}px`;
+      textoHistoria.textContent = previo;
+    };
 
-  if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
-  if (textoHistoria && textoHistoriaOriginal) textoHistoria.textContent = textoHistoriaOriginal;
+    fijarAlturaTexto();
+    window.addEventListener("resize", fijarAlturaTexto, { passive: true });
 
-  actualizarProgresoScroll();
-});
+    gsap.set(obtenerFotosActuales(), { y: 0, opacity: 1 });
+    gsap.set(obtenerFotosVisibles(), { y: 68, opacity: 0 });
 
-const presentacion = gsap.matchMedia();
-
-presentacion.add(
-  {
-    movil: "(max-width: 1023px)",
-    ipad: "(min-width: 1024px) and (max-width: 1439px)",
-    escritorio: "(min-width: 1440px)",
-    conMovimiento: "(prefers-reduced-motion: no-preference)",
-  },
-  (contexto) => {
-    if (!contexto.conditions.conMovimiento || !seccionPresentacion || !marquesinaPista) {
-      return;
+    if (titulo1960) {
+      gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
+    }
+    if (textoHistoria) {
+      textoHistoria.textContent = "";
     }
 
-    let intervaloMarquesina = null;
-    let temporizadorTexto = null;
-    let enTransicion = false;
-    let marquesinaActiva = false;
-    let marquesinaLista = false;
-    let textoEnVista = false;
-    let textoMostrado = false;
-    const estadoEscritura = { indice: 0 };
-
-    const fotos = Array.from(marquesinaPista.children);
-    const visibles = fotos.slice(0, fotosVisiblesPorAncho());
-    const fuera = fotos.slice(fotosVisiblesPorAncho());
-
-    const limpiarTemporizadorTexto = () => {
-      if (temporizadorTexto !== null) {
-        window.clearTimeout(temporizadorTexto);
-        temporizadorTexto = null;
+    const limpiarTemporizadores = () => {
+      if (temporizadorBloqueTexto !== null) {
+        window.clearTimeout(temporizadorBloqueTexto);
+        temporizadorBloqueTexto = null;
+      }
+      if (temporizadorLiberacionScroll !== null) {
+        window.clearTimeout(temporizadorLiberacionScroll);
+        temporizadorLiberacionScroll = null;
       }
     };
 
-    const restaurarOrdenFotos = () => {
-      gsap.killTweensOf(marquesinaPista);
-      fotosOriginales.forEach((foto) => marquesinaPista.appendChild(foto));
-      gsap.set(marquesinaPista, { x: 0 });
-      enTransicion = false;
-    };
-
-    const detenerBucleMarquesina = () => {
-      marquesinaActiva = false;
-      if (intervaloMarquesina !== null) {
-        window.clearInterval(intervaloMarquesina);
-        intervaloMarquesina = null;
-      }
+    const liberarScrollSecuencia = () => {
+      secuenciaPresentacionBloqueando = false;
+      sincronizarEstadoScroll();
     };
 
     const avanzarFoto = () => {
@@ -324,15 +317,36 @@ presentacion.add(
       intervaloMarquesina = window.setInterval(avanzarFoto, 2600);
     };
 
+    const detenerBucleMarquesina = () => {
+      marquesinaActiva = false;
+      if (intervaloMarquesina !== null) {
+        window.clearInterval(intervaloMarquesina);
+        intervaloMarquesina = null;
+      }
+    };
+
     const mostrarStickerYTexto = () => {
+      if (temporizadorLiberacionScroll !== null) {
+        window.clearTimeout(temporizadorLiberacionScroll);
+        temporizadorLiberacionScroll = null;
+      }
+
       if (titulo1960) {
         gsap.killTweensOf(titulo1960);
         gsap.fromTo(
           titulo1960,
           { y: 18, rotation: -4, opacity: 0 },
-          { y: 0, rotation: -2, opacity: 1, duration: 0.28, ease: "power3.out" }
+          {
+            y: 0,
+            rotation: -2,
+            opacity: 1,
+            duration: 0.25,
+            ease: "power3.out",
+          }
         );
       }
+
+      const duracionTexto = 1.1;
 
       if (textoHistoria && textoHistoriaOriginal) {
         gsap.killTweensOf(estadoEscritura);
@@ -341,126 +355,147 @@ presentacion.add(
 
         gsap.to(estadoEscritura, {
           indice: textoHistoriaOriginal.length,
-          duration: 3.6,
+          duration: duracionTexto,
           ease: "none",
           onUpdate: () => {
-            textoHistoria.textContent = textoHistoriaOriginal.slice(0, Math.round(estadoEscritura.indice));
+            const avance = Math.min(
+              textoHistoriaOriginal.length,
+              Math.floor(estadoEscritura.indice / 4) * 4
+            );
+            textoHistoria.textContent = textoHistoriaOriginal.slice(0, avance);
+          },
+          onComplete: () => {
+            textoHistoria.textContent = textoHistoriaOriginal;
           },
         });
       }
+
+      temporizadorLiberacionScroll = window.setTimeout(() => {
+        secuenciaCompletada = true;
+        liberarScrollSecuencia();
+      }, duracionTexto * 1000 + 250);
     };
 
-    const ocultarStickerYTexto = () => {
-      limpiarTemporizadorTexto();
-      textoMostrado = false;
+    const posicionarBajoHeader = () => {
+      const objetivo = bloquePresentacion || seccionPresentacion;
+      if (!objetivo) return;
+      const rect = objetivo.getBoundingClientRect();
+      const offsetSeguridad = obtenerOffsetHeader();
+      const deltaY = rect.top - offsetSeguridad;
 
-      if (titulo1960) {
-        gsap.killTweensOf(titulo1960);
-        gsap.to(titulo1960, { y: 18, rotation: -4, opacity: 0, duration: 0.3, ease: "power2.in" });
-      }
-
-      if (textoHistoria) {
-        gsap.killTweensOf(estadoEscritura);
-        estadoEscritura.indice = 0;
-        textoHistoria.textContent = "";
-      }
-    };
-
-    const intentarMostrarTexto = () => {
-      if (textoMostrado || !marquesinaLista || !textoEnVista) return;
-      textoMostrado = true;
-      mostrarStickerYTexto();
-    };
-
-    const cambiarEstadoMarquesina = (lista) => {
-      marquesinaLista = lista;
-
-      if (lista) {
-        iniciarBucleMarquesina();
-        intentarMostrarTexto();
-      } else {
-        detenerBucleMarquesina();
-        restaurarOrdenFotos();
-        ocultarStickerYTexto();
-      }
-    };
-
-    fijarAlturaTexto();
-    window.addEventListener("resize", fijarAlturaTexto, { passive: true });
-
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => {
-        fijarAlturaTexto();
-        ScrollTrigger.refresh();
-      });
-    }
-
-    gsap.set(fotos, { y: 0, opacity: 1 });
-    gsap.set(visibles, { y: 68, opacity: 0 });
-    gsap.set(fuera, { y: 0, opacity: 1 });
-
-    if (titulo1960) {
-      gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
-    }
-    if (textoHistoria) {
-      textoHistoria.textContent = "";
-    }
-
-    const observador = new IntersectionObserver(
-      (entradas) => {
-        textoEnVista = entradas[0].isIntersecting;
-        if (textoEnVista) {
-          intentarMostrarTexto();
+      if (Math.abs(deltaY) > 2) {
+        const scrollDestino = Math.max(0, obtenerScrollActual() + deltaY);
+        window.scrollTo(0, scrollDestino);
+        if (window.lenis) {
+          window.lenis.scrollTo(scrollDestino, { immediate: true });
         }
-      },
-      { threshold: 0.2 }
-    );
-
-    if (textoHistoria) {
-      observador.observe(textoHistoria);
-    }
-
-    const revelado = gsap.timeline({
-      defaults: { ease: "power2.out" },
-      scrollTrigger: {
-        trigger: seccionPresentacion,
-        start: "top top",
-        end: "+=90%",
-        pin: true,
-        scrub: 0.5,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onRefresh: (self) => {
-          tramosFijos.set("presentacion", { inicio: self.start, fin: self.end });
-          moverFondo(self.scroll());
-        },
-        onUpdate: (self) => {
-          const lista = self.progress >= 0.99;
-          if (lista !== marquesinaLista) {
-            cambiarEstadoMarquesina(lista);
-          }
-        },
-      },
-    });
-
-    revelado.to(visibles, { y: 0, opacity: 1, duration: 1, stagger: 0.5 });
-
-    return () => {
-      observador.disconnect();
-      limpiarTemporizadorTexto();
-      detenerBucleMarquesina();
-      restaurarOrdenFotos();
-      tramosFijos.delete("presentacion");
-      window.removeEventListener("resize", fijarAlturaTexto);
-
-      if (textoHistoria && textoHistoriaOriginal) {
-        gsap.killTweensOf(estadoEscritura);
-        textoHistoria.style.minHeight = "";
-        textoHistoria.textContent = textoHistoriaOriginal;
       }
     };
+
+    const animarEntrada = () => {
+      limpiarTemporizadores();
+      posicionarBajoHeader();
+
+      if (!secuenciaCompletada) {
+        secuenciaPresentacionBloqueando = true;
+        sincronizarEstadoScroll();
+      }
+
+      const todas = obtenerFotosActuales();
+      const visibles = obtenerFotosVisibles();
+      const fuera = todas.slice(fotosVisiblesPorAncho());
+
+      gsap.killTweensOf(todas);
+      gsap.set(fuera, { y: 0, opacity: 1 });
+      gsap.set(visibles, { y: 68, opacity: 0 });
+
+      gsap.to(visibles, {
+        y: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger: 0.24,
+        ease: "power3.out",
+        onComplete: iniciarBucleMarquesina,
+      });
+
+      if (!secuenciaCompletada) {
+        if (titulo1960) {
+          gsap.killTweensOf(titulo1960);
+          gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
+        }
+        if (textoHistoria) {
+          gsap.killTweensOf(estadoEscritura);
+          estadoEscritura.indice = 0;
+          textoHistoria.textContent = "";
+        }
+
+        temporizadorBloqueTexto = window.setTimeout(mostrarStickerYTexto, 2000);
+      } else {
+        liberarScrollSecuencia();
+      }
+    };
+
+    const animarSalida = () => {
+      limpiarTemporizadores();
+      detenerBucleMarquesina();
+      liberarScrollSecuencia();
+
+      const todas = obtenerFotosActuales();
+      const visibles = obtenerFotosVisibles();
+
+      gsap.killTweensOf(todas);
+      gsap.to(visibles, {
+        y: 68,
+        opacity: 0,
+        duration: 0.75,
+        stagger: { each: 0.2, from: "start" },
+        ease: "power2.in",
+      });
+    };
+
+    ScrollTrigger.create({
+      trigger: bloquePresentacion || seccionPresentacion,
+      start: () => `top top+=${obtenerOffsetHeader()}`,
+      onEnter: animarEntrada,
+      onEnterBack: animarEntrada,
+      onLeaveBack: animarSalida,
+    });
   }
-);
+
+  actualizarProgresoScroll();
+
+  return () => {
+    limpiarTemporizadores();
+    secuenciaPresentacionBloqueando = false;
+    marquesinaActiva = false;
+    if (intervaloMarquesina !== null) {
+      window.clearInterval(intervaloMarquesina);
+    }
+    if (textoHistoria && textoHistoriaOriginal) {
+      textoHistoria.style.minHeight = "";
+      textoHistoria.textContent = textoHistoriaOriginal;
+    }
+    finAnimacionInicio = 0;
+    gsap.ticker.remove(actualizarLenis);
+    lenis.destroy();
+    window.lenis = null;
+  };
+});
+
+movimiento.add("(prefers-reduced-motion: reduce)", () => {
+  secuenciaPresentacionBloqueando = false;
+  sincronizarEstadoScroll();
+  finAnimacionInicio = 0;
+
+  manchas.forEach((mancha) => {
+    gsap.set(mancha, { rotation: Number(mancha.dataset.giro) });
+  });
+
+  if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
+  if (textoHistoria && textoHistoriaOriginal) textoHistoria.textContent = textoHistoriaOriginal;
+
+  actualizarProgresoScroll();
+});
 
 document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
   enlace.addEventListener("click", (evento) => {
