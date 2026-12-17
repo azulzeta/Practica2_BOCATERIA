@@ -283,3 +283,6 @@ En el info.html aparecera el resto de la informacion.
 - Reserva tu bocata.
 
 
+hola te llega
+
+
