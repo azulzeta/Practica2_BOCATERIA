@@ -17,12 +17,24 @@ const textoHistoria = document.getElementById("texto-historia");
 const textoHistoriaOriginal = textoHistoria ? textoHistoria.textContent.trim().replace(/\s+/g, " ") : "";
 const seccionCarta = document.getElementById("carta");
 const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
+const seccionGaleria = document.getElementById("galeria");
+const manchasGaleria = gsap.utils.toArray("[data-mancha-galeria]");
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
   : null;
 
 manchas.forEach((mancha) => {
+  const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
+
+  if (mancha.complete && mancha.naturalWidth === 0) {
+    avisar();
+  }
+
+  mancha.addEventListener("error", avisar);
+});
+
+manchasGaleria.forEach((mancha) => {
   const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
 
   if (mancha.complete && mancha.naturalWidth === 0) {
@@ -436,8 +448,8 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   if (seccionCarta && tarjetasCarta.length > 1) {
     gsap.set(tarjetasCarta.slice(1), { xPercent: 100 });
 
-    const duracionTransicion = 0.8;
-    const duracionPausa = 1;
+    const duracionTransicion = 0.80;
+    const duracionPausa = 0.5;
     const pasosPorTarjeta = duracionTransicion + duracionPausa;
     const duracionTotalTimeline = duracionPausa + (tarjetasCarta.length - 1) * pasosPorTarjeta;
 
@@ -445,9 +457,9 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       scrollTrigger: {
         trigger: seccionCarta,
         start: "top top",
-        end: () => `+=${Math.round(duracionTotalTimeline * 100)}%`,
+        end: () => `+=${Math.round(duracionTotalTimeline * 65)}%`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.5,
         anticipatePin: 1,
         invalidateOnRefresh: true,
 
@@ -465,7 +477,6 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       },
     });
 
-    // Pausa en la tarjeta inicial ("Mucho Menú") antes de deslizar la primera tarjeta de bocata
     timelineCarta.to({}, { duration: duracionPausa });
 
     tarjetasCarta.slice(1).forEach((tarjeta) => {
@@ -475,8 +486,30 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
         ease: "none",
       });
 
-      // Pausa en cada tarjeta de bocata antes de pasar a la siguiente
       timelineCarta.to({}, { duration: duracionPausa });
+    });
+  }
+
+  if (seccionGaleria && manchasGaleria.length) {
+    const timelineGaleria = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#galeria",
+        start: "top 80%",
+        end: "bottom 35%",
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    manchasGaleria.forEach((mancha, i) => {
+      const giro = Number(mancha.dataset.giro) || 0;
+
+      timelineGaleria.fromTo(
+        mancha,
+        { y: () => window.innerHeight * 0.45, scale: 0.75, rotation: giro - 45 },
+        { y: 0, scale: 1, rotation: giro, duration: 1, ease: "power2.out" },
+        i * 0.25
+      );
     });
   }
 
@@ -507,6 +540,10 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
 
   manchas.forEach((mancha) => {
     gsap.set(mancha, { rotation: Number(mancha.dataset.giro) });
+  });
+
+  manchasGaleria.forEach((mancha) => {
+    gsap.set(mancha, { rotation: Number(mancha.dataset.giro) || 0, scale: 1, y: 0 });
   });
 
   if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
@@ -541,3 +578,28 @@ window.addEventListener("load", () => {
   ScrollTrigger.refresh();
   actualizarProgresoScroll();
 });
+
+
+
+const botonGanador = document.getElementById("boton-ganador");
+const fotoGanadora = document.getElementById("foto-ganadora");
+const selloGanador = document.getElementById("sello-ganador");
+
+if (botonGanador && fotoGanadora && selloGanador) {
+  botonGanador.addEventListener("click", () => {
+    selloGanador.classList.remove("hidden");
+
+    if (window.lenis) {
+      window.lenis.scrollTo(fotoGanadora, {
+        offset: -(window.innerHeight - fotoGanadora.offsetHeight) / 2,
+      });
+      gsap.fromTo(
+        selloGanador,
+        { scale: 0, rotation: -30 },
+        { scale: 1, rotation: -8, duration: 0.6, delay: 0.6, ease: "back.out(3)" }
+      );
+    } else {
+      fotoGanadora.scrollIntoView({ block: "center" });
+    }
+  });
+}
