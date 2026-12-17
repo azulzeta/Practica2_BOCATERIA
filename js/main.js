@@ -16,25 +16,21 @@ const titulo1960 = document.getElementById("titulo-1960");
 const textoHistoria = document.getElementById("texto-historia");
 const textoHistoriaOriginal = textoHistoria ? textoHistoria.textContent.trim().replace(/\s+/g, " ") : "";
 const seccionCarta = document.getElementById("carta");
+const escenarioCarta = document.getElementById("carta-escenario");
 const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
 const seccionGaleria = document.getElementById("galeria");
 const manchasGaleria = gsap.utils.toArray("[data-mancha-galeria]");
+const botonesIngredientes = gsap.utils.toArray(".boton-ingredientes");
+const modalIngredientes = document.getElementById("ingredientes-modal");
+const modalIngredientesCerrar = document.getElementById("ingredientes-cerrar");
+const modalIngredientesNombre = document.getElementById("ingredientes-nombre");
+const modalIngredientesLista = document.getElementById("ingredientes-lista");
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
   : null;
 
-manchas.forEach((mancha) => {
-  const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
-
-  if (mancha.complete && mancha.naturalWidth === 0) {
-    avisar();
-  }
-
-  mancha.addEventListener("error", avisar);
-});
-
-manchasGaleria.forEach((mancha) => {
+[...manchas, ...manchasGaleria].forEach((mancha) => {
   const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
 
   if (mancha.complete && mancha.naturalWidth === 0) {
@@ -54,10 +50,11 @@ const fotosVisiblesPorAncho = () => {
 };
 
 let secuenciaPresentacionBloqueando = false;
+let modalCartaAbierto = false;
 
 const sincronizarEstadoScroll = () => {
   const menuEstaAbierto = botonMenu && botonMenu.getAttribute("aria-expanded") === "true";
-  const debeBloquear = Boolean(menuEstaAbierto || secuenciaPresentacionBloqueando);
+  const debeBloquear = Boolean(menuEstaAbierto || secuenciaPresentacionBloqueando || modalCartaAbierto);
 
   document.documentElement.classList.toggle("overflow-hidden", debeBloquear);
   document.body.classList.toggle("overflow-hidden", debeBloquear);
@@ -71,10 +68,16 @@ const sincronizarEstadoScroll = () => {
   }
 };
 
+const scrollBloqueado = (evento) => {
+  if (secuenciaPresentacionBloqueando) return true;
+  if (!modalCartaAbierto) return false;
+  return !(evento.target instanceof Element && evento.target.closest("#ingredientes-tarjeta"));
+};
+
 window.addEventListener(
   "wheel",
   (evento) => {
-    if (secuenciaPresentacionBloqueando) {
+    if (scrollBloqueado(evento)) {
       evento.preventDefault();
     }
   },
@@ -84,7 +87,7 @@ window.addEventListener(
 window.addEventListener(
   "touchmove",
   (evento) => {
-    if (secuenciaPresentacionBloqueando) {
+    if (scrollBloqueado(evento)) {
       evento.preventDefault();
     }
   },
@@ -196,6 +199,20 @@ ScrollTrigger.create({
 window.addEventListener("scroll", () => actualizarProgresoScroll(), { passive: true });
 window.addEventListener("resize", () => actualizarProgresoScroll(), { passive: true });
 
+const obtenerOffsetHeader = () => {
+  const altoCabecera = cabecera ? cabecera.offsetHeight : 0;
+  return Math.max(96, altoCabecera + 28);
+};
+
+const fijarAlturaTexto = () => {
+  if (!textoHistoria || !textoHistoriaOriginal) return;
+  const previo = textoHistoria.textContent;
+  textoHistoria.style.minHeight = "";
+  textoHistoria.textContent = textoHistoriaOriginal;
+  textoHistoria.style.minHeight = `${textoHistoria.offsetHeight}px`;
+  textoHistoria.textContent = previo;
+};
+
 const movimiento = gsap.matchMedia();
 
 movimiento.add("(prefers-reduced-motion: no-preference)", () => {
@@ -251,30 +268,26 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   }
 
   let intervaloMarquesina = null;
-  let temporizadorBloqueTexto = null;
   let temporizadorLiberacionScroll = null;
   let enTransicion = false;
   let marquesinaActiva = false;
   let secuenciaCompletada = false;
   const estadoEscritura = { indice: 0 };
 
+  const limpiarTemporizadores = () => {
+    if (temporizadorLiberacionScroll !== null) {
+      window.clearTimeout(temporizadorLiberacionScroll);
+      temporizadorLiberacionScroll = null;
+    }
+  };
+
   if (seccionPresentacion && marquesinaPista) {
+    const DURACION_FOTO = 0.9;
+    const SEPARACION_FOTOS = 0.24;
+    const duracionRevelado = (cantidad) => DURACION_FOTO + SEPARACION_FOTOS * Math.max(0, cantidad - 1);
+
     const obtenerFotosActuales = () => Array.from(marquesinaPista.children);
     const obtenerFotosVisibles = () => obtenerFotosActuales().slice(0, fotosVisiblesPorAncho());
-
-    const obtenerOffsetHeader = () => {
-      const altoCabecera = cabecera ? cabecera.offsetHeight : 0;
-      return Math.max(96, altoCabecera + 28);
-    };
-
-    const fijarAlturaTexto = () => {
-      if (!textoHistoria || !textoHistoriaOriginal) return;
-      const previo = textoHistoria.textContent;
-      textoHistoria.style.minHeight = "";
-      textoHistoria.textContent = textoHistoriaOriginal;
-      textoHistoria.style.minHeight = `${textoHistoria.offsetHeight}px`;
-      textoHistoria.textContent = previo;
-    };
 
     fijarAlturaTexto();
     window.addEventListener("resize", fijarAlturaTexto, { passive: true });
@@ -288,17 +301,6 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     if (textoHistoria) {
       textoHistoria.textContent = "";
     }
-
-    const limpiarTemporizadores = () => {
-      if (temporizadorBloqueTexto !== null) {
-        window.clearTimeout(temporizadorBloqueTexto);
-        temporizadorBloqueTexto = null;
-      }
-      if (temporizadorLiberacionScroll !== null) {
-        window.clearTimeout(temporizadorLiberacionScroll);
-        temporizadorLiberacionScroll = null;
-      }
-    };
 
     const liberarScrollSecuencia = () => {
       secuenciaPresentacionBloqueando = false;
@@ -331,12 +333,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       intervaloMarquesina = window.setInterval(avanzarFoto, 2600);
     };
 
-    const mostrarStickerYTexto = () => {
-      if (temporizadorLiberacionScroll !== null) {
-        window.clearTimeout(temporizadorLiberacionScroll);
-        temporizadorLiberacionScroll = null;
-      }
-
+    const mostrarStickerYTexto = (duracion) => {
       if (titulo1960) {
         gsap.killTweensOf(titulo1960);
         gsap.fromTo(
@@ -346,13 +343,11 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
             y: 0,
             rotation: -2,
             opacity: 1,
-            duration: 0.25,
+            duration: 0.6,
             ease: "power3.out",
           }
         );
       }
-
-      const duracionTexto = 1.1;
 
       if (textoHistoria && textoHistoriaOriginal) {
         gsap.killTweensOf(estadoEscritura);
@@ -361,7 +356,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
 
         gsap.to(estadoEscritura, {
           indice: textoHistoriaOriginal.length,
-          duration: duracionTexto,
+          duration: duracion,
           ease: "none",
           onUpdate: () => {
             const avance = Math.min(
@@ -375,11 +370,6 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
           },
         });
       }
-
-      temporizadorLiberacionScroll = window.setTimeout(() => {
-        secuenciaCompletada = true;
-        liberarScrollSecuencia();
-      }, duracionTexto * 1000 + 250);
     };
 
     const posicionarBajoHeader = () => {
@@ -410,6 +400,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       const todas = obtenerFotosActuales();
       const visibles = obtenerFotosVisibles();
       const fuera = todas.slice(fotosVisiblesPorAncho());
+      const duracionTotal = duracionRevelado(visibles.length);
 
       gsap.killTweensOf(todas);
       gsap.set(fuera, { y: 0, opacity: 1 });
@@ -418,23 +409,18 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.to(visibles, {
         y: 0,
         opacity: 1,
-        duration: 0.9,
-        stagger: 0.24,
+        duration: DURACION_FOTO,
+        stagger: SEPARACION_FOTOS,
         ease: "power3.out",
         onComplete: iniciarBucleMarquesina,
       });
 
-      if (titulo1960) {
-        gsap.killTweensOf(titulo1960);
-        gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
-      }
-      if (textoHistoria) {
-        gsap.killTweensOf(estadoEscritura);
-        estadoEscritura.indice = 0;
-        textoHistoria.textContent = "";
-      }
+      mostrarStickerYTexto(duracionTotal);
 
-      temporizadorBloqueTexto = window.setTimeout(mostrarStickerYTexto, 2000);
+      temporizadorLiberacionScroll = window.setTimeout(() => {
+        secuenciaCompletada = true;
+        liberarScrollSecuencia();
+      }, duracionTotal * 1000 + 250);
     };
 
     ScrollTrigger.create({
@@ -524,7 +510,9 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     if (intervaloMarquesina !== null) {
       window.clearInterval(intervaloMarquesina);
     }
+    window.removeEventListener("resize", fijarAlturaTexto);
     if (textoHistoria && textoHistoriaOriginal) {
+      gsap.killTweensOf(estadoEscritura);
       textoHistoria.style.minHeight = "";
       textoHistoria.textContent = textoHistoriaOriginal;
     }
@@ -551,8 +539,9 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
   if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
   if (textoHistoria && textoHistoriaOriginal) textoHistoria.textContent = textoHistoriaOriginal;
 
-  if (tarjetasCarta.length > 1) {
-    gsap.set(tarjetasCarta.slice(1), { xPercent: 0 });
+  if (escenarioCarta && tarjetasCarta.length) {
+    gsap.set(escenarioCarta, { height: "auto", flexDirection: "column", alignItems: "stretch" });
+    gsap.set(tarjetasCarta, { position: "relative", inset: "auto", height: "100svh", xPercent: 0 });
   }
 
   actualizarProgresoScroll();
@@ -581,45 +570,150 @@ window.addEventListener("load", () => {
   actualizarProgresoScroll();
 });
 
+if (modalIngredientes && modalIngredientesCerrar && modalIngredientesLista && botonesIngredientes.length) {
+  let botonOrigenModal = null;
+  let contenedorDesenfocado = null;
+
+  const duracionEfecto = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.35);
+
+  const regionesPagina = () =>
+    [document.querySelector("main"), cabecera, document.querySelector("footer")].filter(Boolean);
+
+  const abrirIngredientes = (boton) => {
+    if (modalCartaAbierto) return;
+
+    const ingredientes = (boton.dataset.ingredientes || "")
+      .split("|")
+      .map((texto) => texto.trim())
+      .filter(Boolean);
+
+    if (modalIngredientesNombre) {
+      modalIngredientesNombre.textContent = boton.dataset.nombre ? ` de ${boton.dataset.nombre}` : "";
+    }
+
+    modalIngredientesLista.replaceChildren(
+      ...ingredientes.map((texto) => {
+        const elemento = document.createElement("li");
+        elemento.textContent = texto;
+        return elemento;
+      })
+    );
+
+    botonOrigenModal = boton;
+    contenedorDesenfocado = boton.parentElement;
+    modalCartaAbierto = true;
+    sincronizarEstadoScroll();
+
+    if (contenedorDesenfocado) {
+      gsap.killTweensOf(contenedorDesenfocado);
+      gsap.to(contenedorDesenfocado, {
+        filter: "blur(12px)",
+        duration: duracionEfecto(),
+        ease: "power2.out",
+      });
+    }
+
+    regionesPagina().forEach((region) => {
+      region.inert = true;
+    });
+
+    modalIngredientes.inert = false;
+    modalIngredientes.dataset.abierto = "true";
+
+    window.requestAnimationFrame(() => modalIngredientesCerrar.focus({ preventScroll: true }));
+  };
+
+  const cerrarIngredientes = () => {
+    if (!modalCartaAbierto) return;
+    modalCartaAbierto = false;
+
+    modalIngredientes.dataset.abierto = "false";
+    modalIngredientes.inert = true;
+
+    regionesPagina().forEach((region) => {
+      region.inert = false;
+    });
+
+    if (contenedorDesenfocado) {
+      gsap.killTweensOf(contenedorDesenfocado);
+      gsap.to(contenedorDesenfocado, {
+        filter: "blur(0px)",
+        duration: duracionEfecto(),
+        ease: "power2.out",
+        clearProps: "filter",
+      });
+      contenedorDesenfocado = null;
+    }
+
+    sincronizarEstadoScroll();
+
+    if (botonOrigenModal) {
+      botonOrigenModal.focus({ preventScroll: true });
+      botonOrigenModal = null;
+    }
+  };
+
+  botonesIngredientes.forEach((boton) => {
+    boton.addEventListener("click", () => abrirIngredientes(boton));
+  });
+
+  modalIngredientesCerrar.addEventListener("click", cerrarIngredientes);
+
+  modalIngredientes.addEventListener("click", (evento) => {
+    if (evento.target === modalIngredientes) {
+      cerrarIngredientes();
+    }
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (!modalCartaAbierto) return;
+
+    if (evento.key === "Escape") {
+      cerrarIngredientes();
+    }
+
+    if (evento.key === "Tab") {
+      evento.preventDefault();
+      modalIngredientesCerrar.focus({ preventScroll: true });
+    }
+  });
+}
 
 const botonGanador = document.getElementById("boton-ganador");
 const fotoGanadora = document.getElementById("foto-ganadora");
 const selloGanador = document.getElementById("sello-ganador");
-const itemsGaleria = document.querySelectorAll(".galeria-item");
+const itemsGaleria = Array.from(document.querySelectorAll(".galeria-item"));
 
 if (botonGanador && fotoGanadora && selloGanador) {
+  const TIEMPO_BLANCO_Y_NEGRO = 5000;
+  const otrasFotos = itemsGaleria.filter((item) => item !== fotoGanadora);
   let temporizadorColor = null;
   let animacionGanadorActiva = false;
 
   botonGanador.addEventListener("click", () => {
-    // Evitar repetir la animación mientras está en curso
     if (animacionGanadorActiva) return;
     animacionGanadorActiva = true;
 
-    // Cancelar cualquier temporizador anterior
     if (temporizadorColor !== null) {
       window.clearTimeout(temporizadorColor);
       temporizadorColor = null;
     }
 
-    // Detener animaciones anteriores
     gsap.killTweensOf(itemsGaleria);
     gsap.killTweensOf(selloGanador);
 
-    // Ocultar el sello antes de iniciar la animación
+    gsap.set(fotoGanadora, { filter: "grayscale(0%)" });
+
     selloGanador.classList.add("hidden");
 
-    // Todas las fotografías pasan a blanco y negro
-    gsap.to(itemsGaleria, {
+    gsap.to(otrasFotos, {
       filter: "grayscale(100%)",
       duration: 0.6,
       ease: "power2.out",
     });
 
-    // Mostrar el sello del ganador
     selloGanador.classList.remove("hidden");
 
-    // Llevar la fotografía ganadora al centro de la pantalla
     if (window.lenis) {
       window.lenis.scrollTo(fotoGanadora, {
         offset: -(window.innerHeight - fotoGanadora.offsetHeight) / 2,
@@ -632,7 +726,6 @@ if (botonGanador && fotoGanadora && selloGanador) {
       });
     }
 
-    // Animación de aparición del sello
     gsap.fromTo(
       selloGanador,
       {
@@ -650,18 +743,18 @@ if (botonGanador && fotoGanadora && selloGanador) {
       }
     );
 
-    // Recuperar el color después de 5 segundos
     temporizadorColor = window.setTimeout(() => {
-      gsap.to(itemsGaleria, {
+      gsap.to(otrasFotos, {
         filter: "grayscale(0%)",
         duration: 1.2,
         ease: "power2.out",
         stagger: 0.04,
+        clearProps: "filter",
         onComplete: () => {
           animacionGanadorActiva = false;
           temporizadorColor = null;
         },
       });
-    }, 5000);
+    }, TIEMPO_BLANCO_Y_NEGRO);
   });
 }
