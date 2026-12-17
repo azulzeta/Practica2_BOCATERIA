@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es" class="overscroll-y-none">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MUCHA MANCHA</title>
+  <link rel="icon" type="image/png" href="media/img/logo-favicon2.png">
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/oit4vkh.css">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme static {
+      --color-tomate: #CC3F26;
+      --color-chicle: #E19FC1;
+      --color-azulon: #312783;
+      --color-gris: #BDBCBA;
+      --color-blanco: #FFFFFF;
+      --color-negro: #000000;
+
+      --font-titulo: "cc-matinee-idol", sans-serif;
+      --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+
+      --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
+
+      --breakpoint-*: initial;
+      --breakpoint-sm: 393px;
+      --breakpoint-md: 1024px;
+      --breakpoint-lg: 1440px;
+    }
+  </style>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script defer src="js/main.js"></script>
+</head>
+
+<body class="relative min-h-screen overscroll-y-none bg-blanco font-texto text-negro antialiased">
+
+  <div
+    id="barra-progreso-scroll"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 top-0 z-60 h-2 w-full bg-gris">
+    <div
+      id="barra-progreso-relleno"
+      class="h-full w-full origin-left scale-x-0 bg-azulon will-change-transform">
+    </div>
+  </div>
+
+  <div
+    id="fondo-servilleta"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-0 -z-10 bg-[url('media/img/servilleta-fondo.png')] bg-top bg-repeat-y bg-size-[max(100vw,clamp(1000px,145svh,1440px))_auto]">
+  </div>
+
+  <header
+    id="cabecera"
+    data-scrolling="false"
+    class="fixed inset-x-0 top-0 z-50 isolate px-margen pt-6 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:z-0 after:bg-negro/1 after:opacity-0 after:transition-opacity after:duration-300 data-[scrolling=true]:after:opacity-100 md:pt-8 md:after:-bottom-5">
+
+    <div class="relative z-10 flex items-center justify-between">
+
+      <a
+        href="#inicio"
+        aria-label="Volver al inicio"
+        class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
+        <img
+          src="media/img/logo-favicon2.png"
+          alt="Logo Mucha Mancha"
+          class="h-10 w-auto object-contain md:h-11">
+      </a>
+
+      <nav aria-label="Principal" class="flex items-center md:mx-auto">
+
+        <div
+          id="enlaces-menu"
+          class="pointer-events-none fixed inset-x-0 top-0 z-10 flex h-dvh -translate-y-full flex-col justify-start overflow-y-auto bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] md:pointer-events-auto md:static md:z-auto md:flex md:h-auto md:w-auto md:translate-y-0 md:flex-row md:items-center md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:transition-none">
+
+          <ul class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
+
+            <li class="w-full md:w-auto">
+              <a
+                href="#carta"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Carta
+              </a>
+            </li>
+
+            <li class="w-full md:w-auto">
+              <a
+                href="#galeria"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Galería
+              </a>
+            </li>
+
+            <li class="w-full md:w-auto">
+              <a
+                href="#servilleta"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Servilletas
+              </a>
+            </li>
+
+            <li class="w-full md:w-auto">
+              <a
+                href="info.html"
+                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                Información
+              </a>
+            </li>
+
+          </ul>
+        </div>
+
+        <button
+          id="boton-menu"
+          type="button"
+          aria-expanded="false"
+          aria-controls="enlaces-menu"
+          aria-label="Abrir menú"
+          class="relative z-20 flex size-10 shrink-0 items-center justify-center rounded-full bg-negro text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon md:hidden">
+
+          <svg
+            id="icono-menu-abrir"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="size-5">
+            <path d="M4 7h16" />
+            <path d="M4 12h16" />
+            <path d="M4 17h16" />
+          </svg>
+
+          <svg
+            id="icono-menu-cerrar"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            aria-hidden="true"
+            class="hidden size-5">
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+          </svg>
+
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section
+      id="inicio"
+      class="relative flex min-h-svh items-start justify-center overflow-clip px-margen pt-28 md:items-center md:pt-20">
+
+      <h1 class="m-0 flex w-full justify-center">
+        <span class="relative block w-[clamp(16.5rem,52vw,34rem)] max-w-full">
+
+          <img
+            src="media/img/logo-favicon2.png"
+            alt="Mucha Mancha, mejores bocadillos de Madrid, desde 1960"
+            class="mx-auto block h-auto w-full max-w-full opacity-99 mix-blend-multiply">
+
+          <img src="media/img/mancha-7.png" alt="" aria-hidden="true" data-mancha data-giro="-12" draggable="false" class="pointer-events-none absolute -left-[4%] top-[20%] w-[28%] select-none will-change-transform">
+          <img src="media/img/mancha-2.png" alt="" aria-hidden="true" data-mancha data-giro="8" draggable="false" class="pointer-events-none absolute left-[84%] top-[14%] w-[20%] select-none will-change-transform">
+          <img src="media/img/mancha-3.png" alt="" aria-hidden="true" data-mancha data-giro="-20" draggable="false" class="pointer-events-none absolute left-[28%] top-[36%] w-[26%] select-none will-change-transform">
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" data-mancha data-giro="6" draggable="false" class="pointer-events-none absolute left-[64%] top-[0%] w-[34%] select-none will-change-transform">
+          <img src="media/img/mancha-5.png" alt="" aria-hidden="true" data-mancha data-giro="-4" draggable="false" class="pointer-events-none absolute -left-[6%] top-[38%] w-[56%] select-none will-change-transform">
+          <img src="media/img/mancha-6.png" alt="" aria-hidden="true" data-mancha data-giro="16" draggable="false" class="pointer-events-none absolute left-[60%] top-[56%] w-[28%] select-none will-change-transform">
+          <img src="media/img/mancha-2.png" alt="" aria-hidden="true" data-mancha data-giro="8" draggable="false" class="pointer-events-none absolute left-[12%] top-[65%] w-[23%] select-none will-change-transform">
+          <img src="media/img/mancha-8.png" alt="" aria-hidden="true" data-mancha data-giro="8" draggable="false" class="pointer-events-none absolute left-[2%] top-[25%] w-[43%] select-none will-change-transform">
+          <img src="media/img/mancha-3.png" alt="" aria-hidden="true" data-mancha data-giro="-20" draggable="false" class="pointer-events-none absolute left-[76%] top-[75%] w-[30%] select-none will-change-transform">
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" data-mancha data-giro="6" draggable="false" class="pointer-events-none absolute left-[44%] top-[30%] w-[14%] select-none will-change-transform">
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" data-mancha data-giro="6" draggable="false" class="pointer-events-none absolute left-[54%] top-[10%] w-[24%] select-none will-change-transform">
+
+        </span>
+      </h1>
+    </section>
+
+    <section
+      id="presentacion"
+      aria-label="Presentación del local y bocadillos"
+      class="min-h-svh w-full px-margen pt-8 pb-12 md:pt-10 md:pb-20 lg:pt-8 lg:pb-16">
+
+      <div id="bloque-presentacion" class="relative w-full">
+        <div class="w-full overflow-hidden">
+          <div
+            id="marquesina-pista"
+            class="flex w-full will-change-transform">
+
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-1/600/800" alt="Fotografía 1 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-2/600/800" alt="Fotografía 2 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-3/600/800" alt="Fotografía 3 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-4/600/800" alt="Fotografía 4 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-5/600/800" alt="Fotografía 5 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-6/600/800" alt="Fotografía 6 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-7/600/800" alt="Fotografía 7 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-8/600/800" alt="Fotografía 8 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-9/600/800" alt="Fotografía 9 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-10/600/800" alt="Fotografía 10 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-11/600/800" alt="Fotografía 11 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+            <figure class="marquesina-item aspect-3/4 w-1/3 shrink-0 overflow-hidden bg-gris/20 md:w-1/4 lg:w-1/6">
+              <img src="https://picsum.photos/seed/mucha-mancha-bar-12/600/800" alt="Fotografía 12 del bar Mucha Mancha" draggable="false" class="h-full w-full object-cover select-none">
+            </figure>
+
+          </div>
+        </div>
+
+        <div class="relative z-10 -mt-12 flex w-full flex-row items-start gap-3 max-[600px]:flex-col max-[600px]:items-center md:-mt-20 md:gap-[clamp(1.5rem,3.5vw,2.5rem)] md:pl-[4%]">
+          <img
+            id="titulo-1960"
+            src="media/img/titulo-1.png"
+            alt="Desde el 1960"
+            draggable="false"
+            class="block h-auto w-[clamp(9rem,24vw,14rem)] shrink-0 select-none will-change-transform max-[600px]:mx-auto max-[600px]:w-[clamp(12.5rem,46vw,20rem)] md:w-[clamp(16rem,26vw,25rem)]">
+
+          <p
+            id="texto-historia"
+            class="m-0 min-w-0 flex-1 pt-14 font-texto text-justify text-xs leading-relaxed font-normal text-negro max-[600px]:w-full max-[600px]:pt-1 max-[600px]:text-xs md:mt-[clamp(3.75rem,6.5vw,5.5rem)] md:pt-0 md:text-[clamp(0.8125rem,0.95vw,0.95rem)]">
+            Desde 1960 servimos los bocadillos más generosos de Madrid, con pan recién horneado, ingredientes de primera y recetas de toda la vida en nuestra barra. Entre charlas de barrio y servilletas llenas de salsa, aquí vienes a disfrutar sin miedo a mancharte.
+          </p>
+        </div>
+      </div>
+
+    </section>
+
+    <section
+      id="carta"
+      aria-label="Carta de bocadillos"
+      class="relative min-h-svh w-full overflow-hidden">
+
+      <div
+        id="carta-escenario"
+        class="relative flex h-svh w-full items-center justify-center overflow-hidden">
+
+        
+
+      <article
+        class="carta-tarjeta absolute inset-0 z-10 flex h-full w-full items-center justify-center overflow-hidden bg-gris will-change-transform">
+
+        <div class="flex w-full max-w-[1200px] flex-col items-center justify-center px-3 md:flex-row md:px-8">
+
+          <!-- LOGO MUCHO MENÚ -->
+          <img
+            src="media/img/titulo-2.png"
+            alt="Mucho Menú"
+            draggable="false"
+            class="relative z-20 block h-auto w-[clamp(19rem,92vw,32rem)] max-w-full shrink-0 object-contain md:w-[clamp(27rem,52vw,38rem)]"
+          >
+
+          <!-- RECTÁNGULO CON TEXTO -->
+          <div
+            class="relative z-10 -mt-12 flex min-h-[10rem] w-[72%] max-w-[19rem] translate-x-[5vw] items-end justify-center rounded-[1.5rem] border-[3px] border-azulon bg-[#D9D9D9] px-5 pb-5 pt-4 text-center md:-ml-[8rem] md:mt-[7rem] md:min-h-[9rem] md:w-[clamp(24rem,43vw,32rem)] md:max-w-none md:translate-x-0 md:items-center md:rounded-[2rem] md:border-[4px] md:px-10 md:py-6">
+
+            <p class="m-0 font-texto text-[clamp(0.9rem,1.5vw,1.2rem)] font-medium uppercase leading-tight text-negro">
+              ¡Descubre nuestros bocatas!
+            </p>
+
+          </div>
+
+        </div>
+
+      </article>
+
+
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-20 flex h-full w-full bg-azulon will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-30 flex h-full w-full bg-chicle will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-40 flex h-full w-full bg-tomate will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-50 flex h-full w-full bg-azulon will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-60 flex h-full w-full bg-chicle will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-70 flex h-full w-full bg-tomate will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+        <article
+          class="carta-tarjeta absolute inset-0 z-80 flex h-full w-full bg-azulon will-change-transform">
+          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <div class="flex flex-1 items-center justify-center p-margen"></div>
+        </article>
+
+      </div>
+
+    </section>
+
+    <section id="galeria" class="px-margen"></section>
+    <section id="servilleta" class="px-margen"></section>
+    <section id="local" class="px-margen"></section>
+
+  </main>
+
+  <footer class="px-margen"></footer>
+
+</body>
+</html>
