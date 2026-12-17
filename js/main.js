@@ -17,12 +17,24 @@ const textoHistoria = document.getElementById("texto-historia");
 const textoHistoriaOriginal = textoHistoria ? textoHistoria.textContent.trim().replace(/\s+/g, " ") : "";
 const seccionCarta = document.getElementById("carta");
 const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
+const seccionGaleria = document.getElementById("galeria");
+const manchasGaleria = gsap.utils.toArray("[data-mancha-galeria]");
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
   : null;
 
 manchas.forEach((mancha) => {
+  const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
+
+  if (mancha.complete && mancha.naturalWidth === 0) {
+    avisar();
+  }
+
+  mancha.addEventListener("error", avisar);
+});
+
+manchasGaleria.forEach((mancha) => {
   const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
 
   if (mancha.complete && mancha.naturalWidth === 0) {
@@ -319,14 +331,6 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       intervaloMarquesina = window.setInterval(avanzarFoto, 2600);
     };
 
-    const detenerBucleMarquesina = () => {
-      marquesinaActiva = false;
-      if (intervaloMarquesina !== null) {
-        window.clearInterval(intervaloMarquesina);
-        intervaloMarquesina = null;
-      }
-    };
-
     const mostrarStickerYTexto = () => {
       if (temporizadorLiberacionScroll !== null) {
         window.clearTimeout(temporizadorLiberacionScroll);
@@ -395,13 +399,13 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     };
 
     const animarEntrada = () => {
+      if (secuenciaCompletada) return;
+
       limpiarTemporizadores();
       posicionarBajoHeader();
 
-      if (!secuenciaCompletada) {
-        secuenciaPresentacionBloqueando = true;
-        sincronizarEstadoScroll();
-      }
+      secuenciaPresentacionBloqueando = true;
+      sincronizarEstadoScroll();
 
       const todas = obtenerFotosActuales();
       const visibles = obtenerFotosVisibles();
@@ -420,89 +424,96 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
         onComplete: iniciarBucleMarquesina,
       });
 
-      if (!secuenciaCompletada) {
-        if (titulo1960) {
-          gsap.killTweensOf(titulo1960);
-          gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
-        }
-        if (textoHistoria) {
-          gsap.killTweensOf(estadoEscritura);
-          estadoEscritura.indice = 0;
-          textoHistoria.textContent = "";
-        }
-
-        temporizadorBloqueTexto = window.setTimeout(mostrarStickerYTexto, 2000);
-      } else {
-        liberarScrollSecuencia();
+      if (titulo1960) {
+        gsap.killTweensOf(titulo1960);
+        gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
       }
-    };
+      if (textoHistoria) {
+        gsap.killTweensOf(estadoEscritura);
+        estadoEscritura.indice = 0;
+        textoHistoria.textContent = "";
+      }
 
-    const animarSalida = () => {
-      limpiarTemporizadores();
-      detenerBucleMarquesina();
-      liberarScrollSecuencia();
-
-      const todas = obtenerFotosActuales();
-      const visibles = obtenerFotosVisibles();
-
-      gsap.killTweensOf(todas);
-      gsap.to(visibles, {
-        y: 68,
-        opacity: 0,
-        duration: 0.75,
-        stagger: { each: 0.2, from: "start" },
-        ease: "power2.in",
-      });
+      temporizadorBloqueTexto = window.setTimeout(mostrarStickerYTexto, 2000);
     };
 
     ScrollTrigger.create({
       trigger: bloquePresentacion || seccionPresentacion,
       start: () => `top top+=${obtenerOffsetHeader()}`,
+      once: true,
       onEnter: animarEntrada,
-      onEnterBack: animarEntrada,
-      onLeaveBack: animarSalida,
     });
   }
 
-  
-if (seccionCarta && tarjetasCarta.length > 1) {
-  gsap.set(tarjetasCarta.slice(1), { xPercent: 100 });
+  if (seccionCarta && tarjetasCarta.length > 1) {
+    gsap.set(tarjetasCarta.slice(1), { xPercent: 100 });
 
-  const timelineCarta = gsap.timeline({
-    scrollTrigger: {
-      trigger: seccionCarta,
-      start: "top top",
-      end: () => `+=${(tarjetasCarta.length - 1) * 100}%`,
-      pin: true,
-      scrub: 0.6,
-      anticipatePin: 1,
-      invalidateOnRefresh: true,
+    const duracionTransicion = 0.80;
+    const duracionPausa = 0.5;
+    const pasosPorTarjeta = duracionTransicion + duracionPausa;
+    const duracionTotalTimeline = duracionPausa + (tarjetasCarta.length - 1) * pasosPorTarjeta;
 
-      // Cambiar colores al entrar y salir de CARTA
-      onToggle: (self) => {
-        if (cabecera) {
-          cabecera.dataset.carta = String(self.isActive);
-        }
+    const timelineCarta = gsap.timeline({
+      scrollTrigger: {
+        trigger: seccionCarta,
+        start: "top top",
+        end: () => `+=${Math.round(duracionTotalTimeline * 65)}%`,
+        pin: true,
+        scrub: 0.5,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+
+        onToggle: (self) => {
+          document.documentElement.dataset.carta = String(self.isActive);
+          if (cabecera) {
+            cabecera.dataset.carta = String(self.isActive);
+          }
+        },
+
+        onRefresh: (self) => {
+          document.documentElement.dataset.carta = String(self.isActive);
+          if (cabecera) {
+            cabecera.dataset.carta = String(self.isActive);
+          }
+        },
       },
-
-      // Sincronizar estado al actualizar ScrollTrigger
-      onRefresh: (self) => {
-        if (cabecera) {
-          cabecera.dataset.carta = String(self.isActive);
-        }
-      },
-    },
-  });
-
-  tarjetasCarta.slice(1).forEach((tarjeta) => {
-    timelineCarta.to(tarjeta, {
-      xPercent: 0,
-      duration: 1,
-      ease: "none",
     });
-  });
-}
 
+    timelineCarta.to({}, { duration: duracionPausa });
+
+    tarjetasCarta.slice(1).forEach((tarjeta) => {
+      timelineCarta.to(tarjeta, {
+        xPercent: 0,
+        duration: duracionTransicion,
+        ease: "none",
+      });
+
+      timelineCarta.to({}, { duration: duracionPausa });
+    });
+  }
+
+  if (seccionGaleria && manchasGaleria.length) {
+    const timelineGaleria = gsap.timeline({
+      scrollTrigger: {
+        trigger: "#galeria",
+        start: "top 80%",
+        end: "bottom 35%",
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
+
+    manchasGaleria.forEach((mancha, i) => {
+      const giro = Number(mancha.dataset.giro) || 0;
+
+      timelineGaleria.fromTo(
+        mancha,
+        { y: () => window.innerHeight * 0.45, scale: 0.75, rotation: giro - 45 },
+        { y: 0, scale: 1, rotation: giro, duration: 1, ease: "power2.out" },
+        i * 0.25
+      );
+    });
+  }
 
   actualizarProgresoScroll();
 
@@ -531,6 +542,10 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
 
   manchas.forEach((mancha) => {
     gsap.set(mancha, { rotation: Number(mancha.dataset.giro) });
+  });
+
+  manchasGaleria.forEach((mancha) => {
+    gsap.set(mancha, { rotation: Number(mancha.dataset.giro) || 0, scale: 1, y: 0 });
   });
 
   if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
@@ -565,3 +580,88 @@ window.addEventListener("load", () => {
   ScrollTrigger.refresh();
   actualizarProgresoScroll();
 });
+
+
+const botonGanador = document.getElementById("boton-ganador");
+const fotoGanadora = document.getElementById("foto-ganadora");
+const selloGanador = document.getElementById("sello-ganador");
+const itemsGaleria = document.querySelectorAll(".galeria-item");
+
+if (botonGanador && fotoGanadora && selloGanador) {
+  let temporizadorColor = null;
+  let animacionGanadorActiva = false;
+
+  botonGanador.addEventListener("click", () => {
+    // Evitar repetir la animación mientras está en curso
+    if (animacionGanadorActiva) return;
+    animacionGanadorActiva = true;
+
+    // Cancelar cualquier temporizador anterior
+    if (temporizadorColor !== null) {
+      window.clearTimeout(temporizadorColor);
+      temporizadorColor = null;
+    }
+
+    // Detener animaciones anteriores
+    gsap.killTweensOf(itemsGaleria);
+    gsap.killTweensOf(selloGanador);
+
+    // Ocultar el sello antes de iniciar la animación
+    selloGanador.classList.add("hidden");
+
+    // Todas las fotografías pasan a blanco y negro
+    gsap.to(itemsGaleria, {
+      filter: "grayscale(100%)",
+      duration: 0.6,
+      ease: "power2.out",
+    });
+
+    // Mostrar el sello del ganador
+    selloGanador.classList.remove("hidden");
+
+    // Llevar la fotografía ganadora al centro de la pantalla
+    if (window.lenis) {
+      window.lenis.scrollTo(fotoGanadora, {
+        offset: -(window.innerHeight - fotoGanadora.offsetHeight) / 2,
+        duration: 1.2,
+      });
+    } else {
+      fotoGanadora.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
+    }
+
+    // Animación de aparición del sello
+    gsap.fromTo(
+      selloGanador,
+      {
+        scale: 0,
+        rotation: -30,
+        opacity: 0,
+      },
+      {
+        scale: 1,
+        rotation: -8,
+        opacity: 1,
+        duration: 0.7,
+        delay: 0.6,
+        ease: "back.out(3)",
+      }
+    );
+
+    // Recuperar el color después de 5 segundos
+    temporizadorColor = window.setTimeout(() => {
+      gsap.to(itemsGaleria, {
+        filter: "grayscale(0%)",
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.04,
+        onComplete: () => {
+          animacionGanadorActiva = false;
+          temporizadorColor = null;
+        },
+      });
+    }, 5000);
+  });
+}
