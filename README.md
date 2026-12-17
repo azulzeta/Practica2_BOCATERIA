@@ -285,4 +285,6 @@ En el info.html aparecera el resto de la informacion.
 
 hola te llega
 
+hola de nuevo
+
 
