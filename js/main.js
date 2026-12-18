@@ -20,6 +20,8 @@ const escenarioCarta = document.getElementById("carta-escenario");
 const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
 const seccionGaleria = document.getElementById("galeria");
 const manchasGaleria = gsap.utils.toArray("[data-mancha-galeria]");
+const seccionServilleta = document.getElementById("servilleta");
+const seccionTablero = document.getElementById("tablero");
 const botonesIngredientes = gsap.utils.toArray(".boton-ingredientes");
 const modalIngredientes = document.getElementById("ingredientes-modal");
 const modalIngredientesCerrar = document.getElementById("ingredientes-cerrar");
@@ -576,6 +578,97 @@ document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
   });
 });
 
+/* ------------------------------------------------------------------ */
+/* TABLERO DE SERVILLETAS                                              */
+/* - Siempre dentro del margen (se calcula la caja real tras rotar)    */
+/* - Aparecen al bajar y desaparecen al volver a subir                 */
+/* ------------------------------------------------------------------ */
+if (seccionTablero) {
+  const piezas = gsap.utils.toArray(".servilleta-chincheta", seccionTablero);
+
+  const posicionarPiezas = () => {
+    const estilos = window.getComputedStyle(seccionTablero);
+    const margenIzq = parseFloat(estilos.paddingLeft) || 0;
+    const margenDer = parseFloat(estilos.paddingRight) || 0;
+    const margenVert = margenIzq; // mismo margen arriba y abajo
+
+    const limiteIzq = margenIzq;
+    const limiteDer = seccionTablero.clientWidth - margenDer;
+    const limiteSup = margenVert;
+    const limiteInf = seccionTablero.clientHeight - margenVert;
+
+    piezas.forEach((pieza) => {
+      const pctX = Math.min(100, Math.max(0, Number(pieza.dataset.x) || 0));
+      const pctY = Math.min(100, Math.max(0, Number(pieza.dataset.y) || 0));
+      const rotacion = Number(pieza.dataset.rot) || 0;
+      pieza.style.zIndex = String(Number(pieza.dataset.z) || 10);
+
+      // offsetWidth/offsetHeight ignoran transformaciones (tamaño sin rotar ni escalar)
+      const w = pieza.offsetWidth;
+      const h = pieza.offsetHeight;
+
+      // Caja envolvente real de la pieza rotada (la rotación es sobre el centro)
+      const rad = (Math.abs(rotacion) * Math.PI) / 180;
+      const wRot = w * Math.cos(rad) + h * Math.sin(rad);
+      const hRot = w * Math.sin(rad) + h * Math.cos(rad);
+
+      // Rango válido para x/y (esquina superior izquierda sin rotar)
+      const xMin = limiteIzq + (wRot - w) / 2;
+      const xMax = limiteDer - (wRot + w) / 2;
+      const yMin = limiteSup + (hRot - h) / 2;
+      const yMax = limiteInf - (hRot + h) / 2;
+
+      const x = xMin + (pctX / 100) * Math.max(0, xMax - xMin);
+      const y = yMin + (pctY / 100) * Math.max(0, yMax - yMin);
+
+      gsap.set(pieza, { x, y, rotation: rotacion });
+    });
+  };
+
+  posicionarPiezas();
+
+  const movimientoTablero = gsap.matchMedia();
+
+  movimientoTablero.add("(prefers-reduced-motion: no-preference)", () => {
+    piezas.forEach((pieza, indice) => {
+      gsap.fromTo(
+        pieza,
+        { opacity: 0, scale: 0.85, yPercent: 10 },
+        {
+          opacity: 1,
+          scale: 1,
+          yPercent: 0,
+          duration: 0.9,
+          delay: (indice % 3) * 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: pieza,
+            start: "top 88%",
+            // Al bajar aparece; al volver a subir por encima del punto, desaparece
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+  });
+
+  movimientoTablero.add("(prefers-reduced-motion: reduce)", () => {
+    gsap.set(piezas, { opacity: 1, scale: 1, yPercent: 0 });
+  });
+
+  let temporizadorResizeTablero = null;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(temporizadorResizeTablero);
+    temporizadorResizeTablero = window.setTimeout(() => {
+      posicionarPiezas();
+      ScrollTrigger.refresh();
+    }, 150);
+  });
+
+  // Reposiciona cuando todo ha cargado (el alto de la sección puede cambiar)
+  window.addEventListener("load", posicionarPiezas);
+}
+
 window.addEventListener("load", () => {
   ScrollTrigger.refresh();
   actualizarProgresoScroll();
@@ -762,6 +855,8 @@ if (botonGanador && fotoGanadora && selloGanador) {
         stagger: 0.04,
         clearProps: "filter",
         onComplete: () => {
+          gsap.set(fotoGanadora, { clearProps: "filter" });
+          selloGanador.classList.add("hidden");
           animacionGanadorActiva = false;
           temporizadorColor = null;
         },
