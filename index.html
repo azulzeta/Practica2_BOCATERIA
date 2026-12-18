@@ -23,6 +23,7 @@
 
       --font-titulo: "cc-matinee-idol", sans-serif;
       --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+      --font-visita: "Athelas", serif;
 
       --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
 
@@ -463,139 +464,339 @@
       </figure>
     </section>
 
-    
-<section id="dibujos" aria-label="Crea tu propia mancha" class="relative w-full px-margen py-20 md:py-28">
+    <section id="dibujos" aria-label="Crea tu propia mancha" class="relative w-full px-margen py-[clamp(2.5rem,6vw,6rem)]">
+  <div class="mx-auto flex w-full max-w-6xl flex-col items-center">
 
-  <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
+    <div class="grid w-full grid-cols-1 items-stretch gap-x-[clamp(0.75rem,3.5vw,3.5rem)] gap-y-[clamp(0.75rem,2vw,1.5rem)] min-[500px]:grid-cols-2">
 
-    <!-- SERVILLETA Y LIENZO -->
-    <div class="flex justify-center">
-      <figure class="relative m-0 w-full max-w-[25rem] overflow-hidden shadow-sm">
+      <!-- FILA 1, COLUMNA 1: SERVILLETA Y LIENZO -->
+      <div class="flex w-full justify-center">
+        <figure class="relative m-0 flex h-full w-full max-w-[16rem] overflow-hidden shadow-sm min-[400px]:max-w-[clamp(9.5rem,32vw,24rem)]">
+          <img
+            src="media/img/servilleta-dibujo.png"
+            alt="Servilleta para crear tu propia mancha"
+            draggable="false"
+            class="block h-full w-full select-none object-cover"
+          >
 
-        <img
-          src="media/img/servilleta-dibujo.png"
-          alt="Servilleta para crear tu propia mancha"
-          draggable="false"
-          class="block h-auto w-full select-none"
-        >
-
-        <canvas
-          id="lienzo-dibujo"
-          aria-label="Área para dibujar sobre la servilleta"
-          class="absolute inset-0 h-full w-full touch-none"
-          style="pointer-events: none;"
-        ></canvas>
-
-      </figure>
-    </div>
-
-    <!-- HERRAMIENTAS -->
-    <div class="mx-auto flex w-full max-w-md flex-col items-center gap-8">
-
-      <h2 class="text-center font-texto text-xl font-semibold uppercase md:text-2xl">
-        Mancha la servilleta
-      </h2>
-
-      <!-- COLOR ACTUAL -->
-      <div
-        id="color-actual"
-        class="size-12 rounded-full border border-negro/10"
-        style="background-color: #312783;"
-        aria-label="Color seleccionado"
-      ></div>
-
-      <!-- TAMAÑO DEL BOLÍGRAFO -->
-      <div class="w-full">
-        <label for="tamano-lapiz" class="sr-only">
-          Tamaño del bolígrafo
-        </label>
-
-        <input
-          id="tamano-lapiz"
-          type="range"
-          min="2"
-          max="30"
-          value="8"
-          class="w-full cursor-pointer accent-azulon"
-        >
+          <canvas
+            id="lienzo-dibujo"
+            aria-label="Área para dibujar sobre la servilleta"
+            class="absolute inset-0 h-full w-full touch-none"
+            style="pointer-events: none;"
+          ></canvas>
+        </figure>
       </div>
 
-      <!-- PALETA DE 12 COLORES -->
-      <div
-        id="paleta-colores"
-        class="grid w-full grid-cols-4 gap-3"
-        aria-label="Selecciona un color"
-      >
+      <!-- FILA 1, COLUMNA 2: HERRAMIENTAS -->
+      <div class="mx-auto flex h-full w-full max-w-[18.5rem] flex-col items-center justify-between gap-[clamp(0.625rem,1.8vw,1.5rem)] min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
 
-        <button type="button" data-color="#312783" aria-label="Azulón" aria-pressed="true" class="aspect-square w-full cursor-pointer bg-azulon ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+        <h2 class="text-center font-texto text-[clamp(0.875rem,1.8vw,1.5rem)] font-semibold uppercase">
+          Mancha la servilleta
+        </h2>
 
-        <button type="button" data-color="#CC3F26" aria-label="Tomate" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-tomate ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+        <div class="flex w-full flex-col items-center gap-[clamp(0.625rem,1.8vw,1.5rem)]">
+          <!-- COLOR ACTUAL -->
+          <div
+            id="color-actual"
+            class="size-[clamp(1.75rem,3.4vw,3rem)] rounded-full border border-negro/10"
+            style="background-color: #312783;"
+            aria-label="Color seleccionado"
+          ></div>
 
-        <button type="button" data-color="#E19FC1" aria-label="Chicle" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-chicle ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+          <!-- TAMAÑO DEL BOLÍGRAFO -->
+          <div class="w-full">
+            <label for="tamano-lapiz" class="sr-only">
+              Tamaño del bolígrafo
+            </label>
+            <input
+              id="tamano-lapiz"
+              type="range"
+              min="2"
+              max="30"
+              value="8"
+              class="h-[clamp(0.375rem,0.6vw,0.5rem)] w-full cursor-pointer accent-azulon"
+            >
+          </div>
 
-        <button type="button" data-color="#BDBCBA" aria-label="Gris" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-gris ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+          <!-- PALETA DE 12 COLORES: 3 FILAS HORIZONTALES x 4 COLORES HASTA <500PX -->
+          <div
+            id="paleta-colores"
+            role="group"
+            class="grid w-full grid-cols-4 gap-[clamp(0.25rem,0.9vw,0.75rem)]"
+            aria-label="Selecciona un color"
+          >
+            <button type="button" data-color="#312783" aria-label="Azulón" aria-pressed="true" class="aspect-square w-full cursor-pointer bg-azulon ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#CC3F26" aria-label="Tomate" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-tomate ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#E19FC1" aria-label="Chicle" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-chicle ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#BDBCBA" aria-label="Gris" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-gris ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#2027E8" aria-label="Azul eléctrico" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#2027E8] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#F0007D" aria-label="Rosa" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F0007D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#19A80C" aria-label="Verde" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#19A80C] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#F4E64D" aria-label="Amarillo" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F4E64D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#000000" aria-label="Negro" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-negro ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#6B5735" aria-label="Marrón" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#6B5735] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#B99B76" aria-label="Beige" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#B99B76] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+            <button type="button" data-color="#FFFFFF" aria-label="Blanco" aria-pressed="false" class="aspect-square w-full cursor-pointer border border-negro/20 bg-white ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+          </div>
+        </div>
 
-        <button type="button" data-color="#2027E8" aria-label="Azul eléctrico" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#2027E8] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+        <!-- BOTONES DE HERRAMIENTA -->
+        <div class="flex w-full flex-row gap-[clamp(0.375rem,1vw,0.75rem)]">
+          <button
+            id="activar-dibujo"
+            type="button"
+            aria-pressed="false"
+            class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+          >
+            ACTIVAR BOLIGRAFO
+          </button>
 
-        <button type="button" data-color="#F0007D" aria-label="Rosa" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F0007D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-
-        <button type="button" data-color="#19A80C" aria-label="Verde" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#19A80C] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-
-        <button type="button" data-color="#F4E64D" aria-label="Amarillo" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F4E64D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-
-        <button type="button" data-color="#000000" aria-label="Negro" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-negro ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-
-        <button type="button" data-color="#6B5735" aria-label="Marrón" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#6B5735] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-
-        <button type="button" data-color="#B99B76" aria-label="Beige" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#B99B76] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-
-        <button type="button" data-color="#FFFFFF" aria-label="Blanco" aria-pressed="false" class="aspect-square w-full cursor-pointer border border-negro/20 bg-white ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+          <button
+            id="borrar-dibujo"
+            type="button"
+            class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+          >
+            BORRAR MI MANCHA
+          </button>
+        </div>
 
       </div>
 
-      <!-- BOTONES -->
-      <div class="flex w-full flex-col gap-3 sm:flex-row">
+      <!-- FILA 2, COLUMNA 1: VACÍA A PARTIR DE 500PX -->
+      <div aria-hidden="true" class="hidden min-[500px]:block"></div>
 
+      <!-- FILA 2, COLUMNA 2: BOTÓN ENVIAR -->
+      <div class="mx-auto w-full max-w-[18.5rem] min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
         <button
-          id="activar-dibujo"
+          id="boton-enviar-dibujo"
           type="button"
-          aria-pressed="false"
-          class="w-full flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-5 py-2 text-center text-sm font-medium text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+          class="inline-flex min-h-[clamp(2rem,3.2vw,2.75rem)] w-full cursor-pointer items-center justify-center rounded-full border-2 border-tomate bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition-[background-color,color,transform] duration-200 hover:bg-tomate hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
         >
-          ACTIVAR BOLIGRAFO
+          ENVIAR DIBUJO
         </button>
-
-        <button
-          id="borrar-dibujo"
-          type="button"
-          class="w-full flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-5 py-2 text-center text-sm font-medium text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
-        >
-          BORRAR MI MANCHA
-        </button>
-
-        
-
       </div>
 
     </div>
   </div>
 </section>
 
-<!-- Botón debajo de toda la sección de dibujos -->
-<div class="mt-0 flex w-full justify-center">
-  <button
-    id="boton-enviar-dibujo"
-    type="button"
-    class="rounded-full border-2 border-tomate bg-gris px-5 py-2 text-center text-sm font-medium text-negro transition hover:bg-tomate hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
-  >
-    ENVIAR DIBUJO
-  </button>
-</div>
+<!-- INTERLUDIO MANCHAS FOOTER (CAPA INFERIOR) -->
+  <section
+    id="interludio-manchas-footer"
+    aria-hidden="true"
+    class="pointer-events-none relative z-0 mt-6 w-full overflow-x-clip px-margen pb-4 md:mt-10 md:pb-6">
+    <div class="relative mx-auto flex w-full max-w-7xl flex-col gap-2 md:gap-3">
+
+      <!-- Grupo 1: arranque temprano, posición más alta -->
+      <div data-grupo-interludio-footer class="relative h-[16svh] min-h-[6rem] w-full md:h-[18svh]">
+        <img
+          src="media/img/mancha-5.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="-14"
+          data-inicio="top 98%"
+          data-fin="bottom 28%"
+          data-bajada="36"
+          data-subida="-34"
+          draggable="false"
+          class="pointer-events-none absolute left-[8%] top-[6%] w-[clamp(5rem,14vw,10.5rem)] select-none will-change-transform">
+        <img
+          src="media/img/mancha-3.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="11"
+          data-inicio="top 92%"
+          data-fin="bottom 20%"
+          data-bajada="54"
+          data-subida="-46"
+          draggable="false"
+          class="pointer-events-none absolute left-[46%] top-[28%] w-[clamp(4.5rem,12.5vw,9.5rem)] select-none will-change-transform">
+        <img
+          src="media/img/mancha-2.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="19"
+          data-inicio="top 86%"
+          data-fin="bottom 14%"
+          data-bajada="68"
+          data-subida="-58"
+          draggable="false"
+          class="pointer-events-none absolute right-[9%] top-[14%] w-[clamp(5.5rem,15vw,11.5rem)] select-none will-change-transform">
+      </div>
+
+      <!-- Grupo 2: tramo intermedio, más escalonado -->
+      <div data-grupo-interludio-footer class="relative h-[17svh] min-h-[6.5rem] w-full md:h-[19svh]">
+        <img
+          src="media/img/mancha-6.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="-18"
+          data-inicio="top 94%"
+          data-fin="bottom 22%"
+          data-bajada="48"
+          data-subida="-42"
+          draggable="false"
+          class="pointer-events-none absolute left-[18%] top-[12%] w-[clamp(4.75rem,13vw,10rem)] select-none will-change-transform">
+        <img
+          src="media/img/mancha-8.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="-9"
+          data-inicio="top 88%"
+          data-fin="bottom 16%"
+          data-bajada="66"
+          data-subida="-56"
+          draggable="false"
+          class="pointer-events-none absolute left-[42%] top-[36%] w-[clamp(5.5rem,16vw,12rem)] select-none will-change-transform">
+        <img
+          src="media/img/mancha-4.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="15"
+          data-inicio="top 82%"
+          data-fin="bottom 10%"
+          data-bajada="82"
+          data-subida="-68"
+          draggable="false"
+          class="pointer-events-none absolute right-[16%] top-[20%] w-[clamp(4.75rem,13.5vw,10rem)] select-none will-change-transform">
+      </div>
+
+      <!-- Grupo 3: cierre antes del footer, entrada tardía -->
+      <div data-grupo-interludio-footer class="relative h-[15svh] min-h-[5.5rem] w-full md:h-[17svh]">
+        <img
+          src="media/img/mancha-7.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="-12"
+          data-inicio="top 90%"
+          data-fin="bottom 18%"
+          data-bajada="58"
+          data-subida="-48"
+          draggable="false"
+          class="pointer-events-none absolute left-[28%] top-[18%] w-[clamp(4.5rem,12vw,9rem)] select-none will-change-transform">
+        <img
+          src="media/img/mancha-2.png"
+          alt=""
+          data-mancha-interludio-footer
+          data-giro="14"
+          data-inicio="top 80%"
+          data-fin="bottom 8%"
+          data-bajada="84"
+          data-subida="-64"
+          draggable="false"
+          class="pointer-events-none absolute right-[26%] top-[30%] w-[clamp(5rem,14vw,10.5rem)] select-none will-change-transform">
+      </div>
+
+    </div>
+  </section>
+
+  <section
+  id="acceso-info"
+  aria-label="Ir a información"
+  class="relative z-10 -mt-[clamp(6rem,18vw,13rem)] w-full px-margen pt-2 pb-[clamp(1.75rem,4vh,3rem)]">
+  <div class="relative w-full">
+    <a
+      href="info.html"
+      aria-label="Ver información de Mucha Mancha"
+      class="group relative block h-[clamp(20rem,80svh,88svh)] w-full overflow-hidden focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-azulon">
+      <img
+        src="media/img/bar-1.png"
+        alt="Ir a información de Mucha Mancha"
+        draggable="false"
+        class="block h-full w-full max-w-none select-none object-cover object-center">
+    </a>
+
+    <a
+      href="info.html"
+      tabindex="-1"
+      aria-hidden="true"
+      class="absolute bottom-0 left-1/2 z-20 block w-[clamp(12rem,32vw,26rem)] -translate-x-1/2 translate-y-[35%]">
+      <img
+        src="media/img/titulo-5.png"
+        alt=""
+        draggable="false"
+        class="block h-auto w-full select-none">
+    </a>
+  </div>
+
+  <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
+    <p class="m-0 font-visita text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
+      Gracias por su visita
+    </p>
+  </div>
+</section>
 
 
-  </main>
+</main>
+  
+<footer class="relative mt-16 w-full max-w-full overflow-x-clip px-margen pt-16 pb-5 md:mt-24 md:pt-20 md:pb-6">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 top-[clamp(4rem,12vw,8.5rem)] -z-10 bg-azulon">
+    </div>
 
-  <footer class="px-margen"></footer>
+    <div class="mx-auto flex w-full max-w-[90rem] flex-col gap-6 md:gap-8">
+      <div class="flex w-full justify-center translate-y-2 md:translate-y-3">
+        <img
+          src="media/img/logo-footer.png"
+          alt="Mucha Mancha"
+          data-sticker-footer
+          draggable="false"
+          class="block h-auto w-[clamp(13rem,42vw,31rem)] max-w-full select-none object-contain opacity-0 drop-shadow-sm will-change-transform">
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+        <ul class="m-0 flex list-none items-center gap-2.5 p-0 sm:gap-3">
+          <li>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Mucha Mancha"
+              class="flex size-11 items-center justify-center rounded-xl bg-[#D9D9D9] text-azulon transition hover:scale-105 hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco sm:size-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 sm:size-6">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://wa.me/34600000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp de Mucha Mancha"
+              class="flex size-11 items-center justify-center rounded-xl bg-[#D9D9D9] text-azulon transition hover:scale-105 hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco sm:size-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 sm:size-6">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="mailto:hola@muchamancha.es"
+              aria-label="Enviar correo a Mucha Mancha"
+              class="flex size-11 items-center justify-center rounded-xl bg-[#D9D9D9] text-azulon transition hover:scale-105 hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco sm:size-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 sm:size-6">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <div class="flex flex-col justify-center font-texto text-sm font-normal leading-snug text-blanco/90 sm:text-base">
+          <p class="m-0">C/ En un lugar de la Mancha, Toledo</p>
+          <p class="m-0">10:00h - 21:00h</p>
+        </div>
+      </div>
+    </div>
+  </footer>
 
   <div
     id="ingredientes-modal"
@@ -627,6 +828,35 @@
       <ul id="ingredientes-lista" class="m-0 mt-5 grid list-none gap-1.5 p-0 font-texto text-base font-medium leading-snug text-negro md:text-lg [&>li]:before:content-['-']"></ul>
     </div>
   </div>
+
+  <div
+  id="dibujo-enviado-modal"
+  inert
+  data-abierto="false"
+  class="group invisible fixed inset-0 z-[90] flex items-center justify-center p-4 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:p-8">
+  <div
+    id="dibujo-enviado-tarjeta"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="dibujo-enviado-texto"
+    class="relative flex min-h-[16rem] w-full max-w-[34rem] scale-95 flex-col items-center justify-center rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-8 py-14 text-center transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 sm:px-12">
+
+    <button
+      id="dibujo-enviado-cerrar"
+      type="button"
+      aria-label="Cerrar aviso"
+      class="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full border-[3px] border-tomate bg-azulon text-blanco transition hover:scale-110 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:right-5 md:top-5">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" class="size-3.5">
+        <path d="M6 6l12 12" />
+        <path d="M18 6L6 18" />
+      </svg>
+    </button>
+
+    <p id="dibujo-enviado-texto" class="m-0 font-texto text-[clamp(1.25rem,2.6vw,2rem)] font-semibold uppercase leading-tight text-negro">
+      UNA NUEVA MANCHA EN EL HISTORIAL, PRONTO ESTARÁ EN EL TABLERO
+    </p>
+  </div>
+</div>
 
 </body>
 </html>

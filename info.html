@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="es" class="overscroll-y-none">
 
@@ -9,6 +8,7 @@
 
   <link rel="icon" type="image/png" href="media/img/logo-favicon2.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="preconnect" href="https://p.typekit.net" crossorigin>
   <link rel="stylesheet" href="https://use.typekit.net/oit4vkh.css">
   <link rel="stylesheet" href="css/styles.css">
@@ -26,6 +26,7 @@
 
       --font-titulo: "cc-matinee-idol", sans-serif;
       --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+      --font-visita: "Athelas", serif;
 
       --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
 
@@ -39,30 +40,28 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script defer src="js/main.js"></script>
 </head>
 
 <body class="relative min-h-screen overscroll-y-none bg-blanco font-texto text-negro antialiased">
 
-  <!-- BARRA DE PROGRESO -->
   <div
     id="barra-progreso-scroll"
     aria-hidden="true"
     class="pointer-events-none fixed inset-x-0 top-0 z-60 h-2 w-full bg-gris">
     <div
       id="barra-progreso-relleno"
-      class="h-full w-full origin-left scale-x-0 bg-azulon will-change-transform">
+      class="h-full w-full origin-left scale-x-0 bg-tomate will-change-transform">
     </div>
   </div>
 
-  <!-- FONDO DE SERVILLETA -->
   <div
     id="fondo-servilleta"
     aria-hidden="true"
     class="pointer-events-none fixed inset-0 -z-10 bg-[url('media/img/servilleta-fondo.png')] bg-top bg-repeat-y bg-size-[max(100vw,clamp(1000px,145svh,1440px))_auto]">
   </div>
 
-  <!-- HEADER -->
   <header
     id="cabecera"
     data-scrolling="false"
@@ -70,7 +69,6 @@
 
     <div class="relative z-10 flex items-center justify-between">
 
-      <!-- LOGO DEL HEADER -->
       <a
         href="index.html#inicio"
         aria-label="Volver al inicio"
@@ -81,7 +79,6 @@
           class="h-10 w-auto object-contain md:h-11">
       </a>
 
-      <!-- MENÚ -->
       <nav aria-label="Principal" class="flex items-center md:mx-auto">
 
         <div
@@ -126,7 +123,6 @@
           </ul>
         </div>
 
-        <!-- BOTÓN MENÚ MÓVIL -->
         <button
           id="boton-menu"
           type="button"
@@ -171,12 +167,10 @@
 
   <main>
 
-    <!-- PORTADA DE INFORMACIÓN -->
     <section
       id="inicio"
       class="relative flex min-h-svh w-full items-start justify-center overflow-hidden px-margen pt-28 md:items-center md:pt-20">
 
-      <!-- VÍDEO DE FONDO -->
       <video
         id="video-portada-info"
         class="absolute inset-0 z-0 h-full w-full object-cover"
@@ -186,14 +180,9 @@
         playsinline
         preload="auto"
         aria-hidden="true">
-
-        <source
-          src="media/videos/video-informacion.mp4" type="video/mp4"
-          type="video/mp4">
-
+        <source src="media/videos/video-informacion.mp4" type="video/mp4">
       </video>
 
-      <!-- LOGO CENTRAL Y MANCHAS ESTÁTICAS -->
       <h1 class="relative z-10 m-0 flex w-full justify-center">
 
         <span class="relative block w-[clamp(16.5rem,52vw,34rem)] max-w-full">
@@ -231,7 +220,6 @@
 
     <aside aria-label="Marquesina de bocadillos y logo" class="marquesina-continua relative w-full overflow-hidden">
       <div class="marquesina-continua__pista flex w-max">
-        <!-- Mitad A (2 repeticiones del patrón) -->
         <div class="flex shrink-0">
           <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
             <img src="media/img/bocadillo-marquesina-1.png" alt="Bocadillo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
@@ -260,7 +248,6 @@
           </div>
         </div>
 
-        <!-- Mitad B (réplica exacta de la Mitad A) -->
         <div aria-hidden="true" class="flex shrink-0">
           <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
             <img src="media/img/bocadillo-marquesina-3.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
@@ -291,14 +278,520 @@
       </div>
     </aside>
 
-    <!-- CONTENIDO DE INFORMACIÓN -->
-    <section id="contenido-informacion" class="relative min-h-svh w-full px-margen py-16 md:py-24">
-      <!-- Aquí desarrollaremos las siguientes secciones de Información -->
+    <section
+      id="historia-bar"
+      aria-label="Historia de Mucha Mancha"
+      class="relative z-10 mt-0 w-full px-margen pt-[clamp(2rem,5vh,4rem)] pb-[clamp(0.5rem,2vh,1.5rem)] md:mt-10">
+
+      <div class="relative w-full">
+
+        <div class="flex w-full flex-col gap-2 min-[401px]:h-[clamp(20rem,80svh,88svh)] min-[401px]:flex-row min-[401px]:gap-3">
+          <div class="relative h-[clamp(20rem,70svh,80svh)] w-full min-w-0 overflow-hidden min-[401px]:h-full min-[401px]:w-auto min-[401px]:flex-2">
+            <img
+              src="media/img/bar-1.png"
+              alt="Fachada de Mucha Mancha en Madrid"
+              draggable="false"
+              class="block h-full w-full max-w-none select-none object-cover object-center">
+          </div>
+
+          <div class="relative aspect-video w-full min-w-0 overflow-hidden min-[401px]:aspect-auto min-[401px]:h-full min-[401px]:w-auto min-[401px]:flex-3">
+            <img
+              src="media/img/bar-2.png"
+              alt="Barra y ambiente histórico de Mucha Mancha en Madrid"
+              draggable="false"
+              class="block h-full w-full max-w-none select-none object-cover object-center">
+          </div>
+        </div>
+
+        <div
+          id="interludio-manchas-info"
+          aria-hidden="true"
+          class="pointer-events-none absolute inset-0 z-20 flex flex-col">
+
+          <div data-grupo-interludio-info class="relative h-1/2 w-full">
+            <img
+              src="media/img/mancha-6.png"
+              alt=""
+              data-mancha-interludio-info
+              data-giro="-16"
+              data-inicio="top 92%"
+              data-bajada="240"
+              draggable="false"
+              class="pointer-events-none absolute left-[6%] top-[6%] w-[clamp(5rem,14vw,10.5rem)] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-4.png"
+              alt=""
+              data-mancha-interludio-info
+              data-giro="12"
+              data-inicio="top 86%"
+              data-bajada="280"
+              draggable="false"
+              class="pointer-events-none absolute left-[44%] top-[24%] w-[clamp(4.5rem,12.5vw,9.5rem)] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-8.png"
+              alt=""
+              data-mancha-interludio-info
+              data-giro="18"
+              data-inicio="top 80%"
+              data-bajada="320"
+              draggable="false"
+              class="pointer-events-none absolute right-[8%] top-[10%] w-[clamp(5.5rem,15vw,11.5rem)] select-none opacity-0 will-change-transform">
+          </div>
+
+          <div data-grupo-interludio-info class="relative h-1/2 w-full">
+            <img
+              src="media/img/mancha-3.png"
+              alt=""
+              data-mancha-interludio-info
+              data-giro="-12"
+              data-inicio="top 90%"
+              data-bajada="260"
+              draggable="false"
+              class="pointer-events-none absolute left-[16%] top-[14%] w-[clamp(4.75rem,13vw,10rem)] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-5.png"
+              alt=""
+              data-mancha-interludio-info
+              data-giro="-8"
+              data-inicio="top 84%"
+              data-bajada="300"
+              draggable="false"
+              class="pointer-events-none absolute left-[42%] top-[32%] w-[clamp(5.5rem,16vw,12rem)] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-7.png"
+              alt=""
+              data-mancha-interludio-info
+              data-giro="16"
+              data-inicio="top 78%"
+              data-bajada="340"
+              draggable="false"
+              class="pointer-events-none absolute right-[15%] top-[18%] w-[clamp(4.75rem,13.5vw,10rem)] select-none opacity-0 will-change-transform">
+          </div>
+
+        </div>
+      </div>
+
+      <div class="mt-8 flex w-full flex-col gap-5 font-texto text-base text-justify leading-relaxed text-negro/90 md:mt-10 md:text-lg">
+        <p class="m-0">
+          En 1960 nació Mucha Mancha como un mostrador pequeño pensado para quienes madrugaban, discutían de fútbol o cerraban la tarde con algo caliente entre las manos. Desde el primer día, la regla fue tan simple como exigente: barras crujientes, guisos a fuego lento y bocadillos generosos que no necesitaban adornos para convencer a todo el barrio.
+        </p>
+        <p class="m-0">
+          Con las décadas, el bar de paso se convirtió en un punto de encuentro intergeneracional donde vecinos, estudiantes y artistas comparten mesa, servilletas garabateadas y sobremesas sin reloj. Hoy seguimos defendiendo la misma idea de comunidad: una cocina honesta, sin prisas ni poses, donde cada bocata sigue siendo la excusa perfecta para volver a vernos.
+        </p>
+      </div>
+    </section>
+
+     <section id="contenido-informacion" class="relative w-full overflow-x-clip px-margen pt-12 pb-16 md:pt-20 md:pb-24">
+      <div class="grid w-full grid-cols-1 items-start gap-10 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] md:items-end md:gap-16">
+
+        <div data-grupo-contenido class="relative w-full">
+          <div class="relative isolate z-0 h-88 w-full overflow-hidden rounded-3xl border-12 border-azulon bg-blanco md:h-104">
+            <div class="size-full overflow-hidden rounded-xl border-8 border-chicle">
+              <div
+                id="mapa-local"
+                role="region"
+                aria-label="Mapa con la ubicación de Mucha Mancha en Toledo. Haz clic para ver la ruta en Google Maps"
+                class="size-full cursor-pointer">
+              </div>
+            </div>
+          </div>
+
+          <img
+            src="media/img/mancha-4.png"
+            alt=""
+            aria-hidden="true"
+            data-mancha-contenido
+            data-giro="-14"
+            data-inicio="top 85%"
+            data-bajada="50"
+            draggable="false"
+            class="pointer-events-none absolute -left-[4%] -top-[10%] z-20 w-[clamp(5rem,16vw,11rem)] select-none opacity-0 will-change-transform">
+          <img
+            src="media/img/mancha-7.png"
+            alt=""
+            aria-hidden="true"
+            data-mancha-contenido
+            data-giro="16"
+            data-inicio="top 80%"
+            data-bajada="60"
+            draggable="false"
+            class="pointer-events-none absolute -right-[3%] top-[28%] z-20 w-[clamp(4.5rem,13vw,9rem)] select-none opacity-0 will-change-transform">
+          <img
+            src="media/img/mancha-3.png"
+            alt=""
+            aria-hidden="true"
+            data-mancha-contenido
+            data-giro="-10"
+            data-inicio="top 75%"
+            data-bajada="55"
+            draggable="false"
+            class="pointer-events-none absolute -bottom-[10%] left-[30%] z-20 w-[clamp(5rem,15vw,10.5rem)] select-none opacity-0 will-change-transform">
+        </div>
+
+                <div id="horario-contenedor" data-grupo-contenido class="relative flex flex-col gap-5">
+          <h2 class="m-0 font-texto text-2xl font-semibold text-tomate md:text-3xl">Horario:</h2>
+
+          <dl class="m-0 flex flex-col gap-1 font-texto text-xl font-semibold text-azulon md:text-2xl">
+            <div data-dia-horario class="flex flex-wrap items-baseline justify-between gap-x-6 opacity-0">
+              <dt>Martes</dt>
+              <dd class="m-0">10:00h - 21:00h</dd>
+            </div>
+            <div data-dia-horario class="flex flex-wrap items-baseline justify-between gap-x-6 opacity-0">
+              <dt>Miércoles</dt>
+              <dd class="m-0">10:00h - 21:00h</dd>
+            </div>
+            <div data-dia-horario class="flex flex-wrap items-baseline justify-between gap-x-6 opacity-0">
+              <dt>Jueves</dt>
+              <dd class="m-0">10:00h - 21:00h</dd>
+            </div>
+            <div data-dia-horario class="flex flex-wrap items-baseline justify-between gap-x-6 opacity-0">
+              <dt>Viernes</dt>
+              <dd class="m-0">10:00h - 21:00h</dd>
+            </div>
+            <div data-dia-horario class="flex flex-wrap items-baseline justify-between gap-x-6 opacity-0">
+              <dt>Sábados</dt>
+              <dd class="m-0">10:00h - 21:00h</dd>
+            </div>
+            <div data-dia-horario class="flex flex-wrap items-baseline justify-between gap-x-6 opacity-0">
+              <dt>Domingos</dt>
+              <dd class="m-0">10:00h - 17:00h</dd>
+            </div>
+          </dl>
+
+          <p data-dia-horario class="m-0 font-texto text-base font-semibold uppercase text-negro/80 opacity-0 md:text-lg">
+            Lunes cerrado por descanso
+          </p>
+
+          <img
+            src="media/img/mancha-5.png"
+            alt=""
+            aria-hidden="true"
+            data-mancha-contenido
+            data-giro="12"
+            data-inicio="top 85%"
+            data-bajada="50"
+            draggable="false"
+            class="pointer-events-none absolute -right-[6%] -top-[14%] z-20 w-[clamp(5rem,15vw,10rem)] select-none opacity-0 will-change-transform">
+          <img
+            src="media/img/mancha-8.png"
+            alt=""
+            aria-hidden="true"
+            data-mancha-contenido
+            data-giro="-18"
+            data-inicio="top 75%"
+            data-bajada="60"
+            draggable="false"
+            class="pointer-events-none absolute -left-[8%] top-[42%] z-20 w-[clamp(4.5rem,13vw,9rem)] select-none opacity-0 will-change-transform">
+          <img
+            src="media/img/mancha-6.png"
+            alt=""
+            aria-hidden="true"
+            data-mancha-contenido
+            data-giro="8"
+            data-inicio="top 70%"
+            data-bajada="55"
+            draggable="false"
+            class="pointer-events-none absolute -bottom-[12%] right-[4%] z-20 w-[clamp(4.5rem,12vw,8.5rem)] select-none opacity-0 will-change-transform">
+        </div>
+    </section>
+
+        <section id="imagenes-giratorias" aria-label="Imágenes de Mucha Mancha" class="relative w-full overflow-x-clip px-margen py-8 md:py-12">
+      <div class="mx-auto flex w-full max-w-7xl flex-col gap-0">
+
+        <div class="relative z-10 flex w-full justify-start">
+          <div data-grupo-imagen class="relative w-[clamp(11rem,38vw,26rem)]">
+
+            <img
+              src="media/img/mancha-4.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="-12"
+              data-bajada="90"
+              draggable="false"
+              class="pointer-events-none absolute -left-[14%] -top-[8%] z-0 w-[46%] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-3.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="10"
+              data-bajada="110"
+              draggable="false"
+              class="pointer-events-none absolute left-[30%] -bottom-[12%] z-0 w-[38%] select-none opacity-0 will-change-transform">
+
+            <div data-aparicion-giro data-lado="izquierda" class="relative z-10 w-full opacity-0 will-change-transform">
+              <img
+                src="media/img/imagen-scroll-1.png"
+                alt="Imagen 1 de Mucha Mancha"
+                data-giro-scroll
+                data-sentido="1"
+                draggable="false"
+                class="block h-auto w-full select-none will-change-transform">
+            </div>
+
+            <img
+              src="media/img/mancha-7.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="16"
+              data-bajada="100"
+              draggable="false"
+              class="pointer-events-none absolute -right-[16%] bottom-[8%] z-20 w-[40%] select-none opacity-0 will-change-transform">
+          </div>
+        </div>
+
+        <div class="relative z-10 -mt-[clamp(3rem,16vw,11rem)] flex w-full justify-end">
+          <div data-grupo-imagen class="relative w-[clamp(11rem,38vw,26rem)]">
+
+            <img
+              src="media/img/mancha-5.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="12"
+              data-bajada="90"
+              draggable="false"
+              class="pointer-events-none absolute -right-[14%] -top-[10%] z-0 w-[50%] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-6.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="-8"
+              data-bajada="110"
+              draggable="false"
+              class="pointer-events-none absolute right-[20%] -bottom-[12%] z-0 w-[36%] select-none opacity-0 will-change-transform">
+
+            <div data-aparicion-giro data-lado="derecha" class="relative z-10 w-full opacity-0 will-change-transform">
+              <img
+                src="media/img/imagen-scroll-2.png"
+                alt="Imagen 2 de Mucha Mancha"
+                data-giro-scroll
+                data-sentido="-1"
+                draggable="false"
+                class="block h-auto w-full select-none will-change-transform">
+            </div>
+
+            <img
+              src="media/img/mancha-8.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="-18"
+              data-bajada="100"
+              draggable="false"
+              class="pointer-events-none absolute -left-[16%] top-[40%] z-20 w-[42%] select-none opacity-0 will-change-transform">
+          </div>
+        </div>
+
+        <div class="relative z-10 -mt-[clamp(3rem,16vw,11rem)] flex w-full justify-start">
+          <div data-grupo-imagen class="relative w-[clamp(11rem,38vw,26rem)]">
+
+            <img
+              src="media/img/mancha-4.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="14"
+              data-bajada="90"
+              draggable="false"
+              class="pointer-events-none absolute -right-[14%] top-[34%] z-0 w-[46%] select-none opacity-0 will-change-transform">
+            <img
+              src="media/img/mancha-7.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="-10"
+              data-bajada="110"
+              draggable="false"
+              class="pointer-events-none absolute left-[24%] -bottom-[10%] z-0 w-[34%] select-none opacity-0 will-change-transform">
+
+            <div data-aparicion-giro data-lado="izquierda" class="relative z-10 w-full opacity-0 will-change-transform">
+              <img
+                src="media/img/imagen-scroll-3.png"
+                alt="Imagen 3 de Mucha Mancha"
+                data-giro-scroll
+                data-sentido="1"
+                draggable="false"
+                class="block h-auto w-full select-none will-change-transform">
+            </div>
+
+            <img
+              src="media/img/mancha-2.png"
+              alt=""
+              aria-hidden="true"
+              data-mancha-imagen
+              data-rotacion="-14"
+              data-bajada="100"
+              draggable="false"
+              class="pointer-events-none absolute -left-[12%] top-[6%] z-20 w-[40%] select-none opacity-0 will-change-transform">
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="resenas" aria-label="Reseñas" class="relative w-full overflow-x-clip px-margen pb-8 md:pb-12">
+      <h2 class="sr-only">Reseñas</h2>
+
+      <div id="resenas-escenario" class="flex w-full flex-col gap-4 md:gap-5">
+        <div data-ranura class="relative h-48 w-full md:h-36">
+          <div data-contenedor class="relative size-full opacity-0"></div>
+        </div>
+        <div data-ranura class="relative h-48 w-full md:h-36">
+          <div data-contenedor class="relative size-full opacity-0"></div>
+        </div>
+        <div data-ranura class="relative h-48 w-full md:h-36">
+          <div data-contenedor class="relative size-full opacity-0"></div>
+        </div>
+      </div>
+
+      <div id="resenas-plantillas" class="hidden" aria-hidden="true">
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-chicle will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“El bocata de calamares es de otro planeta. Salí con la servilleta hecha un cuadro y con ganas de repetir.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Lucía, vecina de siempre</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-tomate bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Barra crujiente, guiso a fuego lento y cero postureo. Así tiene que ser un bar de verdad.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Marcos, estudiante</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Vengo desde hace treinta años y sigue sabiendo igual de bien. Lo de las sobremesas sin reloj es verdad.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Don Anselmo, cliente fijo</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-chicle bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Bocatas enormes, trato de barrio y un ambiente que te hace sentir en casa desde que cruzas la puerta.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Carmen, artista</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-chicle bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Fui a por un bocadillo rápido y me quedé toda la tarde charlando con medio barrio. Volveré mañana.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Javi, repartidor</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-chicle will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-tomate bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“El de lomo con pimientos me ha arreglado la semana. Y encima te garabateas la servilleta mientras esperas.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Irene, diseñadora</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-gris will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Cocina honesta, sin prisas ni poses. Se nota que llevan desde 1960 haciendo las cosas bien.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Paloma, vecina</p>
+          </div>
+        </article>
+
+        <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
+          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-gris bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Mancha, mancha y más mancha. Salí con la camiseta perdida y con la barriga feliz. Lo recomiendo mil.”</p>
+            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Álvaro, turista con suerte</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
+        <p class="m-0 font-visita text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
+          Gracias por su visita
+        </p>
+      </div>
     </section>
 
   </main>
 
-  <footer class="px-margen"></footer>
+  <footer class="relative mt-16 w-full max-w-full overflow-x-clip px-margen pt-16 pb-5 md:mt-24 md:pt-20 md:pb-6">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 top-[clamp(4rem,12vw,8.5rem)] -z-10 bg-azulon">
+    </div>
+
+    <div class="mx-auto flex w-full max-w-[90rem] flex-col gap-6 md:gap-8">
+      <div class="flex w-full justify-center translate-y-2 md:translate-y-3">
+        <img
+          src="media/img/logo-footer.png"
+          alt="Mucha Mancha"
+          data-sticker-footer
+          draggable="false"
+          class="block h-auto w-[clamp(13rem,42vw,31rem)] max-w-full select-none object-contain opacity-0 drop-shadow-sm will-change-transform">
+      </div>
+
+      <div class="flex flex-wrap items-center gap-4 sm:gap-5">
+        <ul class="m-0 flex list-none items-center gap-2.5 p-0 sm:gap-3">
+          <li>
+            <a
+              href="https://instagram.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Mucha Mancha"
+              class="flex size-11 items-center justify-center rounded-xl bg-[#D9D9D9] text-azulon transition hover:scale-105 hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco sm:size-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 sm:size-6">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://wa.me/34600000000"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp de Mucha Mancha"
+              class="flex size-11 items-center justify-center rounded-xl bg-[#D9D9D9] text-azulon transition hover:scale-105 hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco sm:size-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 sm:size-6">
+                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+              </svg>
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="mailto:hola@muchamancha.es"
+              aria-label="Enviar correo a Mucha Mancha"
+              class="flex size-11 items-center justify-center rounded-xl bg-[#D9D9D9] text-azulon transition hover:scale-105 hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco sm:size-12">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 sm:size-6">
+                <rect width="20" height="16" x="2" y="4" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+
+        <div class="flex flex-col justify-center font-texto text-sm font-normal leading-snug text-blanco/90 sm:text-base">
+          <p class="m-0">C/ En un lugar de la Mancha, Toledo</p>
+          <p class="m-0">10:00h - 21:00h</p>
+        </div>
+      </div>
+    </div>
+  </footer>
 
 </body>
 </html>
