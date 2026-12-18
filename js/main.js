@@ -40,6 +40,16 @@ const setProgresoX = barraProgresoRelleno
   mancha.addEventListener("error", avisar);
 });
 
+manchasGaleria.forEach((mancha) => {
+  const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
+
+  if (mancha.complete && mancha.naturalWidth === 0) {
+    avisar();
+  }
+
+  mancha.addEventListener("error", avisar);
+});
+
 const BREAKPOINT_MD = 1024;
 const BREAKPOINT_LG = 1440;
 const esEscritorio = () => window.innerWidth >= BREAKPOINT_MD;
