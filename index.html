@@ -23,6 +23,7 @@
 
       --font-titulo: "cc-matinee-idol", sans-serif;
       --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+      --font-visita: "Athelas", serif;
 
       --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
 
@@ -690,35 +691,41 @@
     </div>
   </section>
 
-  <!-- ACCESO A INFO.HTML -->
   <section
-    id="acceso-info"
-    aria-label="Ir a información"
-    class="relative z-10 -mt-[clamp(6rem,18vw,13rem)] w-full px-margen pt-2 pb-[clamp(1.75rem,4vh,3rem)]">
+  id="acceso-info"
+  aria-label="Ir a información"
+  class="relative z-10 -mt-[clamp(6rem,18vw,13rem)] w-full px-margen pt-2 pb-[clamp(1.75rem,4vh,3rem)]">
+  <div class="relative w-full">
     <a
       href="info.html"
       aria-label="Ver información de Mucha Mancha"
       class="group relative block h-[clamp(20rem,80svh,88svh)] w-full overflow-hidden focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-azulon">
       <img
-        src="https://picsum.photos/seed/muchamancha-info-a/1920/1080"
+        src="media/img/bar-1.png"
         alt="Ir a información de Mucha Mancha"
         draggable="false"
-        class="block h-full w-full max-w-none select-none object-cover object-center transition-opacity duration-300 group-hover:opacity-0 group-focus-visible:opacity-0">
-
-      <img
-        src="https://picsum.photos/seed/muchamancha-info-b/1920/1080"
-        alt=""
-        aria-hidden="true"
-        draggable="false"
-        class="pointer-events-none absolute inset-0 h-full w-full max-w-none select-none object-cover object-center opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
+        class="block h-full w-full max-w-none select-none object-cover object-center">
     </a>
 
-    <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
-      <p class="m-0 font-texto text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
-        Gracias por su visita
-      </p>
-    </div>
-  </section>
+    <a
+      href="info.html"
+      tabindex="-1"
+      aria-hidden="true"
+      class="absolute bottom-0 left-1/2 z-20 block w-[clamp(12rem,32vw,26rem)] -translate-x-1/2 translate-y-[35%]">
+      <img
+        src="media/img/titulo-5.png"
+        alt=""
+        draggable="false"
+        class="block h-auto w-full select-none">
+    </a>
+  </div>
+
+  <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
+    <p class="m-0 font-visita text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
+      Gracias por su visita
+    </p>
+  </div>
+</section>
 
 
 </main>

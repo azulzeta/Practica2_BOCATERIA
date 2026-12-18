@@ -578,11 +578,6 @@ document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
   });
 });
 
-/* ------------------------------------------------------------------ */
-/* TABLERO DE SERVILLETAS                                              */
-/* - Siempre dentro del margen (se calcula la caja real tras rotar)    */
-/* - Aparecen al bajar y desaparecen al volver a subir                 */
-/* ------------------------------------------------------------------ */
 if (seccionTablero) {
   const piezas = gsap.utils.toArray(".servilleta-chincheta", seccionTablero);
 
@@ -590,7 +585,7 @@ if (seccionTablero) {
     const estilos = window.getComputedStyle(seccionTablero);
     const margenIzq = parseFloat(estilos.paddingLeft) || 0;
     const margenDer = parseFloat(estilos.paddingRight) || 0;
-    const margenVert = margenIzq; // mismo margen arriba y abajo
+    const margenVert = margenIzq;
 
     const limiteIzq = margenIzq;
     const limiteDer = seccionTablero.clientWidth - margenDer;
@@ -603,16 +598,13 @@ if (seccionTablero) {
       const rotacion = Number(pieza.dataset.rot) || 0;
       pieza.style.zIndex = String(Number(pieza.dataset.z) || 10);
 
-      // offsetWidth/offsetHeight ignoran transformaciones (tamaño sin rotar ni escalar)
       const w = pieza.offsetWidth;
       const h = pieza.offsetHeight;
 
-      // Caja envolvente real de la pieza rotada (la rotación es sobre el centro)
       const rad = (Math.abs(rotacion) * Math.PI) / 180;
       const wRot = w * Math.cos(rad) + h * Math.sin(rad);
       const hRot = w * Math.sin(rad) + h * Math.cos(rad);
 
-      // Rango válido para x/y (esquina superior izquierda sin rotar)
       const xMin = limiteIzq + (wRot - w) / 2;
       const xMax = limiteDer - (wRot + w) / 2;
       const yMin = limiteSup + (hRot - h) / 2;
@@ -644,7 +636,6 @@ if (seccionTablero) {
           scrollTrigger: {
             trigger: pieza,
             start: "top 88%",
-            // Al bajar aparece; al volver a subir por encima del punto, desaparece
             toggleActions: "play none none reverse",
           },
         }
@@ -665,7 +656,6 @@ if (seccionTablero) {
     }, 150);
   });
 
-  // Reposiciona cuando todo ha cargado (el alto de la sección puede cambiar)
   window.addEventListener("load", posicionarPiezas);
 }
 
@@ -808,8 +798,6 @@ if (botonGanador && fotoGanadora && selloGanador) {
 
     gsap.set(fotoGanadora, { filter: "grayscale(0%)" });
 
-    selloGanador.classList.add("hidden");
-
     gsap.to(otrasFotos, {
       filter: "grayscale(100%)",
       duration: 0.6,
@@ -893,9 +881,6 @@ if (visorServilletero) {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* NAVEGACIÓN BOTONES SECCIÓN SERVILLETA                               */
-/* ------------------------------------------------------------------ */
 const enlacesSeccionServilleta = [
   { boton: document.getElementById("boton-ver-manchas"), destino: document.getElementById("tablero") },
   { boton: document.getElementById("boton-crear-mancha"), destino: document.getElementById("dibujos") },
@@ -905,32 +890,22 @@ enlacesSeccionServilleta.forEach(({ boton, destino }) => {
   if (!boton || !destino) return;
 
   boton.addEventListener("click", () => {
-    if (typeof navegacionDirectaActiva !== "undefined") {
-      navegacionDirectaActiva = true;
-    }
-    if (typeof secuenciaPresentacionBloqueando !== "undefined") {
-      secuenciaPresentacionBloqueando = false;
-    }
-    if (typeof sincronizarEstadoScroll === "function") {
-      sincronizarEstadoScroll();
-    }
+    navegacionDirectaActiva = true;
+    secuenciaPresentacionBloqueando = false;
+    sincronizarEstadoScroll();
 
     if (window.lenis) {
       window.lenis.scrollTo(destino, {
         duration: 1.4,
         onComplete: () => {
-          if (typeof navegacionDirectaActiva !== "undefined") {
-            navegacionDirectaActiva = false;
-          }
+          navegacionDirectaActiva = false;
         },
       });
     } else {
       destino.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (typeof navegacionDirectaActiva !== "undefined") {
-        window.setTimeout(() => {
-          navegacionDirectaActiva = false;
-        }, 1200);
-      }
+      window.setTimeout(() => {
+        navegacionDirectaActiva = false;
+      }, 1200);
     }
   });
 });
@@ -977,12 +952,6 @@ if (seccionInterludioManchas) {
   });
 }
 
-
-
-/* ------------------------------------------------------------------ */
-/* DIBUJOS: LIENZO INTERACTIVO Y MODAL DE ENVÍO                       */
-/* ------------------------------------------------------------------ */
-
 const lienzoDibujo = document.getElementById("lienzo-dibujo");
 const botonActivarDibujo = document.getElementById("activar-dibujo");
 const botonBorrarDibujo = document.getElementById("borrar-dibujo");
@@ -1013,7 +982,6 @@ if (
   let grosorLapiz = Number(controlTamanoLapiz.value);
   let trazoActual = null;
 
-  // Trazos normalizados (0..1) para redibujar con nitidez al cambiar tamaño o DPR.
   const trazos = [];
 
   const obtenerPunto = (evento) => {
@@ -1115,7 +1083,6 @@ if (
     sincronizarEstadoBoligrafo();
   });
 
-  // Seleccionar color (sin borde/anillo azul; se mantiene aria-pressed y colorActual).
   paletaColores.querySelectorAll("[data-color]").forEach((boton) => {
     boton.addEventListener("click", () => {
       colorSeleccionado = boton.dataset.color || "#312783";
@@ -1130,12 +1097,10 @@ if (
     });
   });
 
-  // Cambiar grosor del bolígrafo.
   controlTamanoLapiz.addEventListener("input", () => {
     grosorLapiz = Number(controlTamanoLapiz.value);
   });
 
-  // Comenzar a dibujar.
   lienzoDibujo.addEventListener("pointerdown", (evento) => {
     if (!dibujoActivo) return;
 
@@ -1154,7 +1119,6 @@ if (
     dibujarTrazo(trazoActual);
   });
 
-  // Dibujar mientras se mueve el ratón, dedo o lápiz digital.
   lienzoDibujo.addEventListener("pointermove", (evento) => {
     if (!dibujando || !trazoActual) return;
 
@@ -1171,7 +1135,6 @@ if (
   botonBorrarDibujo.addEventListener("click", borrarTodosLosTrazos);
   document.addEventListener("dibujo:limpiar", borrarTodosLosTrazos);
 
-  // Ajustar el lienzo cuando cambie el tamaño del contenedor.
   const contenedorLienzo = lienzoDibujo.parentElement;
   if (contenedorLienzo) {
     const observadorLienzo = new ResizeObserver(() => {
@@ -1190,19 +1153,14 @@ if (
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* MODAL CONFIRMACIÓN: ENVIAR DIBUJO                                  */
-/* ------------------------------------------------------------------ */
 if (botonEnviarDibujo && modalDibujoEnviado && modalDibujoEnviadoCerrar && seccionDibujos) {
   let modalDibujoAbierto = false;
 
   const duracionEfectoDibujo = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.35;
 
-  const regionesPaginaDibujo = () => {
-    const cabeceraRef = typeof cabecera !== "undefined" ? cabecera : document.getElementById("cabecera");
-    return [document.querySelector("main"), cabeceraRef, document.querySelector("footer")].filter(Boolean);
-  };
+  const regionesPaginaDibujo = () =>
+    [document.querySelector("main"), cabecera, document.querySelector("footer")].filter(Boolean);
 
   const abrirModalDibujo = () => {
     if (modalDibujoAbierto) return;
@@ -1284,14 +1242,9 @@ if (botonEnviarDibujo && modalDibujoEnviado && modalDibujoEnviadoCerrar && secci
   });
 }
 
-
-
-/* ------------------------------------------------------------------ */
-/* SCROLLTRIGGER: INTERLUDIO MANCHAS PRE-FOOTER                       */
-/* ------------------------------------------------------------------ */
 const seccionInterludioFooter = document.getElementById("interludio-manchas-footer");
 
-if (seccionInterludioFooter && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+if (seccionInterludioFooter) {
   const gruposFooter = seccionInterludioFooter.querySelectorAll("[data-grupo-interludio-footer]");
   const reduceMotionFooter = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1338,13 +1291,9 @@ if (seccionInterludioFooter && typeof gsap !== "undefined" && typeof ScrollTrigg
   });
 }
 
-
-/* ------------------------------------------------------------------ */
-/* SCROLLTRIGGER: INTERLUDIO MANCHAS INFO (APARECEN Y SE FIJAN)       */
-/* ------------------------------------------------------------------ */
 const seccionInterludioInfo = document.getElementById("interludio-manchas-info");
 
-if (seccionInterludioInfo && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+if (seccionInterludioInfo) {
   const gruposInfo = seccionInterludioInfo.querySelectorAll("[data-grupo-interludio-info]");
   const reduceMotionInfo = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1389,42 +1338,39 @@ if (seccionInterludioInfo && typeof gsap !== "undefined" && typeof ScrollTrigger
   });
 }
 
+const contenedorMapa = document.getElementById("mapa-local");
 
+if (contenedorMapa && typeof L !== "undefined") {
+  const coordenadas = [39.8570, -4.0224];
+  const urlRuta = `https://www.google.com/maps/dir/?api=1&destination=${coordenadas[0]},${coordenadas[1]}&travelmode=walking`;
 
-window.addEventListener("DOMContentLoaded", () => {
-      const contenedorMapa = document.getElementById("mapa-local");
-      if (!contenedorMapa || typeof L === "undefined") return;
+  const abrirRuta = () => {
+    window.open(urlRuta, "_blank", "noopener,noreferrer");
+  };
 
-      const coordenadas = [39.8570, -4.0224];
-      const urlRuta = `https://www.google.com/maps/dir/?api=1&destination=${coordenadas[0]},${coordenadas[1]}&travelmode=walking`;
+  const mapa = L.map(contenedorMapa, {
+    center: coordenadas,
+    zoom: 16,
+    scrollWheelZoom: false,
+  });
 
-      const abrirRuta = () => {
-        window.open(urlRuta, "_blank", "noopener,noreferrer");
-      };
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 19,
+    attribution: "&copy; OpenStreetMap",
+  }).addTo(mapa);
 
-      const mapa = L.map(contenedorMapa, {
-        center: coordenadas,
-        zoom: 16,
-        scrollWheelZoom: false,
-      });
+  const marcador = L.marker(coordenadas)
+    .addTo(mapa)
+    .bindPopup("<strong>MUCHA MANCHA</strong><br>Plaza de Zocodover, Toledo<br>Clic para ver la ruta")
+    .openPopup();
 
-      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: "&copy; OpenStreetMap",
-      }).addTo(mapa);
+  mapa.on("click", abrirRuta);
+  marcador.on("click", abrirRuta);
+}
 
-      const marcador = L.marker(coordenadas)
-        .addTo(mapa)
-        .bindPopup("<strong>MUCHA MANCHA</strong><br>Plaza de Zocodover, Toledo<br>Clic para ver la ruta")
-        .openPopup();
+const seccionContenidoInfo = document.getElementById("contenido-informacion");
 
-      mapa.on("click", abrirRuta);
-      marcador.on("click", abrirRuta);
-    });
-
-    const seccionContenidoInfo = document.getElementById("contenido-informacion");
-
-if (seccionContenidoInfo && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+if (seccionContenidoInfo) {
   const manchasContenido = seccionContenidoInfo.querySelectorAll("[data-mancha-contenido]");
   const reduceMotionContenido = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -1466,9 +1412,43 @@ if (seccionContenidoInfo && typeof gsap !== "undefined" && typeof ScrollTrigger 
   });
 }
 
+
+const contenedorHorario = document.getElementById("horario-contenedor");
+const diasHorario = Array.from(document.querySelectorAll("[data-dia-horario]"));
+
+if (contenedorHorario && diasHorario.length) {
+  const reduceMotionHorario = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotionHorario) {
+    gsap.set(diasHorario, { opacity: 1, y: 0 });
+  } else {
+    diasHorario.forEach((dia) => {
+      gsap.fromTo(
+        dia,
+        {
+          opacity: 0,
+          y: 14,
+        },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 1.1,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: dia,
+            start: "top 88%",
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+  }
+}
+
+
 const logoFooterSticker = document.querySelector("[data-sticker-footer]");
 
-if (logoFooterSticker && typeof gsap !== "undefined" && typeof ScrollTrigger !== "undefined") {
+if (logoFooterSticker) {
   const movimientoSticker = gsap.matchMedia();
 
   movimientoSticker.add("(prefers-reduced-motion: no-preference)", () => {
@@ -1493,4 +1473,172 @@ if (logoFooterSticker && typeof gsap !== "undefined" && typeof ScrollTrigger !==
   movimientoSticker.add("(prefers-reduced-motion: reduce)", () => {
     gsap.set(logoFooterSticker, { opacity: 1, scale: 1, rotation: 0 });
   });
+}
+
+const ranurasResenas = Array.from(document.querySelectorAll("[data-ranura]"));
+const contenedoresResenas = Array.from(document.querySelectorAll("[data-contenedor]"));
+const plantillasResenas = Array.from(document.querySelectorAll("#resenas-plantillas > article"));
+
+if (ranurasResenas.length && contenedoresResenas.length && plantillasResenas.length) {
+  const PAUSA_RESENAS = 3;
+  const reduceMotionResenas = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const resenasMostradas = [];
+
+  const elegirIndiceResena = () => {
+    const indices = plantillasResenas.map((_, i) => i);
+    const libres = indices.filter((i) => !resenasMostradas.includes(i));
+    const candidatas = libres.length ? libres : indices;
+    return candidatas[Math.floor(Math.random() * candidatas.length)];
+  };
+
+  const crearResena = (contenedor, indice) => {
+    const resena = plantillasResenas[indice].cloneNode(true);
+    contenedor.appendChild(resena);
+    return resena;
+  };
+
+  contenedoresResenas.forEach((contenedor, posicion) => {
+    const indice = elegirIndiceResena();
+    resenasMostradas[posicion] = indice;
+    crearResena(contenedor, indice);
+  });
+
+  if (reduceMotionResenas) {
+    contenedoresResenas.forEach((contenedor) => contenedor.classList.remove("opacity-0"));
+  } else {
+    const puedeRotar = plantillasResenas.length > contenedoresResenas.length;
+    let turnoResena = 0;
+    let resenasAparecidas = 0;
+
+    const moverRanura = () => {
+      const contenedor = contenedoresResenas[turnoResena];
+      const saliente = contenedor.firstElementChild;
+      const indice = elegirIndiceResena();
+      resenasMostradas[turnoResena] = indice;
+      const entrante = crearResena(contenedor, indice);
+
+      gsap.to(saliente, {
+        xPercent: -115,
+        duration: 0.9,
+        ease: "power3.inOut",
+        onComplete: () => saliente.remove(),
+      });
+
+      gsap.fromTo(
+        entrante,
+        { xPercent: 115 },
+        { xPercent: 0, duration: 0.9, ease: "power3.inOut" }
+      );
+
+      turnoResena = (turnoResena + 1) % contenedoresResenas.length;
+      gsap.delayedCall(PAUSA_RESENAS, moverRanura);
+    };
+
+    gsap.set(contenedoresResenas, { opacity: 0, y: 120 });
+
+    ranurasResenas.forEach((ranura, posicion) => {
+      ScrollTrigger.create({
+        trigger: ranura,
+        start: "top 88%",
+        once: true,
+        onEnter: () => {
+          gsap.to(contenedoresResenas[posicion], {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            ease: "power3.out",
+            onComplete: () => {
+              resenasAparecidas += 1;
+              if (puedeRotar && resenasAparecidas === contenedoresResenas.length) {
+                gsap.delayedCall(PAUSA_RESENAS, moverRanura);
+              }
+            },
+          });
+        },
+      });
+    });
+  }
+}
+
+const aparicionesImagenes = Array.from(document.querySelectorAll("[data-aparicion-giro]"));
+const gruposImagenes = Array.from(document.querySelectorAll("[data-grupo-imagen]"));
+
+if (aparicionesImagenes.length) {
+  const reduceMotionImagenes = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (reduceMotionImagenes) {
+    document.querySelectorAll("[data-aparicion-giro], [data-mancha-imagen]").forEach((el) => {
+      el.classList.remove("opacity-0");
+      if (el.dataset.rotacion) gsap.set(el, { rotation: Number(el.dataset.rotacion) });
+    });
+  } else {
+    aparicionesImagenes.forEach((envoltorio) => {
+      const imagen = envoltorio.querySelector("[data-giro-scroll]");
+      if (!imagen) return;
+
+      const desdeIzquierda = envoltorio.dataset.lado === "izquierda";
+      const sentido = Number(imagen.dataset.sentido) || 1;
+
+      gsap.fromTo(
+        envoltorio,
+        { opacity: 0, x: desdeIzquierda ? -160 : 160, y: 80 },
+        {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: envoltorio,
+            start: "top 90%",
+            end: "top 55%",
+            scrub: true,
+          },
+        }
+      );
+
+      gsap.fromTo(
+        imagen,
+        { rotation: -30 * sentido },
+        {
+          rotation: 30 * sentido,
+          ease: "none",
+          scrollTrigger: {
+            trigger: envoltorio,
+            start: "top 90%",
+            end: "bottom 10%",
+            scrub: true,
+          },
+        }
+      );
+    });
+
+    gruposImagenes.forEach((grupo) => {
+      const manchasImagen = Array.from(grupo.querySelectorAll("[data-mancha-imagen]"));
+
+      manchasImagen.forEach((mancha) => {
+        const rotacion = Number(mancha.dataset.rotacion) || 0;
+        const bajada = Number(mancha.dataset.bajada) || 80;
+        gsap.set(mancha, { opacity: 0, y: bajada, scale: 0.6, rotation: rotacion - 25 });
+      });
+
+      ScrollTrigger.create({
+        trigger: grupo,
+        start: "top 80%",
+        once: true,
+        onEnter: () => {
+          manchasImagen.forEach((mancha, i) => {
+            gsap.to(mancha, {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              rotation: Number(mancha.dataset.rotacion) || 0,
+              duration: 0.8,
+              delay: i * 0.15,
+              ease: "back.out(1.6)",
+            });
+          });
+        },
+      });
+    });
+  }
 }
