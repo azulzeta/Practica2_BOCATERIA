@@ -40,16 +40,6 @@ const setProgresoX = barraProgresoRelleno
   mancha.addEventListener("error", avisar);
 });
 
-manchasGaleria.forEach((mancha) => {
-  const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
-
-  if (mancha.complete && mancha.naturalWidth === 0) {
-    avisar();
-  }
-
-  mancha.addEventListener("error", avisar);
-});
-
 const BREAKPOINT_MD = 1024;
 const BREAKPOINT_LG = 1440;
 const esEscritorio = () => window.innerWidth >= BREAKPOINT_MD;
@@ -780,7 +770,6 @@ if (botonGanador && fotoGanadora && selloGanador) {
   });
 }
 
-
 const visorServilletero = document.getElementById("visor-servilletero");
 
 if (visorServilletero) {
@@ -807,4 +796,46 @@ if (visorServilletero) {
   } else {
     visorServilletero.addEventListener("load", configurarEncuadreServilletero, { once: true });
   }
+}
+
+const seccionInterludioManchas = document.getElementById("interludio-manchas");
+
+if (seccionInterludioManchas) {
+  const gruposInterludio = gsap.utils.toArray("[data-grupo-interludio]", seccionInterludioManchas);
+  const movimientoInterludio = gsap.matchMedia();
+
+  movimientoInterludio.add("(prefers-reduced-motion: no-preference)", () => {
+    gruposInterludio.forEach((grupo) => {
+      const manchasGrupo = gsap.utils.toArray("[data-mancha-interludio]", grupo);
+
+      gsap.fromTo(
+        manchasGrupo,
+        {
+          y: () => window.innerHeight * 0.9,
+          rotation: (indice, elemento) => Number(elemento.dataset.giro || 0) - 50,
+          scale: 0.8,
+        },
+        {
+          y: 0,
+          rotation: (indice, elemento) => Number(elemento.dataset.giro || 0),
+          scale: 1,
+          ease: "power2.out",
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: grupo,
+            start: "top 100%",
+            end: "top 35%",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+  });
+
+  movimientoInterludio.add("(prefers-reduced-motion: reduce)", () => {
+    gsap.utils.toArray("[data-mancha-interludio]", seccionInterludioManchas).forEach((mancha) => {
+      gsap.set(mancha, { rotation: Number(mancha.dataset.giro || 0) });
+    });
+  });
 }

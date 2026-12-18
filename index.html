@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="css/styles.css">
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  
 
   <style type="text/tailwindcss">
     @theme static {
@@ -85,7 +84,7 @@
               <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate text-blanco px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Servilletas</a>
             </li>
             <li class="w-full md:w-auto">
-              <a href="#local" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
+              <a href="info.html"class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
             </li>
           </ul>
         </div>
@@ -264,7 +263,7 @@
       </div>
     </section>
 
-    <section id="galeria" aria-labelledby="titulo-galeria" class="relative min-h-svh w-full overflow-clip px-margen pt-20 pb-24 md:pt-28 md:pb-32">
+    <section id="galeria" aria-labelledby="titulo-galeria" class="relative min-h-svh w-full overflow-clip px-margen pt-20 pb-10 md:pt-28 md:pb-14">
 
       <img src="media/img/mancha-2.png" alt="" aria-hidden="true" data-mancha-galeria data-giro="12" draggable="false" class="pointer-events-none absolute -left-[8%] top-0 w-[clamp(7rem,24vw,18rem)] select-none will-change-transform">
       <img src="media/img/mancha-5.png" alt="" aria-hidden="true" data-mancha-galeria data-giro="-8" draggable="false" class="pointer-events-none absolute -right-[10%] -top-6 w-[clamp(6rem,16vw,12rem)] select-none will-change-transform">
@@ -339,72 +338,32 @@
       </div>
     </section>
 
-    <aside aria-label="Marquesina de bocadillos y logo" class="marquesina-continua relative w-full overflow-hidden">
-      <div class="marquesina-continua__pista flex w-max">
-        <!-- Mitad A (2 repeticiones del patrón) -->
-        <div class="flex shrink-0">
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-1.png" alt="Bocadillo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="Logo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-2.png" alt="Bocadillo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="Logo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
+    <section id="interludio-manchas" aria-hidden="true" class="relative w-full overflow-x-clip px-margen">
+      <div class="relative mx-auto w-full max-w-7xl">
 
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-1.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-2.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
+        <div data-grupo-interludio class="relative h-[30svh] min-h-[9rem] w-full md:h-[34svh]">
+          <img src="media/img/mancha-2.png" alt="" data-mancha-interludio data-giro="14" draggable="false" class="pointer-events-none absolute left-[6%] top-[10%] w-[clamp(5.5rem,16vw,12rem)] select-none will-change-transform">
+          <img src="media/img/mancha-3.png" alt="" data-mancha-interludio data-giro="-22" draggable="false" class="pointer-events-none absolute left-[34%] top-[30%] w-[clamp(6rem,18vw,13.5rem)] select-none will-change-transform">
         </div>
 
-        <!-- Mitad B (réplica exacta de la Mitad A) -->
-        <div aria-hidden="true" class="flex shrink-0">
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-1.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-1.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/bocadillo-marquesina-2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
-          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
-            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
-          </div>
+        <div data-grupo-interludio class="relative h-[30svh] min-h-[9rem] w-full md:h-[34svh]">
+          <img src="media/img/mancha-4.png" alt="" data-mancha-interludio data-giro="9" draggable="false" class="pointer-events-none absolute left-[52%] top-[0%] w-[clamp(6.5rem,19vw,14rem)] select-none will-change-transform">
+          <img src="media/img/mancha-5.png" alt="" data-mancha-interludio data-giro="-11" draggable="false" class="pointer-events-none absolute right-[8%] top-[20%] w-[clamp(7.5rem,23vw,17rem)] select-none will-change-transform">
         </div>
+
+        <div data-grupo-interludio class="relative h-[30svh] min-h-[9rem] w-full md:h-[34svh]">
+          <img src="media/img/mancha-6.png" alt="" data-mancha-interludio data-giro="18" draggable="false" class="pointer-events-none absolute left-[14%] top-[10%] w-[clamp(5.5rem,15vw,11rem)] select-none will-change-transform">
+          <img src="media/img/mancha-7.png" alt="" data-mancha-interludio data-giro="-16" draggable="false" class="pointer-events-none absolute left-[58%] top-[18%] w-[clamp(6rem,17vw,12.5rem)] select-none will-change-transform">
+          <img src="media/img/mancha-8.png" alt="" data-mancha-interludio data-giro="7" draggable="false" class="pointer-events-none absolute left-[34%] top-[40%] w-[clamp(7rem,22vw,16rem)] select-none will-change-transform">
+        </div>
+
       </div>
-    </aside>
+    </section>
 
-    <section id="servilleta" aria-labelledby="titulo-servilletas" class="relative w-full overflow-x-clip px-margen pt-4 pb-14 md:pt-6 md:pb-20">
+    <section id="servilleta" aria-labelledby="titulo-servilletas"
+      class="relative -mt-24 w-full overflow-x-clip px-margen pt-0 pb-14 md:-mt-44 md:pt-0 md:pb-20">
   <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-2 sm:gap-3 md:grid-cols-12 md:gap-2">
 
-    <!-- Izquierda: título y botones pegados al modelo en móvil y escritorio -->
     <div class="order-2 -mt-4 flex w-full flex-col items-center justify-center pt-0 sm:-mt-6 md:order-1 md:col-span-5 md:mt-0 md:min-h-[44rem] md:pt-16">
       <div class="flex w-fit flex-col items-center gap-8 sm:gap-10 md:gap-12">
         <h2 id="titulo-servilletas" class="m-0 w-fit select-none">
@@ -436,7 +395,6 @@
       </div>
     </div>
 
-    <!-- Derecha: modelo 3D sin cambios de tamaño -->
     <div class="order-1 relative flex w-full items-start justify-center md:order-2 md:col-span-7">
       <div class="relative w-full max-w-[28rem] px-4 pt-0 pb-0 sm:max-w-[34rem] md:max-w-[43rem] md:px-6 md:pt-0 md:pb-6">
         <model-viewer
