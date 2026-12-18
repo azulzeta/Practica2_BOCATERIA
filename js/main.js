@@ -20,6 +20,8 @@ const escenarioCarta = document.getElementById("carta-escenario");
 const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
 const seccionGaleria = document.getElementById("galeria");
 const manchasGaleria = gsap.utils.toArray("[data-mancha-galeria]");
+const seccionServilleta = document.getElementById("servilleta");
+const seccionTablero = document.getElementById("tablero");
 const botonesIngredientes = gsap.utils.toArray(".boton-ingredientes");
 const modalIngredientes = document.getElementById("ingredientes-modal");
 const modalIngredientesCerrar = document.getElementById("ingredientes-cerrar");
@@ -576,6 +578,97 @@ document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
   });
 });
 
+/* ------------------------------------------------------------------ */
+/* TABLERO DE SERVILLETAS                                              */
+/* - Siempre dentro del margen (se calcula la caja real tras rotar)    */
+/* - Aparecen al bajar y desaparecen al volver a subir                 */
+/* ------------------------------------------------------------------ */
+if (seccionTablero) {
+  const piezas = gsap.utils.toArray(".servilleta-chincheta", seccionTablero);
+
+  const posicionarPiezas = () => {
+    const estilos = window.getComputedStyle(seccionTablero);
+    const margenIzq = parseFloat(estilos.paddingLeft) || 0;
+    const margenDer = parseFloat(estilos.paddingRight) || 0;
+    const margenVert = margenIzq; // mismo margen arriba y abajo
+
+    const limiteIzq = margenIzq;
+    const limiteDer = seccionTablero.clientWidth - margenDer;
+    const limiteSup = margenVert;
+    const limiteInf = seccionTablero.clientHeight - margenVert;
+
+    piezas.forEach((pieza) => {
+      const pctX = Math.min(100, Math.max(0, Number(pieza.dataset.x) || 0));
+      const pctY = Math.min(100, Math.max(0, Number(pieza.dataset.y) || 0));
+      const rotacion = Number(pieza.dataset.rot) || 0;
+      pieza.style.zIndex = String(Number(pieza.dataset.z) || 10);
+
+      // offsetWidth/offsetHeight ignoran transformaciones (tamaño sin rotar ni escalar)
+      const w = pieza.offsetWidth;
+      const h = pieza.offsetHeight;
+
+      // Caja envolvente real de la pieza rotada (la rotación es sobre el centro)
+      const rad = (Math.abs(rotacion) * Math.PI) / 180;
+      const wRot = w * Math.cos(rad) + h * Math.sin(rad);
+      const hRot = w * Math.sin(rad) + h * Math.cos(rad);
+
+      // Rango válido para x/y (esquina superior izquierda sin rotar)
+      const xMin = limiteIzq + (wRot - w) / 2;
+      const xMax = limiteDer - (wRot + w) / 2;
+      const yMin = limiteSup + (hRot - h) / 2;
+      const yMax = limiteInf - (hRot + h) / 2;
+
+      const x = xMin + (pctX / 100) * Math.max(0, xMax - xMin);
+      const y = yMin + (pctY / 100) * Math.max(0, yMax - yMin);
+
+      gsap.set(pieza, { x, y, rotation: rotacion });
+    });
+  };
+
+  posicionarPiezas();
+
+  const movimientoTablero = gsap.matchMedia();
+
+  movimientoTablero.add("(prefers-reduced-motion: no-preference)", () => {
+    piezas.forEach((pieza, indice) => {
+      gsap.fromTo(
+        pieza,
+        { opacity: 0, scale: 0.85, yPercent: 10 },
+        {
+          opacity: 1,
+          scale: 1,
+          yPercent: 0,
+          duration: 0.9,
+          delay: (indice % 3) * 0.08,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: pieza,
+            start: "top 88%",
+            // Al bajar aparece; al volver a subir por encima del punto, desaparece
+            toggleActions: "play none none reverse",
+          },
+        }
+      );
+    });
+  });
+
+  movimientoTablero.add("(prefers-reduced-motion: reduce)", () => {
+    gsap.set(piezas, { opacity: 1, scale: 1, yPercent: 0 });
+  });
+
+  let temporizadorResizeTablero = null;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(temporizadorResizeTablero);
+    temporizadorResizeTablero = window.setTimeout(() => {
+      posicionarPiezas();
+      ScrollTrigger.refresh();
+    }, 150);
+  });
+
+  // Reposiciona cuando todo ha cargado (el alto de la sección puede cambiar)
+  window.addEventListener("load", posicionarPiezas);
+}
+
 window.addEventListener("load", () => {
   ScrollTrigger.refresh();
   actualizarProgresoScroll();
@@ -762,6 +855,8 @@ if (botonGanador && fotoGanadora && selloGanador) {
         stagger: 0.04,
         clearProps: "filter",
         onComplete: () => {
+          gsap.set(fotoGanadora, { clearProps: "filter" });
+          selloGanador.classList.add("hidden");
           animacionGanadorActiva = false;
           temporizadorColor = null;
         },
@@ -838,4 +933,224 @@ if (seccionInterludioManchas) {
       gsap.set(mancha, { rotation: Number(mancha.dataset.giro || 0) });
     });
   });
+}
+
+
+
+/* ------------------------------------------------------------------ */
+/* DIBUJOS: LIENZO INTERACTIVO                                        */
+/* ------------------------------------------------------------------ */
+
+const lienzoDibujo = document.getElementById("lienzo-dibujo");
+const botonActivarDibujo = document.getElementById("activar-dibujo");
+const botonBorrarDibujo = document.getElementById("borrar-dibujo");
+const paletaColores = document.getElementById("paleta-colores");
+const colorActual = document.getElementById("color-actual");
+const controlTamanoLapiz = document.getElementById("tamano-lapiz");
+
+if (
+  lienzoDibujo &&
+  botonActivarDibujo &&
+  botonBorrarDibujo &&
+  paletaColores &&
+  colorActual &&
+  controlTamanoLapiz
+) {
+  const contexto = lienzoDibujo.getContext("2d");
+
+  let dibujando = false;
+  let dibujoActivo = false;
+  let colorSeleccionado = "#312783";
+  let grosorLapiz = Number(controlTamanoLapiz.value);
+  let trazoActual = null;
+
+  // Guardamos los trazos para poder redibujarlos al cambiar de tamaño.
+  const trazos = [];
+
+  const obtenerPunto = (evento) => {
+    const rect = lienzoDibujo.getBoundingClientRect();
+
+    return {
+      x: (evento.clientX - rect.left) / rect.width,
+      y: (evento.clientY - rect.top) / rect.height,
+    };
+  };
+
+  const dibujarTrazo = (trazo) => {
+    if (!trazo.puntos.length) return;
+
+    const rect = lienzoDibujo.getBoundingClientRect();
+
+    contexto.beginPath();
+    contexto.strokeStyle = trazo.color;
+    contexto.lineWidth = trazo.grosor;
+    contexto.lineCap = "round";
+    contexto.lineJoin = "round";
+
+    contexto.moveTo(
+      trazo.puntos[0].x * rect.width,
+      trazo.puntos[0].y * rect.height
+    );
+
+    trazo.puntos.forEach((punto) => {
+      contexto.lineTo(
+        punto.x * rect.width,
+        punto.y * rect.height
+      );
+    });
+
+    if (trazo.puntos.length === 1) {
+      contexto.lineTo(
+        trazo.puntos[0].x * rect.width + 0.1,
+        trazo.puntos[0].y * rect.height + 0.1
+      );
+    }
+
+    contexto.stroke();
+  };
+
+  const redibujarLienzo = () => {
+    const rect = lienzoDibujo.getBoundingClientRect();
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+
+    if (!rect.width || !rect.height) return;
+
+    // Conservamos los trazos antes de cambiar la resolución.
+    const copia = document.createElement("canvas");
+    copia.width = lienzoDibujo.width;
+    copia.height = lienzoDibujo.height;
+
+    copia.getContext("2d").drawImage(lienzoDibujo, 0, 0);
+
+    lienzoDibujo.width = Math.round(rect.width * dpr);
+    lienzoDibujo.height = Math.round(rect.height * dpr);
+
+    contexto.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    contexto.drawImage(
+      copia,
+      0,
+      0,
+      copia.width,
+      copia.height,
+      0,
+      0,
+      rect.width,
+      rect.height
+    );
+  };
+
+  // Activar y desactivar el bolígrafo.
+  botonActivarDibujo.addEventListener("click", () => {
+    dibujoActivo = !dibujoActivo;
+
+    botonActivarDibujo.setAttribute(
+      "aria-pressed",
+      String(dibujoActivo)
+    );
+
+    botonActivarDibujo.textContent = dibujoActivo
+      ? "DESACTIVAR BOLÍGRAFO"
+      : "CREAR MI MANCHA";
+
+    lienzoDibujo.style.pointerEvents = dibujoActivo
+      ? "auto"
+      : "none";
+
+    lienzoDibujo.style.cursor = dibujoActivo
+      ? "crosshair"
+      : "default";
+  });
+
+  // Seleccionar color.
+  paletaColores.querySelectorAll("[data-color]").forEach((boton) => {
+    boton.addEventListener("click", () => {
+      colorSeleccionado = boton.dataset.color;
+
+      colorActual.style.backgroundColor = colorSeleccionado;
+
+      paletaColores.querySelectorAll("[data-color]").forEach((otro) => {
+        otro.setAttribute("aria-pressed", String(otro === boton));
+        otro.classList.toggle("ring-2", otro === boton);
+        otro.classList.toggle("ring-azulon", otro === boton);
+      });
+    });
+  });
+
+  // Cambiar grosor del bolígrafo.
+  controlTamanoLapiz.addEventListener("input", () => {
+    grosorLapiz = Number(controlTamanoLapiz.value);
+  });
+
+  // Comenzar a dibujar.
+  lienzoDibujo.addEventListener("pointerdown", (evento) => {
+    if (!dibujoActivo) return;
+
+    evento.preventDefault();
+
+    dibujando = true;
+    lienzoDibujo.setPointerCapture(evento.pointerId);
+
+    trazoActual = {
+      color: colorSeleccionado,
+      grosor: grosorLapiz,
+      puntos: [obtenerPunto(evento)],
+    };
+
+    trazos.push(trazoActual);
+    dibujarTrazo(trazoActual);
+  });
+
+  // Dibujar mientras se mueve el ratón, dedo o lápiz digital.
+  lienzoDibujo.addEventListener("pointermove", (evento) => {
+    if (!dibujando || !trazoActual) return;
+
+    evento.preventDefault();
+
+    trazoActual.puntos.push(obtenerPunto(evento));
+    dibujarTrazo(trazoActual);
+  });
+
+  const terminarTrazo = () => {
+    dibujando = false;
+    trazoActual = null;
+  };
+
+  lienzoDibujo.addEventListener("pointerup", terminarTrazo);
+  lienzoDibujo.addEventListener("pointercancel", terminarTrazo);
+  lienzoDibujo.addEventListener("lostpointercapture", terminarTrazo);
+
+  // Borrar todos los trazos sin eliminar la servilleta.
+  botonBorrarDibujo.addEventListener("click", () => {
+    trazos.length = 0;
+
+    const rect = lienzoDibujo.getBoundingClientRect();
+
+    contexto.clearRect(
+      0,
+      0,
+      rect.width,
+      rect.height
+    );
+
+    terminarTrazo();
+  });
+
+  // Ajustar el lienzo cuando cambie el tamaño de pantalla.
+  const observadorLienzo = new ResizeObserver(() => {
+    redibujarLienzo();
+  });
+
+  observadorLienzo.observe(lienzoDibujo.parentElement);
+
+  // Esperar a que la imagen esté cargada para preparar el lienzo.
+  const imagenServilleta = lienzoDibujo.parentElement.querySelector("img");
+
+  if (imagenServilleta.complete) {
+    redibujarLienzo();
+  } else {
+    imagenServilleta.addEventListener("load", redibujarLienzo, {
+      once: true,
+    });
+  }
 }

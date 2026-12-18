@@ -84,7 +84,7 @@
               <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate text-blanco px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Servilletas</a>
             </li>
             <li class="w-full md:w-auto">
-              <a href="info.html"class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
+              <a href="info.html" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
             </li>
           </ul>
         </div>
@@ -361,21 +361,49 @@
     </section>
 
     <section id="servilleta" aria-labelledby="titulo-servilletas"
-      class="relative -mt-24 w-full overflow-x-clip px-margen pt-0 pb-14 md:-mt-44 md:pt-0 md:pb-20">
-  <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-start gap-2 sm:gap-3 md:grid-cols-12 md:gap-2">
+      class="relative -mt-24 w-full overflow-x-clip px-margen pt-0 pb-14 md:-mt-44 md:flex md:min-h-svh md:items-center md:pt-0 md:pb-20">
+      <div class="relative z-10 mx-auto grid w-full max-w-[90rem] grid-cols-1 items-center gap-1 sm:gap-1.5 md:grid-cols-12 md:gap-4">
 
-    <div class="order-2 -mt-4 flex w-full flex-col items-center justify-center pt-0 sm:-mt-6 md:order-1 md:col-span-5 md:mt-0 md:min-h-[44rem] md:pt-16">
-      <div class="flex w-fit flex-col items-center gap-8 sm:gap-10 md:gap-12">
-        <h2 id="titulo-servilletas" class="m-0 w-fit select-none">
-          <img
-            src="media/img/titulo-4.png"
-            alt="Mancha la Servilletas"
-            draggable="false"
-            class="block h-auto w-[clamp(16rem,46vw,28rem)] max-w-full drop-shadow-sm"
-          >
-        </h2>
+        <div class="order-1 flex w-full items-center justify-center md:col-span-3">
+          <h2 id="titulo-servilletas" class="m-0 w-fit select-none">
+            <img
+              src="media/img/titulo-4.png"
+              alt="Mancha la Servilletas"
+              draggable="false"
+              class="block h-auto w-[clamp(17rem,48vw,30rem)] max-w-full drop-shadow-sm md:w-full"
+            >
+          </h2>
+        </div>
 
-        <div class="flex w-full flex-col items-center gap-3.5">
+        <div class="order-2 relative flex w-full items-center justify-center md:col-span-6">
+          <div class="relative w-full max-w-[28rem] px-2 pt-0 pb-0 sm:max-w-[34rem] md:max-w-[48rem] md:px-2 md:pt-0 md:pb-0">
+            <model-viewer
+              id="visor-servilletero"
+              src="models/servilletero-3d.glb"
+              poster="models/poster.webp"
+              auto-rotate
+              auto-rotate-delay="0"
+              rotation-per-second="22deg"
+              camera-controls
+              disable-zoom
+              disable-pan
+              camera-orbit="0deg 78deg 175%"
+              field-of-view="46deg"
+              min-camera-orbit="-Infinity 58deg 175%"
+              max-camera-orbit="Infinity 92deg 175%"
+              tone-mapping="neutral"
+              shadow-intensity="1"
+              interaction-prompt="none"
+              class="block h-[min(38svh,22rem)] w-full overflow-visible bg-transparent sm:h-[min(42svh,26rem)] md:h-[min(82svh,48rem)]"
+            >
+              <div slot="progress-bar" class="progress-bar hide absolute inset-x-0 bottom-0 h-1 w-full bg-azulon/15 transition-opacity duration-300">
+                <div class="update-bar h-full w-0 bg-azulon transition-[width] duration-200"></div>
+              </div>
+            </model-viewer>
+          </div>
+        </div>
+
+        <div class="order-3 flex w-full flex-col items-center justify-center gap-2 pt-0 md:col-span-3 md:gap-3.5 md:pt-0">
           <button
             id="boton-ver-manchas"
             type="button"
@@ -392,39 +420,178 @@
             CREAR MI MANCHA
           </button>
         </div>
-      </div>
-    </div>
 
-    <div class="order-1 relative flex w-full items-start justify-center md:order-2 md:col-span-7">
-      <div class="relative w-full max-w-[28rem] px-4 pt-0 pb-0 sm:max-w-[34rem] md:max-w-[43rem] md:px-6 md:pt-0 md:pb-6">
-        <model-viewer
-          id="visor-servilletero"
-          src="models/servilletero-3d.glb"
-          poster="models/poster.webp"
-          auto-rotate
-          auto-rotate-delay="0"
-          rotation-per-second="22deg"
-          camera-controls
-          disable-zoom
-          disable-pan
-          camera-orbit="0deg 78deg 175%"
-          field-of-view="46deg"
-          min-camera-orbit="-Infinity 58deg 175%"
-          max-camera-orbit="Infinity 92deg 175%"
-          tone-mapping="neutral"
-          shadow-intensity="1"
-          interaction-prompt="none"
-          class="block h-[27rem] w-full overflow-visible bg-transparent sm:h-[34rem] md:h-[44rem]"
+      </div>
+    </section>
+
+    <section id="tablero" aria-label="Tablero de servilletas" class="relative min-h-[130svh] w-full overflow-hidden px-margen md:min-h-[150svh]">
+      <figure data-x="0" data-y="4" data-rot="-9" data-z="14" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-1.png" alt="Servilleta con chincheta 1" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="54" data-y="2" data-rot="7" data-z="18" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-2.png" alt="Servilleta con chincheta 2" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="100" data-y="11" data-rot="-11" data-z="12" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-3.png" alt="Servilleta con chincheta 3" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="27" data-y="22" data-rot="11" data-z="21" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-4.png" alt="Servilleta con chincheta 4" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="0" data-y="45" data-rot="-6" data-z="16" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-5.png" alt="Servilleta con chincheta 5" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="66" data-y="41" data-rot="12" data-z="19" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-6.png" alt="Servilleta con chincheta 6" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="41" data-y="54" data-rot="-12" data-z="22" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-7.png" alt="Servilleta con chincheta 7" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="100" data-y="63" data-rot="7" data-z="15" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-8.png" alt="Servilleta con chincheta 8" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="15" data-y="72" data-rot="9" data-z="20" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-9.png" alt="Servilleta con chincheta 9" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="58" data-y="77" data-rot="-10" data-z="30" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-10.png" alt="Servilleta con chincheta 10" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="80" data-y="10" data-rot="8" data-z="23" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-11.png" alt="Servilleta con chincheta 11" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+      <figure data-x="80" data-y="55" data-rot="-8" data-z="16" class="servilleta-chincheta absolute left-0 top-0 m-0 aspect-3/4 w-[clamp(11.5rem,23vw,18.5rem)] opacity-0 will-change-[transform,opacity]">
+        <img src="media/img/servilleta-chincheta-12.png" alt="Servilleta con chincheta 12" loading="lazy" decoding="async" draggable="false" class="h-full w-full select-none object-contain">
+      </figure>
+    </section>
+
+    
+<section id="dibujos" aria-label="Crea tu propia mancha" class="relative w-full px-margen py-20 md:py-28">
+
+  <div class="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-12 md:grid-cols-2 md:gap-16">
+
+    <!-- SERVILLETA Y LIENZO -->
+    <div class="flex justify-center">
+      <figure class="relative m-0 w-full max-w-[25rem] overflow-hidden shadow-sm">
+
+        <img
+          src="media/img/servilleta-dibujo.png"
+          alt="Servilleta para crear tu propia mancha"
+          draggable="false"
+          class="block h-auto w-full select-none"
         >
-          <div slot="progress-bar" class="progress-bar hide absolute inset-x-0 bottom-0 h-1 w-full bg-azulon/15 transition-opacity duration-300">
-            <div class="update-bar h-full w-0 bg-azulon transition-[width] duration-200"></div>
-          </div>
-        </model-viewer>
-      </div>
+
+        <canvas
+          id="lienzo-dibujo"
+          aria-label="Área para dibujar sobre la servilleta"
+          class="absolute inset-0 h-full w-full touch-none"
+          style="pointer-events: none;"
+        ></canvas>
+
+      </figure>
     </div>
 
+    <!-- HERRAMIENTAS -->
+    <div class="mx-auto flex w-full max-w-md flex-col items-center gap-8">
+
+      <h2 class="text-center font-texto text-xl font-semibold uppercase md:text-2xl">
+        Mancha la servilleta
+      </h2>
+
+      <!-- COLOR ACTUAL -->
+      <div
+        id="color-actual"
+        class="size-12 rounded-full border border-negro/10"
+        style="background-color: #312783;"
+        aria-label="Color seleccionado"
+      ></div>
+
+      <!-- TAMAÑO DEL BOLÍGRAFO -->
+      <div class="w-full">
+        <label for="tamano-lapiz" class="sr-only">
+          Tamaño del bolígrafo
+        </label>
+
+        <input
+          id="tamano-lapiz"
+          type="range"
+          min="2"
+          max="30"
+          value="8"
+          class="w-full cursor-pointer accent-azulon"
+        >
+      </div>
+
+      <!-- PALETA DE 12 COLORES -->
+      <div
+        id="paleta-colores"
+        class="grid w-full grid-cols-4 gap-3"
+        aria-label="Selecciona un color"
+      >
+
+        <button type="button" data-color="#312783" aria-label="Azulón" aria-pressed="true" class="aspect-square w-full cursor-pointer bg-azulon ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#CC3F26" aria-label="Tomate" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-tomate ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#E19FC1" aria-label="Chicle" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-chicle ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#BDBCBA" aria-label="Gris" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-gris ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#2027E8" aria-label="Azul eléctrico" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#2027E8] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#F0007D" aria-label="Rosa" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F0007D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#19A80C" aria-label="Verde" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#19A80C] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#F4E64D" aria-label="Amarillo" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F4E64D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#000000" aria-label="Negro" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-negro ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#6B5735" aria-label="Marrón" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#6B5735] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#B99B76" aria-label="Beige" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#B99B76] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+        <button type="button" data-color="#FFFFFF" aria-label="Blanco" aria-pressed="false" class="aspect-square w-full cursor-pointer border border-negro/20 bg-white ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+
+      </div>
+
+      <!-- BOTONES -->
+      <div class="flex w-full flex-col gap-3 sm:flex-row">
+
+        <button
+          id="activar-dibujo"
+          type="button"
+          aria-pressed="false"
+          class="w-full flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-5 py-2 text-center text-sm font-medium text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+        >
+          ACTIVAR BOLIGRAFO
+        </button>
+
+        <button
+          id="borrar-dibujo"
+          type="button"
+          class="w-full flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-5 py-2 text-center text-sm font-medium text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+        >
+          BORRAR MI MANCHA
+        </button>
+
+        
+
+      </div>
+
+    </div>
   </div>
 </section>
+
+<!-- Botón debajo de toda la sección de dibujos -->
+<div class="mt-0 flex w-full justify-center">
+  <button
+    id="boton-enviar-dibujo"
+    type="button"
+    class="rounded-full border-2 border-tomate bg-gris px-5 py-2 text-center text-sm font-medium text-negro transition hover:bg-tomate hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+  >
+    ENVIAR DIBUJO
+  </button>
+</div>
+
 
   </main>
 
