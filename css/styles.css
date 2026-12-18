@@ -50,6 +50,7 @@
   #cabecera[data-carta="true"] #enlaces-menu a[href="#carta"],
   #cabecera[data-carta="true"] #enlaces-menu a[href="#galeria"],
   #cabecera[data-carta="true"] #enlaces-menu a[href="#servilleta"],
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#local"],
   #cabecera[data-carta="true"] #enlaces-menu a[href="info.html"] {
     background-color: #FFFFFF;
   }
@@ -70,6 +71,7 @@
   }
 
   /* INFORMACIÓN — NEGRO */
+  #cabecera[data-carta="true"] #enlaces-menu a[href="#local"],
   #cabecera[data-carta="true"] #enlaces-menu a[href="info.html"] {
     color: #000000;
   }

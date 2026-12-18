@@ -37,10 +37,16 @@
       transition: transform 200ms ease, background-color 250ms ease, color 250ms ease;
     }
 
-    [data-carta="true"] .boton-ingredientes,
-    [data-carta="true"] #enlaces-menu .enlace-menu {
+    [data-carta="true"] .boton-ingredientes {
       background-color: #FFFFFF;
       color: #000000;
+    }
+
+    @media (min-width: 1024px) {
+      [data-carta="true"] #enlaces-menu .enlace-menu {
+        background-color: #FFFFFF;
+        color: #000000;
+      }
     }
   </style>
 
@@ -187,7 +193,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-1.png" alt="Bocadillo 1" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 1" data-ingredientes="Pollo|Lechuga|Mayonesa|Tomate|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-chicle px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 1" data-ingredientes="Pollo|Lechuga|Mayonesa|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-chicle px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -197,7 +203,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-2.png" alt="Bocadillo 2" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 2" data-ingredientes="Lomo|Queso|Pimiento|Alioli|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 2" data-ingredientes="Lomo|Queso|Pimiento|Alioli|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -207,7 +213,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-3.png" alt="Bocadillo 3" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Jamón serrano|Tomate|Aceite de oliva|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Jamón serrano|Tomate|Aceite de oliva|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -217,7 +223,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-4.png" alt="Bocadillo 4" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 4" data-ingredientes="Calamares|Alioli|Limón|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 4" data-ingredientes="Calamares|Alioli|Limón|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -227,7 +233,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-5.png" alt="Bocadillo 5" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 5" data-ingredientes="Tortilla de patata|Pimiento asado|Mayonesa|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 5" data-ingredientes="Tortilla de patata|Pimiento asado|Mayonesa|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -237,7 +243,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-6.png" alt="Bocadillo 6" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 6" data-ingredientes="Ternera|Cebolla caramelizada|Queso|Rúcula|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 6" data-ingredientes="Ternera|Cebolla caramelizada|Queso|Rúcula|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -247,7 +253,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-7.png" alt="Bocadillo 7" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 7" data-ingredientes="Bacon|Queso cheddar|Lechuga|Tomate|Pan" class="boton-ingredientes absolute bottom-[25%] left-1/2 -translate-x-1/2 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-6 py-2.5 font-texto text-sm font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco md:bottom-8 md:left-auto md:right-8 md:translate-x-0 md:px-7 md:text-base">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 7" data-ingredientes="Bacon|Queso cheddar|Lechuga|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -348,13 +354,13 @@
       role="dialog"
       aria-modal="true"
       aria-labelledby="ingredientes-titulo"
-      class="relative flex min-h-[26rem] max-h-[85svh] w-full max-w-[17rem] scale-95 flex-col overflow-y-auto rounded-[1.5rem] border-[3px] border-azulon bg-[#D9D9D9] px-6 pb-7 pt-6 transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 sm:max-w-[18rem] md:min-h-[30rem] md:max-w-[22rem] md:rounded-[2rem] md:border-[4px] md:px-9 md:pb-9 md:pt-8">
+      class="relative flex min-h-[16rem] max-h-[85svh] w-full max-w-[34rem] scale-95 flex-col overflow-y-auto rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-9 pb-9 pt-8 transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 max-[400px]:min-h-[26rem] max-[400px]:max-w-[17rem] max-[400px]:rounded-[1.5rem] max-[400px]:border-[3px] max-[400px]:px-6 max-[400px]:pb-7 max-[400px]:pt-6">
 
       <button
         id="ingredientes-cerrar"
         type="button"
         aria-label="Cerrar ingredientes"
-        class="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full border-[3px] border-tomate bg-azulon text-blanco transition hover:scale-110 hover:brightness-125 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:right-5 md:top-5">
+        class="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full border-[3px] border-azulon bg-chicle text-negro transition hover:scale-110 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:right-5 md:top-5">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" class="size-3.5">
           <path d="M6 6l12 12" />
           <path d="M18 6L6 18" />
