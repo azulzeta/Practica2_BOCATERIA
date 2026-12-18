@@ -779,3 +779,32 @@ if (botonGanador && fotoGanadora && selloGanador) {
     }, TIEMPO_BLANCO_Y_NEGRO);
   });
 }
+
+
+const visorServilletero = document.getElementById("visor-servilletero");
+
+if (visorServilletero) {
+  const configurarEncuadreServilletero = () => {
+    visorServilletero.setAttribute("auto-rotate", "");
+    visorServilletero.setAttribute("auto-rotate-delay", "0");
+    visorServilletero.setAttribute("rotation-per-second", "22deg");
+    visorServilletero.setAttribute("disable-zoom", "");
+    visorServilletero.setAttribute("disable-pan", "");
+    visorServilletero.setAttribute("interaction-prompt", "none");
+    visorServilletero.setAttribute("min-camera-orbit", "-Infinity 58deg 175%");
+    visorServilletero.setAttribute("max-camera-orbit", "Infinity 92deg 175%");
+    visorServilletero.cameraOrbit = "0deg 78deg 175%";
+    visorServilletero.fieldOfView = "46deg";
+    visorServilletero.jumpCameraToGoal();
+  };
+
+  visorServilletero.addEventListener("pointerdown", () => {
+    visorServilletero.setAttribute("interaction-prompt", "none");
+  });
+
+  if (visorServilletero.loaded) {
+    configurarEncuadreServilletero();
+  } else {
+    visorServilletero.addEventListener("load", configurarEncuadreServilletero, { once: true });
+  }
+}

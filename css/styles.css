@@ -76,3 +76,37 @@
     color: #000000;
   }
 }
+
+
+@keyframes desplazar-marquesina-continua {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquesina-continua__pista {
+  animation: desplazar-marquesina-continua 18s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquesina-continua__pista {
+    animation: none;
+    transform: none;
+  }
+}
+
+
+/* Shadow DOM de <model-viewer>: Tailwind no tiene utilidad nativa para ::part() */
+model-viewer::part(default-progress-bar) {
+  display: none;
+}
+
+/* Estado oculto del slot de carga si lo alternas con la clase .hide */
+model-viewer .progress-bar.hide {
+  opacity: 0;
+  pointer-events: none;
+}
