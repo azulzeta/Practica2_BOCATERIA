@@ -1,9 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="es" class="overscroll-y-none">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Información | MUCHA MANCHA</title>
+
   <link rel="icon" type="image/png" href="media/img/logo-favicon2.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
   <link rel="preconnect" href="https://p.typekit.net" crossorigin>
@@ -41,21 +44,35 @@
 
 <body class="relative min-h-screen overscroll-y-none bg-blanco font-texto text-negro antialiased">
 
+  <!-- BARRA DE PROGRESO -->
+  <div
+    id="barra-progreso-scroll"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 top-0 z-60 h-2 w-full bg-gris">
+    <div
+      id="barra-progreso-relleno"
+      class="h-full w-full origin-left scale-x-0 bg-azulon will-change-transform">
+    </div>
+  </div>
+
+  <!-- FONDO DE SERVILLETA -->
   <div
     id="fondo-servilleta"
     aria-hidden="true"
     class="pointer-events-none fixed inset-0 -z-10 bg-[url('media/img/servilleta-fondo.png')] bg-top bg-repeat-y bg-size-[max(100vw,clamp(1000px,145svh,1440px))_auto]">
   </div>
 
+  <!-- HEADER -->
   <header
     id="cabecera"
     data-scrolling="false"
-    class="fixed inset-x-0 top-0 z-50 isolate px-margen pt-3 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:z-0 after:bg-negro/1 after:opacity-0 after:transition-opacity after:duration-300 data-[scrolling=true]:after:opacity-100 md:pt-5 md:after:-bottom-5">
+    class="fixed inset-x-0 top-0 z-50 isolate px-margen pt-6 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:z-0 after:bg-negro/1 after:opacity-0 after:transition-opacity after:duration-300 data-[scrolling=true]:after:opacity-100 md:pt-8 md:after:-bottom-5">
 
     <div class="relative z-10 flex items-center justify-between">
 
+      <!-- LOGO DEL HEADER -->
       <a
-        href="index.html"
+        href="index.html#inicio"
         aria-label="Volver al inicio"
         class="relative z-20 shrink-0 transition hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon">
         <img
@@ -64,6 +81,7 @@
           class="h-10 w-auto object-contain md:h-11">
       </a>
 
+      <!-- MENÚ -->
       <nav aria-label="Principal" class="flex items-center md:mx-auto">
 
         <div
@@ -108,6 +126,7 @@
           </ul>
         </div>
 
+        <!-- BOTÓN MENÚ MÓVIL -->
         <button
           id="boton-menu"
           type="button"
@@ -151,10 +170,132 @@
   </header>
 
   <main>
-    <section id="historia" class="px-margen pt-28 md:pt-32"></section>
-    <section id="ubicacion" class="px-margen"></section>
-    <section id="horario" class="px-margen"></section>
-    <section id="reserva" class="px-margen"></section>
+
+    <!-- PORTADA DE INFORMACIÓN -->
+    <section
+      id="inicio"
+      class="relative flex min-h-svh w-full items-start justify-center overflow-hidden px-margen pt-28 md:items-center md:pt-20">
+
+      <!-- VÍDEO DE FONDO -->
+      <video
+        id="video-portada-info"
+        class="absolute inset-0 z-0 h-full w-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto"
+        aria-hidden="true">
+
+        <source
+          src="media/videos/video-informacion.mp4" type="video/mp4"
+          type="video/mp4">
+
+      </video>
+
+      <!-- LOGO CENTRAL Y MANCHAS ESTÁTICAS -->
+      <h1 class="relative z-10 m-0 flex w-full justify-center">
+
+        <span class="relative block w-[clamp(16.5rem,52vw,34rem)] max-w-full">
+
+          <img
+            src="media/img/logo-favicon2.png"
+            alt="Mucha Mancha, mejores bocadillos de Madrid, desde 1960"
+            class="mx-auto block h-auto w-full max-w-full opacity-99 mix-blend-color-multiply">
+
+          <img src="media/img/mancha-7.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute -left-[4%] top-[20%] w-[28%] select-none">
+
+          <img src="media/img/mancha-2.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[84%] top-[14%] w-[20%] select-none">
+
+          <img src="media/img/mancha-3.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[28%] top-[36%] w-[26%] select-none">
+
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[64%] top-[0%] w-[34%] select-none">
+
+          <img src="media/img/mancha-5.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute -left-[6%] top-[38%] w-[56%] select-none">
+
+          <img src="media/img/mancha-6.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[60%] top-[56%] w-[28%] select-none">
+
+          <img src="media/img/mancha-2.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[12%] top-[65%] w-[23%] select-none">
+
+          <img src="media/img/mancha-8.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[2%] top-[25%] w-[43%] select-none">
+
+          <img src="media/img/mancha-3.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[76%] top-[75%] w-[30%] select-none">
+
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[44%] top-[30%] w-[14%] select-none">
+
+          <img src="media/img/mancha-4.png" alt="" aria-hidden="true" draggable="false" class="pointer-events-none absolute left-[54%] top-[10%] w-[24%] select-none">
+
+        </span>
+      </h1>
+    </section>
+
+    <aside aria-label="Marquesina de bocadillos y logo" class="marquesina-continua relative w-full overflow-hidden">
+      <div class="marquesina-continua__pista flex w-max">
+        <!-- Mitad A (2 repeticiones del patrón) -->
+        <div class="flex shrink-0">
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-1.png" alt="Bocadillo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="Logo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-2.png" alt="Bocadillo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="Logo Mucha Mancha" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-6.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-4.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="" aria-hidden="true" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+        </div>
+
+        <!-- Mitad B (réplica exacta de la Mitad A) -->
+        <div aria-hidden="true" class="flex shrink-0">
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-3.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-5.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-azulon px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-7.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-tomate px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-chicle px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/bocadillo-marquesina-4.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+          <div class="flex h-24 w-36 shrink-0 items-center justify-center bg-gris px-3 sm:h-28 sm:w-44 md:h-32 md:w-52 lg:h-36 lg:w-60">
+            <img src="media/img/logo-favicon2.png" alt="" draggable="false" class="h-4/5 w-auto max-w-full object-contain select-none">
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CONTENIDO DE INFORMACIÓN -->
+    <section id="contenido-informacion" class="relative min-h-svh w-full px-margen py-16 md:py-24">
+      <!-- Aquí desarrollaremos las siguientes secciones de Información -->
+    </section>
+
   </main>
 
   <footer class="px-margen"></footer>

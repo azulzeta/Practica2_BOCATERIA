@@ -40,16 +40,6 @@ const setProgresoX = barraProgresoRelleno
   mancha.addEventListener("error", avisar);
 });
 
-manchasGaleria.forEach((mancha) => {
-  const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
-
-  if (mancha.complete && mancha.naturalWidth === 0) {
-    avisar();
-  }
-
-  mancha.addEventListener("error", avisar);
-});
-
 const BREAKPOINT_MD = 1024;
 const BREAKPOINT_LG = 1440;
 const esEscritorio = () => window.innerWidth >= BREAKPOINT_MD;
@@ -284,7 +274,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   };
 
   if (seccionPresentacion && marquesinaPista) {
-    const DURACION_FOTO = 0.9;
+    const DURACION_FOTO = 1.1;
     const SEPARACION_FOTOS = 0.24;
     const duracionRevelado = (cantidad) => DURACION_FOTO + SEPARACION_FOTOS * Math.max(0, cantidad - 1);
 
@@ -777,5 +767,75 @@ if (botonGanador && fotoGanadora && selloGanador) {
         },
       });
     }, TIEMPO_BLANCO_Y_NEGRO);
+  });
+}
+
+const visorServilletero = document.getElementById("visor-servilletero");
+
+if (visorServilletero) {
+  const configurarEncuadreServilletero = () => {
+    visorServilletero.setAttribute("auto-rotate", "");
+    visorServilletero.setAttribute("auto-rotate-delay", "0");
+    visorServilletero.setAttribute("rotation-per-second", "22deg");
+    visorServilletero.setAttribute("disable-zoom", "");
+    visorServilletero.setAttribute("disable-pan", "");
+    visorServilletero.setAttribute("interaction-prompt", "none");
+    visorServilletero.setAttribute("min-camera-orbit", "-Infinity 58deg 175%");
+    visorServilletero.setAttribute("max-camera-orbit", "Infinity 92deg 175%");
+    visorServilletero.cameraOrbit = "0deg 78deg 175%";
+    visorServilletero.fieldOfView = "46deg";
+    visorServilletero.jumpCameraToGoal();
+  };
+
+  visorServilletero.addEventListener("pointerdown", () => {
+    visorServilletero.setAttribute("interaction-prompt", "none");
+  });
+
+  if (visorServilletero.loaded) {
+    configurarEncuadreServilletero();
+  } else {
+    visorServilletero.addEventListener("load", configurarEncuadreServilletero, { once: true });
+  }
+}
+
+const seccionInterludioManchas = document.getElementById("interludio-manchas");
+
+if (seccionInterludioManchas) {
+  const gruposInterludio = gsap.utils.toArray("[data-grupo-interludio]", seccionInterludioManchas);
+  const movimientoInterludio = gsap.matchMedia();
+
+  movimientoInterludio.add("(prefers-reduced-motion: no-preference)", () => {
+    gruposInterludio.forEach((grupo) => {
+      const manchasGrupo = gsap.utils.toArray("[data-mancha-interludio]", grupo);
+
+      gsap.fromTo(
+        manchasGrupo,
+        {
+          y: () => window.innerHeight * 0.9,
+          rotation: (indice, elemento) => Number(elemento.dataset.giro || 0) - 50,
+          scale: 0.8,
+        },
+        {
+          y: 0,
+          rotation: (indice, elemento) => Number(elemento.dataset.giro || 0),
+          scale: 1,
+          ease: "power2.out",
+          stagger: 0.12,
+          scrollTrigger: {
+            trigger: grupo,
+            start: "top 100%",
+            end: "top 35%",
+            scrub: 0.6,
+            invalidateOnRefresh: true,
+          },
+        }
+      );
+    });
+  });
+
+  movimientoInterludio.add("(prefers-reduced-motion: reduce)", () => {
+    gsap.utils.toArray("[data-mancha-interludio]", seccionInterludioManchas).forEach((mancha) => {
+      gsap.set(mancha, { rotation: Number(mancha.dataset.giro || 0) });
+    });
   });
 }
