@@ -274,7 +274,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   };
 
   if (seccionPresentacion && marquesinaPista) {
-    const DURACION_FOTO = 0.9;
+    const DURACION_FOTO = 1.1;
     const SEPARACION_FOTOS = 0.24;
     const duracionRevelado = (cantidad) => DURACION_FOTO + SEPARACION_FOTOS * Math.max(0, cantidad - 1);
 
