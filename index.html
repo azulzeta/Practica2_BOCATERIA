@@ -31,6 +31,23 @@
       --breakpoint-md: 1024px;
       --breakpoint-lg: 1440px;
     }
+
+    .boton-ingredientes {
+      background-color: #D9D9D9;
+      transition: transform 200ms ease, background-color 250ms ease, color 250ms ease;
+    }
+
+    [data-carta="true"] .boton-ingredientes {
+      background-color: #FFFFFF;
+      color: #000000;
+    }
+
+    @media (min-width: 1024px) {
+      [data-carta="true"] #enlaces-menu .enlace-menu {
+        background-color: #FFFFFF;
+        color: #000000;
+      }
+    }
   </style>
 
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
@@ -57,16 +74,16 @@
         <div id="enlaces-menu" class="pointer-events-none fixed inset-x-0 top-0 z-10 flex h-dvh -translate-y-full flex-col justify-start overflow-y-auto bg-blanco px-margen pt-20 pb-8 opacity-0 transition-[transform,opacity] duration-900 ease-[cubic-bezier(0.16,1,0.3,1)] md:pointer-events-auto md:static md:z-auto md:flex md:h-auto md:w-auto md:translate-y-0 md:flex-row md:items-center md:overflow-visible md:bg-transparent md:p-0 md:opacity-100 md:transition-none">
           <ul class="flex w-full flex-col gap-3 md:w-auto md:flex-row md:items-center md:gap-4">
             <li class="w-full md:w-auto">
-              <a href="#carta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Carta</a>
+              <a href="#carta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Carta</a>
             </li>
             <li class="w-full md:w-auto">
-              <a href="#galeria" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon text-blanco px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Galería</a>
+              <a href="#galeria" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon text-blanco px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Galería</a>
             </li>
             <li class="w-full md:w-auto">
-              <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate text-blanco px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Servilletas</a>
+              <a href="#servilleta" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate text-blanco px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Servilletas</a>
             </li>
             <li class="w-full md:w-auto">
-              <a href="info.html" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
+              <a href="#local" class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris text-negro px-6 font-texto text-base font-semibold uppercase transition-[transform,opacity,filter,background-color,color] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">Información</a>
             </li>
           </ul>
         </div>
@@ -173,22 +190,22 @@
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-20 flex h-full w-full overflow-hidden bg-azulon will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
-            <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-tomate bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
-              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">Bocata de jamón y queso:</p>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
-                <li>Pan de barra crujiente</li>
-                <li>Jamón serrano en lonchas</li>
-                <li>Queso curado fundente</li>
-                <li>Un chorrito de aceite de oliva</li>
-              </ul>
-            </div>
-            <img src="media/img/bocadillo-1.png" alt="Bocadillo 1" draggable="false" class="pointer-events-none absolute -bottom-[9%] -right-[14%] z-10 h-auto w-[clamp(22.5rem,91vw,41rem)] max-w-none -rotate-4 select-none object-contain md:-bottom-[13%] md:-right-[8%] md:w-[clamp(35rem,56.5vw,54rem)]">
+            <img src="media/img/bocadillo-1.png" alt="Bocadillo 1" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 1" data-ingredientes="Pollo|Lechuga|Mayonesa|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-chicle px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           </div>
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-30 flex h-full w-full overflow-hidden bg-chicle will-change-transform">
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
+          <div class="relative flex-1 overflow-hidden">
+            <img src="media/img/bocadillo-2.png" alt="Bocadillo 2" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 2" data-ingredientes="Lomo|Queso|Pimiento|Alioli|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-azulon bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
@@ -205,82 +222,52 @@
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-40 flex h-full w-full overflow-hidden bg-tomate will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
-            <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-negro bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
-              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">Bocata de pollo, salsa y cebolla:</p>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
-                <li>Pan de barra tierno</li>
-                <li>Pollo asado desmigado</li>
-                <li>Cebolla pochada al punto</li>
-                <li>Salsa especial de la casa</li>
-              </ul>
-            </div>
-            <img src="media/img/bocadillo-3.png" alt="Bocadillo 3" draggable="false" class="pointer-events-none absolute -bottom-[9%] -right-[13%] z-10 h-auto w-[clamp(22.5rem,91vw,41rem)] max-w-none -rotate-6 select-none object-contain md:-bottom-[12%] md:-right-[7%] md:w-[clamp(35rem,56.5vw,54rem)]">
+            <img src="media/img/bocadillo-3.png" alt="Bocadillo 3" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Jamón serrano|Tomate|Aceite de oliva|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           </div>
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-50 flex h-full w-full overflow-hidden bg-azulon will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
-            <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-chicle bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
-              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">Bocata de lomo y pimientos:</p>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
-                <li>Pan candeal de miga firme</li>
-                <li>Lomo adobado a la plancha</li>
-                <li>Pimientos asados a leña</li>
-                <li>Jugo de la plancha</li>
-              </ul>
-            </div>
-            <img src="media/img/bocadillo-4.png" alt="Bocadillo 4" draggable="false" class="pointer-events-none absolute -bottom-[11%] -right-[14%] z-10 h-auto w-[clamp(22.5rem,91vw,41rem)] max-w-none rotate-4 select-none object-contain md:-bottom-[14%] md:-right-[9%] md:w-[clamp(35rem,56.5vw,54rem)]">
+            <img src="media/img/bocadillo-4.png" alt="Bocadillo 4" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 4" data-ingredientes="Calamares|Alioli|Limón|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           </div>
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-60 flex h-full w-full overflow-hidden bg-chicle will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
-            <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-tomate bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
-              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">Bocata de tortilla y chorizo:</p>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
-                <li>Pan de pueblo tradicional</li>
-                <li>Tortilla de patata jugosa</li>
-                <li>Chorizo curado en rodajas</li>
-                <li>Sal en escamas al cierre</li>
-              </ul>
-            </div>
-            <img src="media/img/bocadillo-5.png" alt="Bocadillo 5" draggable="false" class="pointer-events-none absolute -bottom-[9%] -right-[14%] z-10 h-auto w-[clamp(22.5rem,91vw,41rem)] max-w-none -rotate-5 select-none object-contain md:-bottom-[13%] md:-right-[8%] md:w-[clamp(35rem,56.5vw,54rem)]">
+            <img src="media/img/bocadillo-5.png" alt="Bocadillo 5" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 5" data-ingredientes="Tortilla de patata|Pimiento asado|Mayonesa|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           </div>
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-70 flex h-full w-full overflow-hidden bg-tomate will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
-            <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-chicle bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
-              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">Bocata de bravas y costilla:</p>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
-                <li>Pan tostado con corteza</li>
-                <li>Costilla cocinada y desmigada</li>
-                <li>Salsa brava con carácter</li>
-                <li>Perejil picado</li>
-              </ul>
-            </div>
-            <img src="media/img/bocadillo-6.png" alt="Bocadillo 6" draggable="false" class="pointer-events-none absolute -bottom-[10%] -right-[15%] z-10 h-auto w-[clamp(22.5rem,91vw,41rem)] max-w-none rotate-6 select-none object-contain md:-bottom-[14%] md:-right-[9%] md:w-[clamp(35rem,56.5vw,54rem)]">
+            <img src="media/img/bocadillo-6.png" alt="Bocadillo 6" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 6" data-ingredientes="Ternera|Cebolla caramelizada|Queso|Rúcula|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           </div>
         </article>
 
         <article class="carta-tarjeta absolute inset-0 z-80 flex h-full w-full overflow-hidden bg-azulon will-change-transform">
-          <span aria-hidden="true" class="h-full w-4 shrink-0 bg-gris md:w-6"></span>
+          <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
-            <div class="relative z-20 ml-10 mt-36 w-[clamp(14rem,56vw,23rem)] rounded-[1.5rem] border-[3px] border-tomate bg-[#D9D9D9]/90 p-6 text-negro sm:ml-16 md:ml-24 md:mt-44 md:rounded-[1.9rem] md:border-[4px] md:p-8">
-              <p class="m-0 font-texto text-sm font-bold leading-snug sm:text-base md:text-lg">Bocata de queso curado y membrillo:</p>
-              <ul class="mt-3 list-disc space-y-1.5 pl-5 font-texto text-sm leading-snug sm:text-base md:text-lg">
-                <li>Pan de cristal crujiente</li>
-                <li>Queso manchego curado</li>
-                <li>Dulce de membrillo</li>
-                <li>Nueces tostadas</li>
-              </ul>
-            </div>
-            <img src="media/img/bocadillo-7.png" alt="Bocadillo 7" draggable="false" class="pointer-events-none absolute -bottom-[9%] -right-[14%] z-10 h-auto w-[clamp(22.5rem,91vw,41rem)] max-w-none -rotate-3 select-none object-contain md:-bottom-[13%] md:-right-[8%] md:w-[clamp(35rem,56.5vw,54rem)]">
+            <img src="media/img/bocadillo-7.png" alt="Bocadillo 7" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 7" data-ingredientes="Bacon|Queso cheddar|Lechuga|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+              Ingredientes
+            </button>
           </div>
         </article>
 
@@ -289,70 +276,75 @@
 
     <section id="galeria" aria-labelledby="titulo-galeria" class="relative min-h-svh w-full overflow-clip px-margen pt-20 pb-24 md:pt-28 md:pb-32">
 
-      <!-- Manchas: en las esquinas y por detrás de las fotos -->
       <img src="media/img/mancha-2.png" alt="" aria-hidden="true" data-mancha-galeria data-giro="12" draggable="false" class="pointer-events-none absolute -left-[8%] top-0 w-[clamp(7rem,24vw,18rem)] select-none will-change-transform">
       <img src="media/img/mancha-5.png" alt="" aria-hidden="true" data-mancha-galeria data-giro="-8" draggable="false" class="pointer-events-none absolute -right-[10%] -top-6 w-[clamp(6rem,16vw,12rem)] select-none will-change-transform">
       <img src="media/img/mancha-7.png" alt="" aria-hidden="true" data-mancha-galeria data-giro="-15" draggable="false" class="pointer-events-none absolute -left-[6%] bottom-0 w-[clamp(6rem,17vw,13rem)] select-none will-change-transform">
       <img src="media/img/mancha-8.png" alt="" aria-hidden="true" data-mancha-galeria data-giro="9" draggable="false" class="pointer-events-none absolute -right-[6%] -bottom-6 w-[clamp(8rem,24vw,18rem)] select-none will-change-transform">
 
-      <!-- Contenedor de título, texto y fotos: marca hasta dónde llega el título fijo -->
-      <div class="relative">
+      <div class="relative mt-2 md:mt-7">
 
-        <h2 id="titulo-galeria" class="pointer-events-none sticky top-[4.75rem] z-20 m-0 w-fit md:top-[5.75rem]">
+        <h2 id="titulo-galeria" class="relative z-20 m-0 mb-2 w-fit md:pointer-events-none md:absolute md:-top-7 md:left-0 md:mb-0">
           <img src="media/img/titulo-3.png" alt="Muy Manchados" draggable="false" class="block h-auto w-[clamp(12rem,44vw,28rem)] max-w-full select-none">
         </h2>
 
-        <p class="relative z-10 m-0 mb-3 ml-[20%] text-justify font-texto text-sm font-normal leading-snug text-negro md:ml-[36%] md:text-lg">
+        <p class="relative z-10 m-0 mb-5 ml-0 w-full text-justify font-texto text-sm font-normal leading-snug text-negro md:mb-3 md:ml-[36%] md:w-auto md:text-lg">
           ¡Quien se manche más gana! Hazte una foto con nuestros bocatas y te subimos a la pared de los manchados. Cada semana un ganador.
         </p>
 
-        <!-- Rejilla: 2 columnas en móvil, 3 desde 1024px, 4 desde 1440px -->
-        <ul class="relative z-10 m-0 grid list-none grid-cols-2 gap-1 bg-blanco p-0 md:grid-cols-3 md:gap-1.5 lg:grid-cols-4">
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+        <ul id="rejilla-galeria" class="relative z-10 m-0 grid list-none grid-cols-2 gap-1 bg-blanco p-0 md:grid-cols-3 md:gap-1.5 lg:grid-cols-4">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-1.png" alt="Cliente manchado 1" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-2.png" alt="Cliente manchado 2" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-3.png" alt="Cliente manchado 3" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-4.png" alt="Cliente manchado 4" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li id="foto-ganadora" class="relative aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-5.png" alt="Cliente manchado 5" loading="lazy" decoding="async" class="h-full w-full object-cover">
-            <svg id="sello-ganador" viewBox="0 0 120 80" role="img" aria-label="Ganador número 1" class="pointer-events-none absolute right-1 top-1 hidden w-1/2 max-w-40 -rotate-8 font-titulo">
-              <text x="60" y="64" text-anchor="middle" font-size="68" fill="#CC3F26" stroke="#BDBCBA" stroke-width="12" stroke-linejoin="round" paint-order="stroke">#1</text>
-            </svg>
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-6.png" alt="Cliente manchado 6" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-7.png" alt="Cliente manchado 7" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-8.png" alt="Cliente manchado 8" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-9.png" alt="Cliente manchado 9" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-10.png" alt="Cliente manchado 10" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li id="foto-ganadora" class="galeria-item relative aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-11.png" alt="Cliente manchado 11" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            <svg id="sello-ganador" viewBox="0 0 120 80" role="img" aria-label="Ganador número 1" class="pointer-events-none absolute right-1 top-1 hidden w-1/2 max-w-40 -rotate-8 font-titulo">
+              <text x="60" y="64" text-anchor="middle" font-size="68" fill="#E19FC1" stroke="#312783" stroke-width="12" stroke-linejoin="round" paint-order="stroke">#1</text>
+            </svg>
           </li>
-          <li class="aspect-[10/7] overflow-hidden bg-gris/20">
+          <li class="galeria-item aspect-[10/7] overflow-hidden bg-gris/20">
             <img src="media/img/galeria-manchados-12.png" alt="Cliente manchado 12" loading="lazy" decoding="async" class="h-full w-full object-cover">
           </li>
         </ul>
       </div>
 
-      <div class="relative z-10 mt-8 flex justify-center">
-        <button id="boton-ganador" type="button" class="min-h-12 cursor-pointer rounded-full bg-tomate px-8 py-3 font-texto text-base font-semibold uppercase text-blanco transition hover:scale-105 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro">
+      <div class="relative z-10 mx-auto mt-8 grid w-full max-w-2xl grid-cols-2 gap-3 max-[600px]:grid-cols-1 md:gap-4">
+        <button id="boton-ganador" type="button" class="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-tomate px-6 py-3 text-center font-texto text-base font-semibold uppercase text-blanco transition hover:scale-[1.02] hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro">
           Descubre quién es el ganador
+        </button>
+
+        <button id="boton-enviar-mancha" type="button" class="flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-azulon px-6 py-3 text-center font-texto text-base font-semibold uppercase text-blanco transition hover:scale-[1.02] hover:bg-chicle hover:text-negro focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-5 shrink-0">
+            <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+            <circle cx="12" cy="13" r="3" />
+          </svg>
+          <span>¡Envía tu mancha!</span>
         </button>
       </div>
     </section>
@@ -363,6 +355,37 @@
   </main>
 
   <footer class="px-margen"></footer>
+
+  <div
+    id="ingredientes-modal"
+    inert
+    data-abierto="false"
+    class="group invisible fixed inset-0 z-55 flex items-center justify-center p-4 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:p-8">
+    <div
+      id="ingredientes-tarjeta"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="ingredientes-titulo"
+      class="relative flex min-h-[16rem] max-h-[85svh] w-full max-w-[34rem] scale-95 flex-col overflow-y-auto rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-9 pb-9 pt-8 transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 max-[400px]:min-h-[26rem] max-[400px]:max-w-[17rem] max-[400px]:rounded-[1.5rem] max-[400px]:border-[3px] max-[400px]:px-6 max-[400px]:pb-7 max-[400px]:pt-6">
+
+      <button
+        id="ingredientes-cerrar"
+        type="button"
+        aria-label="Cerrar ingredientes"
+        class="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full border-[3px] border-azulon bg-chicle text-negro transition hover:scale-110 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:right-5 md:top-5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" class="size-3.5">
+          <path d="M6 6l12 12" />
+          <path d="M18 6L6 18" />
+        </svg>
+      </button>
+
+      <h2 id="ingredientes-titulo" class="m-0 pr-10 font-texto text-base font-medium text-negro md:text-lg">
+        Ingredientes:<span id="ingredientes-nombre" class="sr-only"></span>
+      </h2>
+
+      <ul id="ingredientes-lista" class="m-0 mt-5 grid list-none gap-1.5 p-0 font-texto text-base font-medium leading-snug text-negro md:text-lg [&>li]:before:content-['-']"></ul>
+    </div>
+  </div>
 
 </body>
 </html>

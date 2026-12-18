@@ -16,15 +16,21 @@ const titulo1960 = document.getElementById("titulo-1960");
 const textoHistoria = document.getElementById("texto-historia");
 const textoHistoriaOriginal = textoHistoria ? textoHistoria.textContent.trim().replace(/\s+/g, " ") : "";
 const seccionCarta = document.getElementById("carta");
+const escenarioCarta = document.getElementById("carta-escenario");
 const tarjetasCarta = gsap.utils.toArray(".carta-tarjeta");
 const seccionGaleria = document.getElementById("galeria");
 const manchasGaleria = gsap.utils.toArray("[data-mancha-galeria]");
+const botonesIngredientes = gsap.utils.toArray(".boton-ingredientes");
+const modalIngredientes = document.getElementById("ingredientes-modal");
+const modalIngredientesCerrar = document.getElementById("ingredientes-cerrar");
+const modalIngredientesNombre = document.getElementById("ingredientes-nombre");
+const modalIngredientesLista = document.getElementById("ingredientes-lista");
 
 const setProgresoX = barraProgresoRelleno
   ? gsap.quickSetter(barraProgresoRelleno, "scaleX")
   : null;
 
-manchas.forEach((mancha) => {
+[...manchas, ...manchasGaleria].forEach((mancha) => {
   const avisar = () => console.warn("No se encuentra la imagen de la mancha:", mancha.getAttribute("src"));
 
   if (mancha.complete && mancha.naturalWidth === 0) {
@@ -54,10 +60,13 @@ const fotosVisiblesPorAncho = () => {
 };
 
 let secuenciaPresentacionBloqueando = false;
+let modalCartaAbierto = false;
+let navegacionDirectaActiva = false;
+let temporizadorNavegacionDirecta = null;
 
 const sincronizarEstadoScroll = () => {
   const menuEstaAbierto = botonMenu && botonMenu.getAttribute("aria-expanded") === "true";
-  const debeBloquear = Boolean(menuEstaAbierto || secuenciaPresentacionBloqueando);
+  const debeBloquear = Boolean(menuEstaAbierto || secuenciaPresentacionBloqueando || modalCartaAbierto);
 
   document.documentElement.classList.toggle("overflow-hidden", debeBloquear);
   document.body.classList.toggle("overflow-hidden", debeBloquear);
@@ -71,10 +80,16 @@ const sincronizarEstadoScroll = () => {
   }
 };
 
+const scrollBloqueado = (evento) => {
+  if (secuenciaPresentacionBloqueando) return true;
+  if (!modalCartaAbierto) return false;
+  return !(evento.target instanceof Element && evento.target.closest("#ingredientes-tarjeta"));
+};
+
 window.addEventListener(
   "wheel",
   (evento) => {
-    if (secuenciaPresentacionBloqueando) {
+    if (scrollBloqueado(evento)) {
       evento.preventDefault();
     }
   },
@@ -84,7 +99,7 @@ window.addEventListener(
 window.addEventListener(
   "touchmove",
   (evento) => {
-    if (secuenciaPresentacionBloqueando) {
+    if (scrollBloqueado(evento)) {
       evento.preventDefault();
     }
   },
@@ -196,6 +211,11 @@ ScrollTrigger.create({
 window.addEventListener("scroll", () => actualizarProgresoScroll(), { passive: true });
 window.addEventListener("resize", () => actualizarProgresoScroll(), { passive: true });
 
+const obtenerOffsetHeader = () => {
+  const altoCabecera = cabecera ? cabecera.offsetHeight : 0;
+  return Math.max(96, altoCabecera + 28);
+};
+
 const movimiento = gsap.matchMedia();
 
 movimiento.add("(prefers-reduced-motion: no-preference)", () => {
@@ -251,54 +271,35 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
   }
 
   let intervaloMarquesina = null;
-  let temporizadorBloqueTexto = null;
   let temporizadorLiberacionScroll = null;
   let enTransicion = false;
   let marquesinaActiva = false;
   let secuenciaCompletada = false;
-  const estadoEscritura = { indice: 0 };
+
+  const limpiarTemporizadores = () => {
+    if (temporizadorLiberacionScroll !== null) {
+      window.clearTimeout(temporizadorLiberacionScroll);
+      temporizadorLiberacionScroll = null;
+    }
+  };
 
   if (seccionPresentacion && marquesinaPista) {
+    const DURACION_FOTO = 0.9;
+    const SEPARACION_FOTOS = 0.24;
+    const duracionRevelado = (cantidad) => DURACION_FOTO + SEPARACION_FOTOS * Math.max(0, cantidad - 1);
+
     const obtenerFotosActuales = () => Array.from(marquesinaPista.children);
     const obtenerFotosVisibles = () => obtenerFotosActuales().slice(0, fotosVisiblesPorAncho());
-
-    const obtenerOffsetHeader = () => {
-      const altoCabecera = cabecera ? cabecera.offsetHeight : 0;
-      return Math.max(96, altoCabecera + 28);
-    };
-
-    const fijarAlturaTexto = () => {
-      if (!textoHistoria || !textoHistoriaOriginal) return;
-      const previo = textoHistoria.textContent;
-      textoHistoria.style.minHeight = "";
-      textoHistoria.textContent = textoHistoriaOriginal;
-      textoHistoria.style.minHeight = `${textoHistoria.offsetHeight}px`;
-      textoHistoria.textContent = previo;
-    };
-
-    fijarAlturaTexto();
-    window.addEventListener("resize", fijarAlturaTexto, { passive: true });
 
     gsap.set(obtenerFotosActuales(), { y: 0, opacity: 1 });
     gsap.set(obtenerFotosVisibles(), { y: 68, opacity: 0 });
 
     if (titulo1960) {
-      gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
+      gsap.set(titulo1960, { y: 24, rotation: -4, opacity: 0 });
     }
     if (textoHistoria) {
-      textoHistoria.textContent = "";
+      gsap.set(textoHistoria, { y: 28, opacity: 0 });
     }
-
-    const limpiarTemporizadores = () => {
-      if (temporizadorBloqueTexto !== null) {
-        window.clearTimeout(temporizadorBloqueTexto);
-        temporizadorBloqueTexto = null;
-      }
-      if (temporizadorLiberacionScroll !== null) {
-        window.clearTimeout(temporizadorLiberacionScroll);
-        temporizadorLiberacionScroll = null;
-      }
-    };
 
     const liberarScrollSecuencia = () => {
       secuenciaPresentacionBloqueando = false;
@@ -332,54 +333,36 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     };
 
     const mostrarStickerYTexto = () => {
-      if (temporizadorLiberacionScroll !== null) {
-        window.clearTimeout(temporizadorLiberacionScroll);
-        temporizadorLiberacionScroll = null;
-      }
-
       if (titulo1960) {
         gsap.killTweensOf(titulo1960);
         gsap.fromTo(
           titulo1960,
-          { y: 18, rotation: -4, opacity: 0 },
+          { y: 24, rotation: -4, opacity: 0 },
           {
             y: 0,
             rotation: -2,
             opacity: 1,
-            duration: 0.25,
+            duration: 0.75,
+            delay: 0.2,
             ease: "power3.out",
           }
         );
       }
 
-      const duracionTexto = 1.1;
-
-      if (textoHistoria && textoHistoriaOriginal) {
-        gsap.killTweensOf(estadoEscritura);
-        estadoEscritura.indice = 0;
-        textoHistoria.textContent = "";
-
-        gsap.to(estadoEscritura, {
-          indice: textoHistoriaOriginal.length,
-          duration: duracionTexto,
-          ease: "none",
-          onUpdate: () => {
-            const avance = Math.min(
-              textoHistoriaOriginal.length,
-              Math.floor(estadoEscritura.indice / 4) * 4
-            );
-            textoHistoria.textContent = textoHistoriaOriginal.slice(0, avance);
-          },
-          onComplete: () => {
-            textoHistoria.textContent = textoHistoriaOriginal;
-          },
-        });
+      if (textoHistoria) {
+        gsap.killTweensOf(textoHistoria);
+        gsap.fromTo(
+          textoHistoria,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            delay: 0.3,
+            ease: "power3.out",
+          }
+        );
       }
-
-      temporizadorLiberacionScroll = window.setTimeout(() => {
-        secuenciaCompletada = true;
-        liberarScrollSecuencia();
-      }, duracionTexto * 1000 + 250);
     };
 
     const posicionarBajoHeader = () => {
@@ -399,8 +382,9 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
     };
 
     const animarEntrada = () => {
-      if (secuenciaCompletada) return;
+      if (secuenciaCompletada || navegacionDirectaActiva) return;
 
+      secuenciaCompletada = true;
       limpiarTemporizadores();
       posicionarBajoHeader();
 
@@ -410,6 +394,7 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       const todas = obtenerFotosActuales();
       const visibles = obtenerFotosVisibles();
       const fuera = todas.slice(fotosVisiblesPorAncho());
+      const duracionTotal = duracionRevelado(visibles.length);
 
       gsap.killTweensOf(todas);
       gsap.set(fuera, { y: 0, opacity: 1 });
@@ -418,23 +403,17 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.to(visibles, {
         y: 0,
         opacity: 1,
-        duration: 0.9,
-        stagger: 0.24,
+        duration: DURACION_FOTO,
+        stagger: SEPARACION_FOTOS,
         ease: "power3.out",
         onComplete: iniciarBucleMarquesina,
       });
 
-      if (titulo1960) {
-        gsap.killTweensOf(titulo1960);
-        gsap.set(titulo1960, { y: 18, rotation: -4, opacity: 0 });
-      }
-      if (textoHistoria) {
-        gsap.killTweensOf(estadoEscritura);
-        estadoEscritura.indice = 0;
-        textoHistoria.textContent = "";
-      }
+      mostrarStickerYTexto();
 
-      temporizadorBloqueTexto = window.setTimeout(mostrarStickerYTexto, 2000);
+      temporizadorLiberacionScroll = window.setTimeout(() => {
+        liberarScrollSecuencia();
+      }, duracionTotal * 1000 + 250);
     };
 
     ScrollTrigger.create({
@@ -464,12 +443,14 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
         invalidateOnRefresh: true,
 
         onToggle: (self) => {
+          document.documentElement.dataset.carta = String(self.isActive);
           if (cabecera) {
             cabecera.dataset.carta = String(self.isActive);
           }
         },
 
         onRefresh: (self) => {
+          document.documentElement.dataset.carta = String(self.isActive);
           if (cabecera) {
             cabecera.dataset.carta = String(self.isActive);
           }
@@ -517,13 +498,19 @@ movimiento.add("(prefers-reduced-motion: no-preference)", () => {
 
   return () => {
     limpiarTemporizadores();
+    if (temporizadorNavegacionDirecta !== null) {
+      window.clearTimeout(temporizadorNavegacionDirecta);
+      temporizadorNavegacionDirecta = null;
+    }
+    navegacionDirectaActiva = false;
     secuenciaPresentacionBloqueando = false;
     marquesinaActiva = false;
     if (intervaloMarquesina !== null) {
       window.clearInterval(intervaloMarquesina);
     }
     if (textoHistoria && textoHistoriaOriginal) {
-      textoHistoria.style.minHeight = "";
+      gsap.killTweensOf(textoHistoria);
+      gsap.set(textoHistoria, { clearProps: "transform,opacity" });
       textoHistoria.textContent = textoHistoriaOriginal;
     }
     finAnimacionInicio = 0;
@@ -547,10 +534,14 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
   });
 
   if (titulo1960) gsap.set(titulo1960, { opacity: 1, y: 0, rotation: -2 });
-  if (textoHistoria && textoHistoriaOriginal) textoHistoria.textContent = textoHistoriaOriginal;
+  if (textoHistoria && textoHistoriaOriginal) {
+    gsap.set(textoHistoria, { opacity: 1, y: 0 });
+    textoHistoria.textContent = textoHistoriaOriginal;
+  }
 
-  if (tarjetasCarta.length > 1) {
-    gsap.set(tarjetasCarta.slice(1), { xPercent: 0 });
+  if (escenarioCarta && tarjetasCarta.length) {
+    gsap.set(escenarioCarta, { height: "auto", flexDirection: "column", alignItems: "stretch" });
+    gsap.set(tarjetasCarta, { position: "relative", inset: "auto", height: "100svh", xPercent: 0 });
   }
 
   actualizarProgresoScroll();
@@ -558,10 +549,6 @@ movimiento.add("(prefers-reduced-motion: reduce)", () => {
 
 document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
   enlace.addEventListener("click", (evento) => {
-    if (!window.lenis) {
-      return;
-    }
-
     const identificador = enlace.getAttribute("href");
     const destino = identificador === "#inicio" ? 0 : document.querySelector(identificador);
 
@@ -569,8 +556,33 @@ document.querySelectorAll('a[href^="#"]').forEach((enlace) => {
       return;
     }
 
+    navegacionDirectaActiva = identificador !== "#presentacion";
+    secuenciaPresentacionBloqueando = false;
+    sincronizarEstadoScroll();
+
+    if (temporizadorNavegacionDirecta !== null) {
+      window.clearTimeout(temporizadorNavegacionDirecta);
+    }
+    temporizadorNavegacionDirecta = window.setTimeout(() => {
+      navegacionDirectaActiva = false;
+      temporizadorNavegacionDirecta = null;
+    }, 2200);
+
+    if (!window.lenis) {
+      return;
+    }
+
     evento.preventDefault();
-    window.lenis.scrollTo(destino, { duration: 1.6 });
+    window.lenis.scrollTo(destino, {
+      duration: 1.6,
+      onComplete: () => {
+        if (temporizadorNavegacionDirecta !== null) {
+          window.clearTimeout(temporizadorNavegacionDirecta);
+          temporizadorNavegacionDirecta = null;
+        }
+        navegacionDirectaActiva = false;
+      },
+    });
   });
 });
 
@@ -579,27 +591,191 @@ window.addEventListener("load", () => {
   actualizarProgresoScroll();
 });
 
+if (modalIngredientes && modalIngredientesCerrar && modalIngredientesLista && botonesIngredientes.length) {
+  let botonOrigenModal = null;
+  let contenedorDesenfocado = null;
 
+  const duracionEfecto = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 0.35);
+
+  const regionesPagina = () =>
+    [document.querySelector("main"), cabecera, document.querySelector("footer")].filter(Boolean);
+
+  const abrirIngredientes = (boton) => {
+    if (modalCartaAbierto) return;
+
+    const ingredientes = (boton.dataset.ingredientes || "")
+      .split("|")
+      .map((texto) => texto.trim())
+      .filter(Boolean);
+
+    if (modalIngredientesNombre) {
+      modalIngredientesNombre.textContent = boton.dataset.nombre ? ` de ${boton.dataset.nombre}` : "";
+    }
+
+    modalIngredientesLista.replaceChildren(
+      ...ingredientes.map((texto) => {
+        const elemento = document.createElement("li");
+        elemento.textContent = texto;
+        return elemento;
+      })
+    );
+
+    botonOrigenModal = boton;
+    contenedorDesenfocado = boton.parentElement;
+    modalCartaAbierto = true;
+    sincronizarEstadoScroll();
+
+    if (contenedorDesenfocado) {
+      gsap.killTweensOf(contenedorDesenfocado);
+      gsap.to(contenedorDesenfocado, {
+        filter: "blur(12px)",
+        duration: duracionEfecto(),
+        ease: "power2.out",
+      });
+    }
+
+    regionesPagina().forEach((region) => {
+      region.inert = true;
+    });
+
+    modalIngredientes.inert = false;
+    modalIngredientes.dataset.abierto = "true";
+
+    window.requestAnimationFrame(() => modalIngredientesCerrar.focus({ preventScroll: true }));
+  };
+
+  const cerrarIngredientes = () => {
+    if (!modalCartaAbierto) return;
+    modalCartaAbierto = false;
+
+    modalIngredientes.dataset.abierto = "false";
+    modalIngredientes.inert = true;
+
+    regionesPagina().forEach((region) => {
+      region.inert = false;
+    });
+
+    if (contenedorDesenfocado) {
+      gsap.killTweensOf(contenedorDesenfocado);
+      gsap.to(contenedorDesenfocado, {
+        filter: "blur(0px)",
+        duration: duracionEfecto(),
+        ease: "power2.out",
+        clearProps: "filter",
+      });
+      contenedorDesenfocado = null;
+    }
+
+    sincronizarEstadoScroll();
+
+    if (botonOrigenModal) {
+      botonOrigenModal.focus({ preventScroll: true });
+      botonOrigenModal = null;
+    }
+  };
+
+  botonesIngredientes.forEach((boton) => {
+    boton.addEventListener("click", () => abrirIngredientes(boton));
+  });
+
+  modalIngredientesCerrar.addEventListener("click", cerrarIngredientes);
+
+  modalIngredientes.addEventListener("click", (evento) => {
+    if (evento.target === modalIngredientes) {
+      cerrarIngredientes();
+    }
+  });
+
+  document.addEventListener("keydown", (evento) => {
+    if (!modalCartaAbierto) return;
+
+    if (evento.key === "Escape") {
+      cerrarIngredientes();
+    }
+
+    if (evento.key === "Tab") {
+      evento.preventDefault();
+      modalIngredientesCerrar.focus({ preventScroll: true });
+    }
+  });
+}
 
 const botonGanador = document.getElementById("boton-ganador");
 const fotoGanadora = document.getElementById("foto-ganadora");
 const selloGanador = document.getElementById("sello-ganador");
+const itemsGaleria = Array.from(document.querySelectorAll(".galeria-item"));
 
 if (botonGanador && fotoGanadora && selloGanador) {
+  const TIEMPO_BLANCO_Y_NEGRO = 5000;
+  const otrasFotos = itemsGaleria.filter((item) => item !== fotoGanadora);
+  let temporizadorColor = null;
+  let animacionGanadorActiva = false;
+
   botonGanador.addEventListener("click", () => {
+    if (animacionGanadorActiva) return;
+    animacionGanadorActiva = true;
+
+    if (temporizadorColor !== null) {
+      window.clearTimeout(temporizadorColor);
+      temporizadorColor = null;
+    }
+
+    gsap.killTweensOf(itemsGaleria);
+    gsap.killTweensOf(selloGanador);
+
+    gsap.set(fotoGanadora, { filter: "grayscale(0%)" });
+
+    selloGanador.classList.add("hidden");
+
+    gsap.to(otrasFotos, {
+      filter: "grayscale(100%)",
+      duration: 0.6,
+      ease: "power2.out",
+    });
+
     selloGanador.classList.remove("hidden");
 
     if (window.lenis) {
       window.lenis.scrollTo(fotoGanadora, {
         offset: -(window.innerHeight - fotoGanadora.offsetHeight) / 2,
+        duration: 1.2,
       });
-      gsap.fromTo(
-        selloGanador,
-        { scale: 0, rotation: -30 },
-        { scale: 1, rotation: -8, duration: 0.6, delay: 0.6, ease: "back.out(3)" }
-      );
     } else {
-      fotoGanadora.scrollIntoView({ block: "center" });
+      fotoGanadora.scrollIntoView({
+        behavior: "smooth",
+        block: "center",
+      });
     }
+
+    gsap.fromTo(
+      selloGanador,
+      {
+        scale: 0,
+        rotation: -30,
+        opacity: 0,
+      },
+      {
+        scale: 1,
+        rotation: -8,
+        opacity: 1,
+        duration: 0.7,
+        delay: 0.6,
+        ease: "back.out(3)",
+      }
+    );
+
+    temporizadorColor = window.setTimeout(() => {
+      gsap.to(otrasFotos, {
+        filter: "grayscale(0%)",
+        duration: 1.2,
+        ease: "power2.out",
+        stagger: 0.04,
+        clearProps: "filter",
+        onComplete: () => {
+          animacionGanadorActiva = false;
+          temporizadorColor = null;
+        },
+      });
+    }, TIEMPO_BLANCO_Y_NEGRO);
   });
 }
