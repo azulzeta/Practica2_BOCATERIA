@@ -12,60 +12,84 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <style type="text/tailwindcss">
-    @theme static {
-      --color-tomate: #CC3F26;
-      --color-chicle: #E19FC1;
-      --color-azulon: #312783;
-      --color-gris: #BDBCBA;
-      --color-blanco: #FFFFFF;
-      --color-negro: #000000;
+ <style type="text/tailwindcss">
+  @theme static {
+    --color-tomate: #CC3F26;
+    --color-chicle: #E19FC1;
+    --color-azulon: #312783;
+    --color-gris: #BDBCBA;
+    --color-blanco: #FFFFFF;
+    --color-negro: #000000;
 
-      --font-titulo: "cc-matinee-idol", sans-serif;
-      --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
-      --font-visita: "Athelas", serif;
+    --font-titulo: "cc-matinee-idol", sans-serif;
+    --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+    --font-visita: "Athelas", serif;
 
-      --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
+    --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
 
-      --breakpoint-*: initial;
-      --breakpoint-sm: 393px;
-      --breakpoint-md: 1024px;
-      --breakpoint-lg: 1440px;
-    }
+    --breakpoint-*: initial;
+    --breakpoint-sm: 393px;
+    --breakpoint-md: 1024px;
+    --breakpoint-lg: 1440px;
 
-    :root {
-      --vh-carta: 100svh;
-    }
+    --animate-llamada: llamada 3s ease-in-out infinite;
 
-    @supports (height: 100lvh) {
-      :root {
-        --vh-carta: 100lvh;
+    @keyframes llamada {
+      0%, 20%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      4% {
+        transform: rotate(-3deg) scale(1.06);
+      }
+      8% {
+        transform: rotate(3deg) scale(1.06);
+      }
+      12% {
+        transform: rotate(-2deg) scale(1.04);
+      }
+      16% {
+        transform: rotate(1deg) scale(1.02);
       }
     }
+  }
 
-    #carta,
-    #carta-escenario {
-      height: var(--vh-carta);
-      min-height: var(--vh-carta);
+  @utility cursor-boligrafo {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M3 29l1.5-7L22 4.5a2.5 2.5 0 0 1 3.5 0l2 2a2.5 2.5 0 0 1 0 3.5L10 27.5z' fill='%23312783' stroke='white' stroke-width='1.5' stroke-linejoin='round'/><path d='M3 29l1.5-7 5.5 5.5z' fill='%23E19FC1' stroke='white' stroke-width='1.5' stroke-linejoin='round'/></svg>") 3 29, crosshair;
+  }
+
+  :root {
+    --vh-carta: 100svh;
+  }
+
+  @supports (height: 100lvh) {
+    :root {
+      --vh-carta: 100lvh;
     }
+  }
 
-    .boton-ingredientes {
-      background-color: #D9D9D9;
-      transition: transform 200ms ease, background-color 250ms ease, color 250ms ease;
-    }
+  #carta,
+  #carta-escenario {
+    height: var(--vh-carta);
+    min-height: var(--vh-carta);
+  }
 
-    [data-carta="true"] .boton-ingredientes {
+  .boton-ingredientes {
+    background-color: #D9D9D9;
+    transition: transform 200ms ease, background-color 250ms ease, color 250ms ease;
+  }
+
+  [data-carta="true"] .boton-ingredientes {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  @media (min-width: 1024px) {
+    [data-carta="true"] #enlaces-menu .enlace-menu {
       background-color: #FFFFFF;
       color: #000000;
     }
-
-    @media (min-width: 1024px) {
-      [data-carta="true"] #enlaces-menu .enlace-menu {
-        background-color: #FFFFFF;
-        color: #000000;
-      }
-    }
-  </style>
+  }
+</style>
 
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
@@ -231,7 +255,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-3.png" alt="Bocadillo 3" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Calamares|Mayonesa|Aceite de oliva|Limoón|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Calamares|Mayonesa|Aceite de oliva|Limón|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -493,12 +517,10 @@
 
         <div class="grid w-full grid-cols-1 items-stretch gap-x-[clamp(0.75rem,3.5vw,3.5rem)] gap-y-[clamp(0.75rem,2vw,1.5rem)] min-[500px]:grid-cols-2">
 
-          <!-- TÍTULO MÓVIL (<500PX): ARRIBA DE LA SERVILLETA -->
           <h2 class="order-1 text-center font-texto text-[clamp(0.875rem,1.8vw,1.5rem)] font-semibold uppercase min-[500px]:hidden">
             Mancha tu servilleta
           </h2>
 
-          <!-- FILA 1, COLUMNA 1: SERVILLETA Y LIENZO -->
           <div class="order-2 flex w-full justify-center min-[500px]:order-1">
             <figure class="relative m-0 flex h-full w-full max-w-[16rem] overflow-hidden shadow-sm min-[400px]:max-w-[clamp(9.5rem,32vw,24rem)]">
               <img
@@ -517,7 +539,6 @@
             </figure>
           </div>
 
-          <!-- FILA 1, COLUMNA 2: HERRAMIENTAS -->
           <div class="order-3 mx-auto flex h-full w-full max-w-[18.5rem] flex-col items-center justify-between gap-[clamp(0.625rem,1.8vw,1.5rem)] min-[500px]:order-2 min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
 
             <h2 class="hidden text-center font-texto text-[clamp(0.875rem,1.8vw,1.5rem)] font-semibold uppercase min-[500px]:block">
@@ -525,7 +546,6 @@
             </h2>
 
             <div class="flex w-full flex-col items-center gap-[clamp(0.625rem,1.8vw,1.5rem)]">
-              <!-- COLOR ACTUAL (IZQUIERDA) Y DESHACER (DERECHA) -->
               <div class="flex w-full items-center justify-between gap-3">
                 <div
                   id="color-actual"
@@ -547,7 +567,6 @@
                 </button>
               </div>
 
-              <!-- TAMAÑO DEL BOLÍGRAFO -->
               <div class="w-full">
                 <label for="tamano-lapiz" class="sr-only">
                   Tamaño del bolígrafo
@@ -562,7 +581,6 @@
                 >
               </div>
 
-              <!-- PALETA DE 12 COLORES -->
               <div
                 id="paleta-colores"
                 role="group"
@@ -584,13 +602,12 @@
               </div>
             </div>
 
-            <!-- BOTONES DE HERRAMIENTA -->
             <div class="flex w-full flex-row gap-[clamp(0.375rem,1vw,0.75rem)]">
               <button
                 id="activar-dibujo"
                 type="button"
                 aria-pressed="false"
-                class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium leading-tight uppercase text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+                class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium leading-tight uppercase text-negro transition hover:bg-azulon hover:text-blanco aria-pressed:bg-azulon aria-pressed:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
               >
                 ACTIVAR BOLIGRAFO
               </button>
@@ -606,10 +623,8 @@
 
           </div>
 
-          <!-- FILA 2, COLUMNA 1: VACÍA A PARTIR DE 500PX -->
           <div aria-hidden="true" class="hidden min-[500px]:order-3 min-[500px]:block"></div>
 
-          <!-- FILA 2, COLUMNA 2: BOTÓN ENVIAR -->
           <div class="order-4 mx-auto w-full max-w-[18.5rem] min-[500px]:order-4 min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
             <button
               id="boton-enviar-dibujo"
@@ -624,7 +639,6 @@
       </div>
     </section>
 
-    <!-- INTERLUDIO MANCHAS FOOTER (CAPA INFERIOR) -->
     <section
       id="interludio-manchas-footer"
       aria-hidden="true"
@@ -812,7 +826,7 @@
       </button>
 
       <p id="dibujo-enviado-texto" class="m-0 font-texto text-lg font-semibold uppercase text-negro md:text-xl">
-        ¡Tu servilleta ha sido enviada!
+        ¡Una nueva mancha en el historial! Pronto añadiremos tu servilleta al tablón.
       </p>
     </div>
   </div>
