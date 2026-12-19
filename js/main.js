@@ -858,8 +858,21 @@ if (botonGanador && fotoGanadora && selloGanador) {
 }
 
 const visorServilletero = document.getElementById("visor-servilletero");
+const imagenServilleteroEstatico = document.getElementById("imagen-servilletero-estatico");
 
 if (visorServilletero) {
+  const mostrarModelo3D = () => {
+    visorServilletero.classList.remove("opacity-0");
+    visorServilletero.classList.add("opacity-100");
+
+    if (imagenServilleteroEstatico) {
+      imagenServilleteroEstatico.classList.add("opacity-0");
+      window.setTimeout(() => {
+        imagenServilleteroEstatico.remove();
+      }, 320);
+    }
+  };
+
   const configurarEncuadreServilletero = () => {
     visorServilletero.setAttribute("auto-rotate", "");
     visorServilletero.setAttribute("auto-rotate-delay", "0");
@@ -872,6 +885,7 @@ if (visorServilletero) {
     visorServilletero.cameraOrbit = "0deg 78deg 175%";
     visorServilletero.fieldOfView = "46deg";
     visorServilletero.jumpCameraToGoal();
+    mostrarModelo3D();
   };
 
   visorServilletero.addEventListener("pointerdown", () => {
@@ -1138,6 +1152,17 @@ if (
 
   botonBorrarDibujo.addEventListener("click", borrarTodosLosTrazos);
   document.addEventListener("dibujo:limpiar", borrarTodosLosTrazos);
+
+  const botonDeshacerDibujo = document.getElementById("deshacer-dibujo");
+
+if (botonDeshacerDibujo) {
+  botonDeshacerDibujo.addEventListener("click", () => {
+    if (!trazos.length) return;
+    trazos.pop();
+    terminarTrazo();
+    redibujarLienzo();
+  });
+}
 
   const contenedorLienzo = lienzoDibujo.parentElement;
   if (contenedorLienzo) {
