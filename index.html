@@ -2,7 +2,7 @@
 <html lang="es" class="overscroll-y-none">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>MUCHA MANCHA</title>
   <link rel="icon" type="image/png" href="media/img/logo-favicon2.png">
   <link rel="preconnect" href="https://use.typekit.net" crossorigin>
@@ -12,44 +12,84 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
 
-  <style type="text/tailwindcss">
-    @theme static {
-      --color-tomate: #CC3F26;
-      --color-chicle: #E19FC1;
-      --color-azulon: #312783;
-      --color-gris: #BDBCBA;
-      --color-blanco: #FFFFFF;
-      --color-negro: #000000;
+ <style type="text/tailwindcss">
+  @theme static {
+    --color-tomate: #CC3F26;
+    --color-chicle: #E19FC1;
+    --color-azulon: #312783;
+    --color-gris: #BDBCBA;
+    --color-blanco: #FFFFFF;
+    --color-negro: #000000;
 
-      --font-titulo: "cc-matinee-idol", sans-serif;
-      --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
-      --font-visita: "Athelas", serif;
+    --font-titulo: "cc-matinee-idol", sans-serif;
+    --font-texto: "TU-FUENTE-DE-TYPEKIT", system-ui, sans-serif;
+    --font-visita: "Athelas", serif;
 
-      --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
+    --spacing-margen: clamp(0.75rem, 2.5vw, 2rem);
 
-      --breakpoint-*: initial;
-      --breakpoint-sm: 393px;
-      --breakpoint-md: 1024px;
-      --breakpoint-lg: 1440px;
+    --breakpoint-*: initial;
+    --breakpoint-sm: 393px;
+    --breakpoint-md: 1024px;
+    --breakpoint-lg: 1440px;
+
+    --animate-llamada: llamada 3s ease-in-out infinite;
+
+    @keyframes llamada {
+      0%, 20%, 100% {
+        transform: rotate(0deg) scale(1);
+      }
+      4% {
+        transform: rotate(-3deg) scale(1.06);
+      }
+      8% {
+        transform: rotate(3deg) scale(1.06);
+      }
+      12% {
+        transform: rotate(-2deg) scale(1.04);
+      }
+      16% {
+        transform: rotate(1deg) scale(1.02);
+      }
     }
+  }
 
-    .boton-ingredientes {
-      background-color: #D9D9D9;
-      transition: transform 200ms ease, background-color 250ms ease, color 250ms ease;
+  @utility cursor-boligrafo {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><path d='M3 29l1.5-7L22 4.5a2.5 2.5 0 0 1 3.5 0l2 2a2.5 2.5 0 0 1 0 3.5L10 27.5z' fill='%23312783' stroke='white' stroke-width='1.5' stroke-linejoin='round'/><path d='M3 29l1.5-7 5.5 5.5z' fill='%23E19FC1' stroke='white' stroke-width='1.5' stroke-linejoin='round'/></svg>") 3 29, crosshair;
+  }
+
+  :root {
+    --vh-carta: 100svh;
+  }
+
+  @supports (height: 100lvh) {
+    :root {
+      --vh-carta: 100lvh;
     }
+  }
 
-    [data-carta="true"] .boton-ingredientes {
+  #carta,
+  #carta-escenario {
+    height: var(--vh-carta);
+    min-height: var(--vh-carta);
+  }
+
+  .boton-ingredientes {
+    background-color: #D9D9D9;
+    transition: transform 200ms ease, background-color 250ms ease, color 250ms ease;
+  }
+
+  [data-carta="true"] .boton-ingredientes {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  @media (min-width: 1024px) {
+    [data-carta="true"] #enlaces-menu .enlace-menu {
       background-color: #FFFFFF;
       color: #000000;
     }
-
-    @media (min-width: 1024px) {
-      [data-carta="true"] #enlaces-menu .enlace-menu {
-        background-color: #FFFFFF;
-        color: #000000;
-      }
-    }
-  </style>
+  }
+</style>
 
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js"></script>
@@ -179,8 +219,8 @@
       </div>
     </section>
 
-    <section id="carta" aria-label="Carta de bocadillos" class="relative min-h-svh w-full overflow-hidden">
-      <div id="carta-escenario" class="relative flex h-svh w-full items-center justify-center overflow-hidden">
+    <section id="carta" aria-label="Carta de bocadillos" class="relative w-full overflow-hidden">
+      <div id="carta-escenario" class="relative flex w-full items-center justify-center overflow-hidden">
 
         <article class="carta-tarjeta absolute inset-0 z-10 flex h-full w-full items-center justify-center overflow-hidden bg-gris will-change-transform">
           <div class="flex w-full max-w-[1200px] flex-col items-center justify-center px-3 md:flex-row md:px-8">
@@ -195,7 +235,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-1.png" alt="Bocadillo 1" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 1" data-ingredientes="Pollo|Lechuga|Mayonesa|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-chicle px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 1" data-ingredientes="Pollo|Lechuga|Mayonesa|Cebolla|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-chicle px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -205,7 +245,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-2.png" alt="Bocadillo 2" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 2" data-ingredientes="Lomo|Queso|Pimiento|Alioli|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 2" data-ingredientes="Tortilla de patata|Cebolla|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -215,7 +255,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-3.png" alt="Bocadillo 3" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Jamón serrano|Tomate|Aceite de oliva|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 3" data-ingredientes="Calamares|Mayonesa|Aceite de oliva|Limón|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -225,7 +265,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-4.png" alt="Bocadillo 4" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 4" data-ingredientes="Calamares|Alioli|Limón|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 4" data-ingredientes="Bacon|Queso|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -235,7 +275,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-5.png" alt="Bocadillo 5" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 5" data-ingredientes="Tortilla de patata|Pimiento asado|Mayonesa|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 5" data-ingredientes="Lonchita de pavo|Queso|Lechuga|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -245,7 +285,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-6.png" alt="Bocadillo 6" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 6" data-ingredientes="Ternera|Cebolla caramelizada|Queso|Rúcula|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 6" data-ingredientes="Jamón serrano|Aceite de Oliva|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-azulon px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -255,7 +295,7 @@
           <span aria-hidden="true" class="hidden h-full shrink-0 bg-gris md:block md:w-6"></span>
           <div class="relative flex-1 overflow-hidden">
             <img src="media/img/bocadillo-7.png" alt="Bocadillo 7" draggable="false" class="pointer-events-none absolute left-1/2 top-1/2 z-10 h-auto w-[clamp(25rem,96vw,47rem)] -translate-x-1/2 -translate-y-1/2 select-none object-contain md:w-[clamp(38rem,63vw,58rem)]">
-            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 7" data-ingredientes="Bacon|Queso cheddar|Lechuga|Tomate|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[25%] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
+            <button type="button" aria-haspopup="dialog" aria-controls="ingredientes-tarjeta" data-nombre="Bocadillo 7" data-ingredientes="Ternera|Cebolla caramelizada|Queso|Bacon|Pan" class="boton-ingredientes absolute bottom-8 right-8 left-auto translate-x-0 z-20 min-h-11 cursor-pointer rounded-full border-[4px] border-tomate px-7 py-2.5 font-texto text-base font-medium text-negro hover:scale-105 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-blanco max-[400px]:bottom-[calc(env(safe-area-inset-bottom)+3.5rem)] max-[400px]:left-1/2 max-[400px]:right-auto max-[400px]:-translate-x-1/2 max-[400px]:px-6 max-[400px]:text-sm">
               Ingredientes
             </button>
           </div>
@@ -377,7 +417,15 @@
         </div>
 
         <div class="order-2 relative flex w-full items-center justify-center md:col-span-6">
-          <div class="relative w-full max-w-[28rem] px-2 pt-0 pb-0 sm:max-w-[34rem] md:max-w-[48rem] md:px-2 md:pt-0 md:pb-0">
+          <div id="contenedor-servilletero-3d" class="relative w-full max-w-[28rem] px-2 pt-0 pb-0 sm:max-w-[34rem] md:max-w-[48rem] md:px-2 md:pt-0 md:pb-0">
+            <img
+              id="imagen-servilletero-estatico"
+              src="media/img/servilletero-estatico.png"
+              alt="Servilletero de Mucha Mancha"
+              draggable="false"
+              class="pointer-events-none absolute inset-0 z-10 mx-auto h-[min(38svh,22rem)] w-full select-none object-contain transition-opacity duration-300 sm:h-[min(42svh,26rem)] md:h-[min(82svh,48rem)]"
+            >
+
             <model-viewer
               id="visor-servilletero"
               src="models/servilletero-3d.glb"
@@ -395,7 +443,7 @@
               tone-mapping="neutral"
               shadow-intensity="1"
               interaction-prompt="none"
-              class="block h-[min(38svh,22rem)] w-full overflow-visible bg-transparent sm:h-[min(42svh,26rem)] md:h-[min(82svh,48rem)]"
+              class="relative z-0 block h-[min(38svh,22rem)] w-full overflow-visible bg-transparent opacity-0 transition-opacity duration-300 sm:h-[min(42svh,26rem)] md:h-[min(82svh,48rem)]"
             >
               <div slot="progress-bar" class="progress-bar hide absolute inset-x-0 bottom-0 h-1 w-full bg-azulon/15 transition-opacity duration-300">
                 <div class="update-bar h-full w-0 bg-azulon transition-[width] duration-200"></div>
@@ -465,272 +513,197 @@
     </section>
 
     <section id="dibujos" aria-label="Crea tu propia mancha" class="relative w-full px-margen py-[clamp(2.5rem,6vw,6rem)]">
-  <div class="mx-auto flex w-full max-w-6xl flex-col items-center">
+      <div class="mx-auto flex w-full max-w-6xl flex-col items-center">
 
-    <div class="grid w-full grid-cols-1 items-stretch gap-x-[clamp(0.75rem,3.5vw,3.5rem)] gap-y-[clamp(0.75rem,2vw,1.5rem)] min-[500px]:grid-cols-2">
+        <div class="grid w-full grid-cols-1 items-stretch gap-x-[clamp(0.75rem,3.5vw,3.5rem)] gap-y-[clamp(0.75rem,2vw,1.5rem)] min-[500px]:grid-cols-2">
 
-      <!-- FILA 1, COLUMNA 1: SERVILLETA Y LIENZO -->
-      <div class="flex w-full justify-center">
-        <figure class="relative m-0 flex h-full w-full max-w-[16rem] overflow-hidden shadow-sm min-[400px]:max-w-[clamp(9.5rem,32vw,24rem)]">
-          <img
-            src="media/img/servilleta-dibujo.png"
-            alt="Servilleta para crear tu propia mancha"
-            draggable="false"
-            class="block h-full w-full select-none object-cover"
-          >
+          <h2 class="order-1 text-center font-texto text-[clamp(0.875rem,1.8vw,1.5rem)] font-semibold uppercase min-[500px]:hidden">
+            Mancha tu servilleta
+          </h2>
 
-          <canvas
-            id="lienzo-dibujo"
-            aria-label="Área para dibujar sobre la servilleta"
-            class="absolute inset-0 h-full w-full touch-none"
-            style="pointer-events: none;"
-          ></canvas>
-        </figure>
-      </div>
+          <div class="order-2 flex w-full justify-center min-[500px]:order-1">
+            <figure class="relative m-0 flex h-full w-full max-w-[16rem] overflow-hidden shadow-sm min-[400px]:max-w-[clamp(9.5rem,32vw,24rem)]">
+              <img
+                src="media/img/servilleta-dibujo.png"
+                alt="Servilleta para crear tu propia mancha"
+                draggable="false"
+                class="block h-full w-full select-none object-cover"
+              >
 
-      <!-- FILA 1, COLUMNA 2: HERRAMIENTAS -->
-      <div class="mx-auto flex h-full w-full max-w-[18.5rem] flex-col items-center justify-between gap-[clamp(0.625rem,1.8vw,1.5rem)] min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
+              <canvas
+                id="lienzo-dibujo"
+                aria-label="Área para dibujar sobre la servilleta"
+                class="absolute inset-0 h-full w-full touch-none"
+                style="pointer-events: none;"
+              ></canvas>
+            </figure>
+          </div>
 
-        <h2 class="text-center font-texto text-[clamp(0.875rem,1.8vw,1.5rem)] font-semibold uppercase">
-          Mancha la servilleta
-        </h2>
+          <div class="order-3 mx-auto flex h-full w-full max-w-[18.5rem] flex-col items-center justify-between gap-[clamp(0.625rem,1.8vw,1.5rem)] min-[500px]:order-2 min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
 
-        <div class="flex w-full flex-col items-center gap-[clamp(0.625rem,1.8vw,1.5rem)]">
-          <!-- COLOR ACTUAL -->
-          <div
-            id="color-actual"
-            class="size-[clamp(1.75rem,3.4vw,3rem)] rounded-full border border-negro/10"
-            style="background-color: #312783;"
-            aria-label="Color seleccionado"
-          ></div>
+            <h2 class="hidden text-center font-texto text-[clamp(0.875rem,1.8vw,1.5rem)] font-semibold uppercase min-[500px]:block">
+              Mancha tu servilleta
+            </h2>
 
-          <!-- TAMAÑO DEL BOLÍGRAFO -->
-          <div class="w-full">
-            <label for="tamano-lapiz" class="sr-only">
-              Tamaño del bolígrafo
-            </label>
-            <input
-              id="tamano-lapiz"
-              type="range"
-              min="2"
-              max="30"
-              value="8"
-              class="h-[clamp(0.375rem,0.6vw,0.5rem)] w-full cursor-pointer accent-azulon"
+            <div class="flex w-full flex-col items-center gap-[clamp(0.625rem,1.8vw,1.5rem)]">
+              <div class="flex w-full items-center justify-between gap-3">
+                <div
+                  id="color-actual"
+                  class="size-[clamp(1.75rem,3.4vw,3rem)] shrink-0 rounded-full border border-negro/10"
+                  style="background-color: #312783;"
+                  aria-label="Color seleccionado"
+                ></div>
+
+                <button
+                  id="deshacer-dibujo"
+                  type="button"
+                  aria-label="Deshacer último trazo"
+                  class="flex size-[clamp(1.75rem,3.4vw,3rem)] shrink-0 cursor-pointer items-center justify-center rounded-full border-2 border-azulon bg-gris text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="size-4">
+                    <path d="M9 14 4 9l5-5" />
+                    <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="w-full">
+                <label for="tamano-lapiz" class="sr-only">
+                  Tamaño del bolígrafo
+                </label>
+                <input
+                  id="tamano-lapiz"
+                  type="range"
+                  min="2"
+                  max="30"
+                  value="8"
+                  class="h-[clamp(0.375rem,0.6vw,0.5rem)] w-full cursor-pointer accent-azulon"
+                >
+              </div>
+
+              <div
+                id="paleta-colores"
+                role="group"
+                class="grid w-full grid-cols-4 gap-[clamp(0.25rem,0.9vw,0.75rem)]"
+                aria-label="Selecciona un color"
+              >
+                <button type="button" data-color="#312783" aria-label="Azulón" aria-pressed="true" class="aspect-square w-full cursor-pointer bg-azulon ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#CC3F26" aria-label="Tomate" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-tomate ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#E19FC1" aria-label="Chicle" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-chicle ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#BDBCBA" aria-label="Gris" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-gris ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#2027E8" aria-label="Azul eléctrico" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#2027E8] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#F0007D" aria-label="Rosa" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F0007D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#19A80C" aria-label="Verde" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#19A80C] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#F4E64D" aria-label="Amarillo" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F4E64D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#000000" aria-label="Negro" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-negro ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#6B5735" aria-label="Marrón" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#6B5735] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#B99B76" aria-label="Beige" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#B99B76] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+                <button type="button" data-color="#FFFFFF" aria-label="Blanco" aria-pressed="false" class="aspect-square w-full cursor-pointer border border-negro/20 bg-white ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
+              </div>
+            </div>
+
+            <div class="flex w-full flex-row gap-[clamp(0.375rem,1vw,0.75rem)]">
+              <button
+                id="activar-dibujo"
+                type="button"
+                aria-pressed="false"
+                class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium leading-tight uppercase text-negro transition hover:bg-azulon hover:text-blanco aria-pressed:bg-azulon aria-pressed:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+              >
+                ACTIVAR BOLIGRAFO
+              </button>
+
+              <button
+                id="borrar-dibujo"
+                type="button"
+                class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium leading-tight uppercase text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
+              >
+                BORRAR MI MANCHA
+              </button>
+            </div>
+
+          </div>
+
+          <div aria-hidden="true" class="hidden min-[500px]:order-3 min-[500px]:block"></div>
+
+          <div class="order-4 mx-auto w-full max-w-[18.5rem] min-[500px]:order-4 min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
+            <button
+              id="boton-enviar-dibujo"
+              type="button"
+              class="inline-flex min-h-[clamp(2rem,3.2vw,2.75rem)] w-full cursor-pointer items-center justify-center rounded-full border-2 border-tomate bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition-[background-color,color,transform] duration-200 hover:bg-tomate hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
             >
+              ENVIAR DIBUJO
+            </button>
           </div>
 
-          <!-- PALETA DE 12 COLORES: 3 FILAS HORIZONTALES x 4 COLORES HASTA <500PX -->
-          <div
-            id="paleta-colores"
-            role="group"
-            class="grid w-full grid-cols-4 gap-[clamp(0.25rem,0.9vw,0.75rem)]"
-            aria-label="Selecciona un color"
-          >
-            <button type="button" data-color="#312783" aria-label="Azulón" aria-pressed="true" class="aspect-square w-full cursor-pointer bg-azulon ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#CC3F26" aria-label="Tomate" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-tomate ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#E19FC1" aria-label="Chicle" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-chicle ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#BDBCBA" aria-label="Gris" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-gris ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#2027E8" aria-label="Azul eléctrico" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#2027E8] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#F0007D" aria-label="Rosa" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F0007D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#19A80C" aria-label="Verde" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#19A80C] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#F4E64D" aria-label="Amarillo" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#F4E64D] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#000000" aria-label="Negro" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-negro ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#6B5735" aria-label="Marrón" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#6B5735] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#B99B76" aria-label="Beige" aria-pressed="false" class="aspect-square w-full cursor-pointer bg-[#B99B76] ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-            <button type="button" data-color="#FFFFFF" aria-label="Blanco" aria-pressed="false" class="aspect-square w-full cursor-pointer border border-negro/20 bg-white ring-2 ring-transparent transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-azulon"></button>
-          </div>
         </div>
-
-        <!-- BOTONES DE HERRAMIENTA -->
-        <div class="flex w-full flex-row gap-[clamp(0.375rem,1vw,0.75rem)]">
-          <button
-            id="activar-dibujo"
-            type="button"
-            aria-pressed="false"
-            class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
-          >
-            ACTIVAR BOLIGRAFO
-          </button>
-
-          <button
-            id="borrar-dibujo"
-            type="button"
-            class="min-h-[clamp(2rem,3.2vw,2.75rem)] flex-1 cursor-pointer rounded-full border-2 border-azulon bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition hover:bg-azulon hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
-          >
-            BORRAR MI MANCHA
-          </button>
-        </div>
-
       </div>
+    </section>
 
-      <!-- FILA 2, COLUMNA 1: VACÍA A PARTIR DE 500PX -->
-      <div aria-hidden="true" class="hidden min-[500px]:block"></div>
-
-      <!-- FILA 2, COLUMNA 2: BOTÓN ENVIAR -->
-      <div class="mx-auto w-full max-w-[18.5rem] min-[500px]:max-w-[clamp(11rem,42vw,28rem)]">
-        <button
-          id="boton-enviar-dibujo"
-          type="button"
-          class="inline-flex min-h-[clamp(2rem,3.2vw,2.75rem)] w-full cursor-pointer items-center justify-center rounded-full border-2 border-tomate bg-gris px-[clamp(0.45rem,1.5vw,1.25rem)] py-[clamp(0.3rem,0.7vw,0.5rem)] text-center font-texto text-[clamp(0.5625rem,1.15vw,0.875rem)] font-medium uppercase text-negro transition-[background-color,color,transform] duration-200 hover:bg-tomate hover:text-blanco focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-azulon"
-        >
-          ENVIAR DIBUJO
-        </button>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- INTERLUDIO MANCHAS FOOTER (CAPA INFERIOR) -->
-  <section
-    id="interludio-manchas-footer"
-    aria-hidden="true"
-    class="pointer-events-none relative z-0 mt-6 w-full overflow-x-clip px-margen pb-4 md:mt-10 md:pb-6">
-    <div class="relative mx-auto flex w-full max-w-7xl flex-col gap-2 md:gap-3">
-
-      <!-- Grupo 1: arranque temprano, posición más alta -->
-      <div data-grupo-interludio-footer class="relative h-[16svh] min-h-[6rem] w-full md:h-[18svh]">
-        <img
-          src="media/img/mancha-5.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="-14"
-          data-inicio="top 98%"
-          data-fin="bottom 28%"
-          data-bajada="36"
-          data-subida="-34"
-          draggable="false"
-          class="pointer-events-none absolute left-[8%] top-[6%] w-[clamp(5rem,14vw,10.5rem)] select-none will-change-transform">
-        <img
-          src="media/img/mancha-3.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="11"
-          data-inicio="top 92%"
-          data-fin="bottom 20%"
-          data-bajada="54"
-          data-subida="-46"
-          draggable="false"
-          class="pointer-events-none absolute left-[46%] top-[28%] w-[clamp(4.5rem,12.5vw,9.5rem)] select-none will-change-transform">
-        <img
-          src="media/img/mancha-2.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="19"
-          data-inicio="top 86%"
-          data-fin="bottom 14%"
-          data-bajada="68"
-          data-subida="-58"
-          draggable="false"
-          class="pointer-events-none absolute right-[9%] top-[14%] w-[clamp(5.5rem,15vw,11.5rem)] select-none will-change-transform">
-      </div>
-
-      <!-- Grupo 2: tramo intermedio, más escalonado -->
-      <div data-grupo-interludio-footer class="relative h-[17svh] min-h-[6.5rem] w-full md:h-[19svh]">
-        <img
-          src="media/img/mancha-6.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="-18"
-          data-inicio="top 94%"
-          data-fin="bottom 22%"
-          data-bajada="48"
-          data-subida="-42"
-          draggable="false"
-          class="pointer-events-none absolute left-[18%] top-[12%] w-[clamp(4.75rem,13vw,10rem)] select-none will-change-transform">
-        <img
-          src="media/img/mancha-8.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="-9"
-          data-inicio="top 88%"
-          data-fin="bottom 16%"
-          data-bajada="66"
-          data-subida="-56"
-          draggable="false"
-          class="pointer-events-none absolute left-[42%] top-[36%] w-[clamp(5.5rem,16vw,12rem)] select-none will-change-transform">
-        <img
-          src="media/img/mancha-4.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="15"
-          data-inicio="top 82%"
-          data-fin="bottom 10%"
-          data-bajada="82"
-          data-subida="-68"
-          draggable="false"
-          class="pointer-events-none absolute right-[16%] top-[20%] w-[clamp(4.75rem,13.5vw,10rem)] select-none will-change-transform">
-      </div>
-
-      <!-- Grupo 3: cierre antes del footer, entrada tardía -->
-      <div data-grupo-interludio-footer class="relative h-[15svh] min-h-[5.5rem] w-full md:h-[17svh]">
-        <img
-          src="media/img/mancha-7.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="-12"
-          data-inicio="top 90%"
-          data-fin="bottom 18%"
-          data-bajada="58"
-          data-subida="-48"
-          draggable="false"
-          class="pointer-events-none absolute left-[28%] top-[18%] w-[clamp(4.5rem,12vw,9rem)] select-none will-change-transform">
-        <img
-          src="media/img/mancha-2.png"
-          alt=""
-          data-mancha-interludio-footer
-          data-giro="14"
-          data-inicio="top 80%"
-          data-fin="bottom 8%"
-          data-bajada="84"
-          data-subida="-64"
-          draggable="false"
-          class="pointer-events-none absolute right-[26%] top-[30%] w-[clamp(5rem,14vw,10.5rem)] select-none will-change-transform">
-      </div>
-
-    </div>
-  </section>
-
-  <section
-  id="acceso-info"
-  aria-label="Ir a información"
-  class="relative z-10 -mt-[clamp(6rem,18vw,13rem)] w-full px-margen pt-2 pb-[clamp(1.75rem,4vh,3rem)]">
-  <div class="relative w-full">
-    <a
-      href="info.html"
-      aria-label="Ver información de Mucha Mancha"
-      class="group relative block h-[clamp(20rem,80svh,88svh)] w-full overflow-hidden focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-azulon">
-      <img
-        src="media/img/bar-1.png"
-        alt="Ir a información de Mucha Mancha"
-        draggable="false"
-        class="block h-full w-full max-w-none select-none object-cover object-center">
-    </a>
-
-    <a
-      href="info.html"
-      tabindex="-1"
+    <section
+      id="interludio-manchas-footer"
       aria-hidden="true"
-      class="absolute bottom-0 left-1/2 z-20 block w-[clamp(12rem,32vw,26rem)] -translate-x-1/2 translate-y-[35%]">
-      <img
-        src="media/img/titulo-5.png"
-        alt=""
-        draggable="false"
-        class="block h-auto w-full select-none">
-    </a>
-  </div>
+      class="pointer-events-none relative z-0 mt-6 w-full overflow-x-clip px-margen pb-4 md:mt-10 md:pb-6">
+      <div class="relative mx-auto flex w-full max-w-7xl flex-col gap-2 md:gap-3">
 
-  <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
-    <p class="m-0 font-visita text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
-      Gracias por su visita
-    </p>
-  </div>
-</section>
+        <div data-grupo-interludio-footer class="relative h-[16svh] min-h-[6rem] w-full md:h-[18svh]">
+          <img src="media/img/mancha-5.png" alt="" data-mancha-interludio-footer data-giro="-14" data-inicio="top 98%" data-fin="bottom 28%" data-bajada="36" data-subida="-34" draggable="false" class="pointer-events-none absolute left-[8%] top-[6%] w-[clamp(5rem,14vw,10.5rem)] select-none will-change-transform">
+          <img src="media/img/mancha-3.png" alt="" data-mancha-interludio-footer data-giro="11" data-inicio="top 92%" data-fin="bottom 20%" data-bajada="54" data-subida="-46" draggable="false" class="pointer-events-none absolute left-[46%] top-[28%] w-[clamp(4.5rem,12.5vw,9.5rem)] select-none will-change-transform">
+          <img src="media/img/mancha-2.png" alt="" data-mancha-interludio-footer data-giro="19" data-inicio="top 86%" data-fin="bottom 14%" data-bajada="68" data-subida="-58" draggable="false" class="pointer-events-none absolute right-[9%] top-[14%] w-[clamp(5.5rem,15vw,11.5rem)] select-none will-change-transform">
+        </div>
 
+        <div data-grupo-interludio-footer class="relative h-[17svh] min-h-[6.5rem] w-full md:h-[19svh]">
+          <img src="media/img/mancha-6.png" alt="" data-mancha-interludio-footer data-giro="-18" data-inicio="top 94%" data-fin="bottom 22%" data-bajada="48" data-subida="-42" draggable="false" class="pointer-events-none absolute left-[18%] top-[12%] w-[clamp(4.75rem,13vw,10rem)] select-none will-change-transform">
+          <img src="media/img/mancha-8.png" alt="" data-mancha-interludio-footer data-giro="-9" data-inicio="top 88%" data-fin="bottom 16%" data-bajada="66" data-subida="-56" draggable="false" class="pointer-events-none absolute left-[42%] top-[36%] w-[clamp(5.5rem,16vw,12rem)] select-none will-change-transform">
+          <img src="media/img/mancha-4.png" alt="" data-mancha-interludio-footer data-giro="15" data-inicio="top 82%" data-fin="bottom 10%" data-bajada="82" data-subida="-68" draggable="false" class="pointer-events-none absolute right-[16%] top-[20%] w-[clamp(4.75rem,13.5vw,10rem)] select-none will-change-transform">
+        </div>
 
-</main>
-  
-<footer class="relative mt-16 w-full max-w-full overflow-x-clip px-margen pt-16 pb-5 md:mt-24 md:pt-20 md:pb-6">
+        <div data-grupo-interludio-footer class="relative h-[15svh] min-h-[5.5rem] w-full md:h-[17svh]">
+          <img src="media/img/mancha-7.png" alt="" data-mancha-interludio-footer data-giro="-12" data-inicio="top 90%" data-fin="bottom 18%" data-bajada="58" data-subida="-48" draggable="false" class="pointer-events-none absolute left-[28%] top-[18%] w-[clamp(4.5rem,12vw,9rem)] select-none will-change-transform">
+          <img src="media/img/mancha-2.png" alt="" data-mancha-interludio-footer data-giro="14" data-inicio="top 80%" data-fin="bottom 8%" data-bajada="84" data-subida="-64" draggable="false" class="pointer-events-none absolute right-[26%] top-[30%] w-[clamp(5rem,14vw,10.5rem)] select-none will-change-transform">
+        </div>
+
+      </div>
+    </section>
+
+    <section
+      id="acceso-info"
+      aria-label="Ir a información"
+      class="relative z-10 -mt-[clamp(6rem,18vw,13rem)] w-full px-margen pt-2 pb-[clamp(1.75rem,4vh,3rem)]">
+      <div class="relative w-full">
+        <a
+          href="info.html"
+          aria-label="Ver información de Mucha Mancha"
+          class="group relative block h-[clamp(20rem,80svh,88svh)] w-full overflow-hidden focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-azulon">
+          <img
+            src="media/img/bar-1.png"
+            alt="Ir a información de Mucha Mancha"
+            draggable="false"
+            class="block h-full w-full max-w-none select-none object-cover object-center">
+        </a>
+
+        <a
+          href="info.html"
+          tabindex="-1"
+          aria-hidden="true"
+          class="absolute bottom-0 left-1/2 z-20 block w-[clamp(12rem,32vw,26rem)] -translate-x-1/2 translate-y-[35%]">
+          <img
+            src="media/img/titulo-5.png"
+            alt=""
+            draggable="false"
+            class="block h-auto w-full select-none">
+        </a>
+      </div>
+
+      <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
+        <p class="m-0 font-visita text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
+          Gracias por su visita
+        </p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative mt-16 w-full max-w-full overflow-x-clip px-margen pt-16 pb-[max(1.25rem,env(safe-area-inset-bottom))] md:mt-24 md:pt-20 md:pb-6">
     <div
       aria-hidden="true"
       class="pointer-events-none absolute inset-x-0 bottom-0 top-[clamp(4rem,12vw,8.5rem)] -z-10 bg-azulon">
@@ -802,13 +775,13 @@
     id="ingredientes-modal"
     inert
     data-abierto="false"
-    class="group invisible fixed inset-0 z-55 flex items-center justify-center p-4 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:p-8">
+    class="group invisible fixed inset-0 z-55 flex items-center justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:p-8">
     <div
       id="ingredientes-tarjeta"
       role="dialog"
       aria-modal="true"
       aria-labelledby="ingredientes-titulo"
-      class="relative flex min-h-[16rem] max-h-[85svh] w-full max-w-[34rem] scale-95 flex-col overflow-y-auto rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-9 pb-9 pt-8 transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 max-[400px]:min-h-[26rem] max-[400px]:max-w-[17rem] max-[400px]:rounded-[1.5rem] max-[400px]:border-[3px] max-[400px]:px-6 max-[400px]:pb-7 max-[400px]:pt-6">
+      class="relative flex min-h-[16rem] max-h-[85dvh] w-full max-w-[34rem] scale-95 flex-col overflow-y-auto rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-9 pb-9 pt-8 transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 max-[400px]:min-h-[26rem] max-[400px]:max-w-[17rem] max-[400px]:rounded-[1.5rem] max-[400px]:border-[3px] max-[400px]:px-6 max-[400px]:pb-7 max-[400px]:pt-6">
 
       <button
         id="ingredientes-cerrar"
@@ -830,33 +803,62 @@
   </div>
 
   <div
-  id="dibujo-enviado-modal"
-  inert
-  data-abierto="false"
-  class="group invisible fixed inset-0 z-[90] flex items-center justify-center p-4 opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:p-8">
-  <div
-    id="dibujo-enviado-tarjeta"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="dibujo-enviado-texto"
-    class="relative flex min-h-[16rem] w-full max-w-[34rem] scale-95 flex-col items-center justify-center rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-8 py-14 text-center transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 sm:px-12">
+    id="dibujo-enviado-modal"
+    inert
+    data-abierto="false"
+    class="group invisible fixed inset-0 z-[90] flex items-center justify-center p-4 pb-[max(1rem,env(safe-area-inset-bottom))] opacity-0 transition-[opacity,visibility] duration-300 motion-reduce:transition-none data-[abierto=true]:visible data-[abierto=true]:opacity-100 md:p-8">
+    <div
+      id="dibujo-enviado-tarjeta"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="dibujo-enviado-texto"
+      class="relative flex min-h-[16rem] max-h-[85dvh] w-full max-w-[34rem] scale-95 flex-col items-center justify-center overflow-y-auto rounded-[2rem] border-[4px] border-azulon bg-[#D9D9D9] px-8 py-14 text-center transition-transform duration-300 motion-reduce:transition-none group-data-[abierto=true]:scale-100 sm:px-12">
 
-    <button
-      id="dibujo-enviado-cerrar"
-      type="button"
-      aria-label="Cerrar aviso"
-      class="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full border-[3px] border-tomate bg-azulon text-blanco transition hover:scale-110 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:right-5 md:top-5">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" class="size-3.5">
-        <path d="M6 6l12 12" />
-        <path d="M18 6L6 18" />
-      </svg>
-    </button>
+      <button
+        id="dibujo-enviado-cerrar"
+        type="button"
+        aria-label="Cerrar aviso"
+        class="absolute right-4 top-4 flex size-8 cursor-pointer items-center justify-center rounded-full border-[3px] border-azulon bg-chicle text-negro transition hover:scale-110 hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:right-5 md:top-5">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" aria-hidden="true" class="size-3.5">
+          <path d="M6 6l12 12" />
+          <path d="M18 6L6 18" />
+        </svg>
+      </button>
 
-    <p id="dibujo-enviado-texto" class="m-0 font-texto text-[clamp(1.25rem,2.6vw,2rem)] font-semibold uppercase leading-tight text-negro">
-      UNA NUEVA MANCHA EN EL HISTORIAL, PRONTO ESTARÁ EN EL TABLERO
-    </p>
+      <p id="dibujo-enviado-texto" class="m-0 font-texto text-lg font-semibold uppercase text-negro md:text-xl">
+        ¡Una nueva mancha en el historial! Pronto añadiremos tu servilleta al tablón.
+      </p>
+    </div>
   </div>
-</div>
 
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let lastWidth = window.innerWidth;
+
+      const syncCartaHeight = () => {
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        root.style.setProperty("--vh-carta", `${Math.round(h)}px`);
+      };
+
+      syncCartaHeight();
+
+      window.addEventListener("orientationchange", () => {
+        setTimeout(() => {
+          lastWidth = window.innerWidth;
+          syncCartaHeight();
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        }, 250);
+      });
+
+      window.addEventListener("resize", () => {
+        if (window.innerWidth !== lastWidth) {
+          lastWidth = window.innerWidth;
+          syncCartaHeight();
+          if (window.ScrollTrigger) ScrollTrigger.refresh();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

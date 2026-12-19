@@ -139,8 +139,12 @@ if (botonMenu && enlacesMenu) {
 
   itemsMenu.forEach((enlace) => {
     enlace.addEventListener("click", () => {
+      const href = enlace.getAttribute("href") || "";
       if (menuAbierto()) {
         establecerMenu(false);
+      }
+      if (href === "index.html" || href === "./index.html" || href === "/") {
+        window.scrollTo({ top: 0, behavior: "instant" });
       }
     });
   });
@@ -854,8 +858,21 @@ if (botonGanador && fotoGanadora && selloGanador) {
 }
 
 const visorServilletero = document.getElementById("visor-servilletero");
+const imagenServilleteroEstatico = document.getElementById("imagen-servilletero-estatico");
 
 if (visorServilletero) {
+  const mostrarModelo3D = () => {
+    visorServilletero.classList.remove("opacity-0");
+    visorServilletero.classList.add("opacity-100");
+
+    if (imagenServilleteroEstatico) {
+      imagenServilleteroEstatico.classList.add("opacity-0");
+      window.setTimeout(() => {
+        imagenServilleteroEstatico.remove();
+      }, 320);
+    }
+  };
+
   const configurarEncuadreServilletero = () => {
     visorServilletero.setAttribute("auto-rotate", "");
     visorServilletero.setAttribute("auto-rotate-delay", "0");
@@ -868,6 +885,7 @@ if (visorServilletero) {
     visorServilletero.cameraOrbit = "0deg 78deg 175%";
     visorServilletero.fieldOfView = "46deg";
     visorServilletero.jumpCameraToGoal();
+    mostrarModelo3D();
   };
 
   visorServilletero.addEventListener("pointerdown", () => {
@@ -984,6 +1002,8 @@ if (
 
   const trazos = [];
 
+  const CLASES_LLAMADA = ["animate-llamada", "motion-reduce:animate-none"];
+
   const obtenerPunto = (evento) => {
     const rect = lienzoDibujo.getBoundingClientRect();
 
@@ -1062,6 +1082,10 @@ if (
 
   limpiarLienzoExterno = borrarTodosLosTrazos;
 
+  const detenerLlamada = () => {
+    botonActivarDibujo.classList.remove(...CLASES_LLAMADA);
+  };
+
   const sincronizarEstadoBoligrafo = () => {
     botonActivarDibujo.setAttribute("aria-pressed", String(dibujoActivo));
     botonActivarDibujo.textContent = dibujoActivo
@@ -1069,7 +1093,7 @@ if (
       : "ACTIVAR BOLIGRAFO";
 
     lienzoDibujo.style.pointerEvents = dibujoActivo ? "auto" : "none";
-    lienzoDibujo.style.cursor = dibujoActivo ? "crosshair" : "default";
+    lienzoDibujo.classList.toggle("cursor-boligrafo", dibujoActivo);
 
     if (!dibujoActivo) {
       terminarTrazo();
@@ -1078,10 +1102,26 @@ if (
 
   sincronizarEstadoBoligrafo();
 
+  botonActivarDibujo.addEventListener("animationend", detenerLlamada);
+
   botonActivarDibujo.addEventListener("click", () => {
+    detenerLlamada();
     dibujoActivo = !dibujoActivo;
     sincronizarEstadoBoligrafo();
   });
+
+  if (seccionDibujos) {
+    ScrollTrigger.create({
+      trigger: seccionDibujos,
+      start: "top 65%",
+      once: true,
+      onEnter: () => {
+        if (!dibujoActivo) {
+          botonActivarDibujo.classList.add(...CLASES_LLAMADA);
+        }
+      },
+    });
+  }
 
   paletaColores.querySelectorAll("[data-color]").forEach((boton) => {
     boton.addEventListener("click", () => {
@@ -1134,6 +1174,17 @@ if (
 
   botonBorrarDibujo.addEventListener("click", borrarTodosLosTrazos);
   document.addEventListener("dibujo:limpiar", borrarTodosLosTrazos);
+
+  const botonDeshacerDibujo = document.getElementById("deshacer-dibujo");
+
+  if (botonDeshacerDibujo) {
+    botonDeshacerDibujo.addEventListener("click", () => {
+      if (!trazos.length) return;
+      trazos.pop();
+      terminarTrazo();
+      redibujarLienzo();
+    });
+  }
 
   const contenedorLienzo = lienzoDibujo.parentElement;
   if (contenedorLienzo) {
@@ -1412,7 +1463,6 @@ if (seccionContenidoInfo) {
   });
 }
 
-
 const contenedorHorario = document.getElementById("horario-contenedor");
 const diasHorario = Array.from(document.querySelectorAll("[data-dia-horario]"));
 
@@ -1444,7 +1494,6 @@ if (contenedorHorario && diasHorario.length) {
     });
   }
 }
-
 
 const logoFooterSticker = document.querySelector("[data-sticker-footer]");
 
@@ -1491,14 +1540,19 @@ if (ranurasResenas.length && contenedoresResenas.length && plantillasResenas.len
     return candidatas[Math.floor(Math.random() * candidatas.length)];
   };
 
+  const indiceInicial = (posicion) =>
+    plantillasResenas.findIndex((plantilla) => plantilla.dataset.inicial === String(posicion));
+
   const crearResena = (contenedor, indice) => {
     const resena = plantillasResenas[indice].cloneNode(true);
+    resena.removeAttribute("data-inicial");
     contenedor.appendChild(resena);
     return resena;
   };
 
   contenedoresResenas.forEach((contenedor, posicion) => {
-    const indice = elegirIndiceResena();
+    const fijo = indiceInicial(posicion);
+    const indice = fijo !== -1 ? fijo : elegirIndiceResena();
     resenasMostradas[posicion] = indice;
     crearResena(contenedor, indice);
   });

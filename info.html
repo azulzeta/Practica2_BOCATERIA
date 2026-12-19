@@ -65,9 +65,10 @@
   <header
     id="cabecera"
     data-scrolling="false"
+    data-menu-open="false"
     class="fixed inset-x-0 top-0 z-50 isolate px-margen pt-6 after:pointer-events-none after:absolute after:inset-x-0 after:top-0 after:-bottom-3 after:z-0 after:bg-negro/1 after:opacity-0 after:transition-opacity after:duration-300 data-[scrolling=true]:after:opacity-100 md:pt-8 md:after:-bottom-5">
 
-    <div class="relative z-10 flex items-center justify-between">
+    <div class="relative z-10 flex items-center justify-between gap-4">
 
       <a
         href="index.html#inicio"
@@ -89,8 +90,8 @@
 
             <li class="w-full md:w-auto">
               <a
-                href="index.html#carta"
-                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                href="index.html"
+                class="enlace-menu flex h-14 w-full items-center justify-start whitespace-nowrap rounded-full bg-chicle px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
                 Carta
               </a>
             </li>
@@ -98,7 +99,7 @@
             <li class="w-full md:w-auto">
               <a
                 href="index.html#galeria"
-                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                class="enlace-menu flex h-14 w-full items-center justify-start whitespace-nowrap rounded-full bg-azulon px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
                 Galería
               </a>
             </li>
@@ -106,7 +107,7 @@
             <li class="w-full md:w-auto">
               <a
                 href="index.html#servilleta"
-                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                class="enlace-menu flex h-14 w-full items-center justify-start whitespace-nowrap rounded-full bg-tomate px-6 font-texto text-base font-semibold uppercase text-blanco transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
                 Servilletas
               </a>
             </li>
@@ -115,7 +116,7 @@
               <a
                 href="info.html"
                 aria-current="page"
-                class="enlace-menu flex h-14 w-full items-center justify-start rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
+                class="enlace-menu flex h-14 w-full items-center justify-start whitespace-nowrap rounded-full bg-gris px-6 font-texto text-base font-semibold uppercase text-negro transition-[transform,opacity,filter] duration-700 ease-out hover:brightness-110 focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-negro md:h-11 md:w-48 md:translate-y-0 md:justify-center md:px-4 md:opacity-100 md:transition">
                 Información
               </a>
             </li>
@@ -650,71 +651,71 @@
 
       <div id="resenas-plantillas" class="hidden" aria-hidden="true">
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-chicle will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“El bocata de calamares es de otro planeta. Salí con la servilleta hecha un cuadro y con ganas de repetir.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Lucía, vecina de siempre</p>
-          </div>
-        </article>
+  <article class="absolute inset-0 rounded-3xl border-10 border-chicle will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“El bocata de calamares es de otro planeta. Salí con la servilleta hecha un cuadro y con ganas de repetir.”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Lucía, vecina de siempre</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-tomate bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Barra crujiente, guiso a fuego lento y cero postureo. Así tiene que ser un bar de verdad.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Marcos, estudiante</p>
-          </div>
-        </article>
+  <article data-inicial="0" class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Salí con el estómago tan contento que puse un 10 en la entrega de Lucía y Álvaro”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Adrián Cano, profesor de web</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Vengo desde hace treinta años y sigue sabiendo igual de bien. Lo de las sobremesas sin reloj es verdad.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Don Anselmo, cliente fijo</p>
-          </div>
-        </article>
+  <article class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Vengo desde hace treinta años y sigue sabiendo igual de bien. Lo de las sobremesas sin reloj es verdad.”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Don Anselmo, cliente fijo</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-chicle bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Bocatas enormes, trato de barrio y un ambiente que te hace sentir en casa desde que cruzas la puerta.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Carmen, artista</p>
-          </div>
-        </article>
+  <article data-inicial="1" class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-chicle bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Can I use this sandwich for a red carpet??”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Karla Sofía Gascón, actriz</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-chicle bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Fui a por un bocadillo rápido y me quedé toda la tarde charlando con medio barrio. Volveré mañana.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Javi, repartidor</p>
-          </div>
-        </article>
+  <article class="absolute inset-0 rounded-3xl border-10 border-tomate will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-chicle bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Fui a por un bocadillo rápido y me quedé toda la tarde charlando con medio barrio. Volveré mañana.”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Javi, repartidor</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-chicle will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-tomate bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“El de lomo con pimientos me ha arreglado la semana. Y encima te garabateas la servilleta mientras esperas.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Irene, diseñadora</p>
-          </div>
-        </article>
+  <article data-inicial="2" class="absolute inset-0 rounded-3xl border-10 border-chicle will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-tomate bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Ayude a unos chavalines a subir un armario a casa, y después me metí un bocadillo entre pecho y espalda.”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Isaac, padre de familia</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-gris will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Cocina honesta, sin prisas ni poses. Se nota que llevan desde 1960 haciendo las cosas bien.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Paloma, vecina</p>
-          </div>
-        </article>
+  <article class="absolute inset-0 rounded-3xl border-10 border-gris will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-azulon bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Cocina honesta, sin prisas ni poses. Se nota que llevan desde 1960 haciendo las cosas bien.”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Paloma, vecina</p>
+    </div>
+  </article>
 
-        <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
-          <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-gris bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
-            <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
-            <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Mancha, mancha y más mancha. Salí con la camiseta perdida y con la barriga feliz. Lo recomiendo mil.”</p>
-            <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Álvaro, turista con suerte</p>
-          </div>
-        </article>
+  <article class="absolute inset-0 rounded-3xl border-10 border-azulon will-change-transform">
+    <div class="flex size-full flex-col justify-center gap-2 rounded-[0.875rem] border-4 border-gris bg-[#D9D9D9] px-5 py-3 text-negro md:flex-row md:items-center md:gap-8 md:px-10">
+      <p class="m-0 shrink-0 text-lg tracking-widest text-tomate md:text-2xl">★★★★★</p>
+      <p class="m-0 line-clamp-3 flex-1 font-texto text-base font-semibold leading-snug md:text-xl">“Mancha, mancha y más mancha. Salí con la camiseta perdida y con la barriga feliz. Lo recomiendo mil.”</p>
+      <p class="m-0 shrink-0 font-texto text-sm font-semibold uppercase md:text-base">Álvaro, turista con suerte</p>
+    </div>
+  </article>
 
-      </div>
+</div>
 
       <div class="flex min-h-[clamp(18rem,44svh,34rem)] w-full items-end justify-center pt-[clamp(14rem,38svh,30rem)] pb-0 text-center">
         <p class="m-0 font-visita text-[clamp(2rem,5.5vw,4.5rem)] font-bold leading-none text-tomate">
