@@ -138,12 +138,16 @@ if (botonMenu && enlacesMenu) {
   botonMenu.addEventListener("click", () => establecerMenu(!menuAbierto()));
 
   itemsMenu.forEach((enlace) => {
-    enlace.addEventListener("click", () => {
-      if (menuAbierto()) {
-        establecerMenu(false);
-      }
-    });
+  enlace.addEventListener("click", () => {
+    const href = enlace.getAttribute("href") || "";
+    if (menuAbierto()) {
+      establecerMenu(false);
+    }
+    if (href === "index.html" || href === "./index.html" || href === "/") {
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
   });
+});
 
   document.addEventListener("keydown", (evento) => {
     if (evento.key === "Escape" && menuAbierto()) {
