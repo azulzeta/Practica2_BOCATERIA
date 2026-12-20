@@ -2,6 +2,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 const cabecera = document.getElementById("cabecera");
 const fondo = document.getElementById("fondo-servilleta");
+const fondoPista = document.getElementById("fondo-servilleta-pista");
 const barraProgresoRelleno = document.getElementById("barra-progreso-relleno");
 const botonMenu = document.getElementById("boton-menu");
 const iconoAbrir = document.getElementById("icono-menu-abrir");
@@ -176,6 +177,64 @@ if (cabecera) {
 
 let finAnimacionInicio = 0;
 
+const FACTOR_FONDO = 0.3;
+const SUAVIZADO_FONDO = 0.1;
+const ESCALA_TESELA = 1.3;
+
+let altoTesela = 0;
+let desplazamientoFondoObjetivo = 0;
+let desplazamientoFondoActual = 0;
+let anchoMedidoFondo = 0;
+
+const imagenFondo = new Image();
+
+const aplicarFondoY = (valor) => {
+  if (!fondoPista || !altoTesela) return;
+  fondoPista.style.transform = `translate3d(0, ${-(valor % altoTesela)}px, 0)`;
+};
+
+const medirFondo = () => {
+  if (!fondo || !fondoPista || !imagenFondo.naturalWidth) return;
+
+  const anchoTesela = Math.max(
+    window.innerWidth,
+    Math.min(1440, Math.max(1000, fondo.clientHeight * ESCALA_TESELA))
+  );
+
+  altoTesela = anchoTesela * (imagenFondo.naturalHeight / imagenFondo.naturalWidth);
+  anchoMedidoFondo = window.innerWidth;
+
+  fondoPista.style.backgroundSize = `${anchoTesela}px auto`;
+  fondoPista.style.height = `${fondo.clientHeight + altoTesela}px`;
+
+  desplazamientoFondoActual = desplazamientoFondoObjetivo;
+  aplicarFondoY(desplazamientoFondoActual);
+};
+
+if (fondo && fondoPista) {
+  imagenFondo.addEventListener("load", medirFondo, { once: true });
+  imagenFondo.src = "media/img/servilleta-fondo.png";
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth !== anchoMedidoFondo) medirFondo();
+  });
+
+  window.addEventListener("orientationchange", () => {
+    window.setTimeout(medirFondo, 250);
+  });
+
+  gsap.ticker.add(() => {
+    if (!altoTesela) return;
+
+    const diferencia = desplazamientoFondoObjetivo - desplazamientoFondoActual;
+    if (Math.abs(diferencia) < 0.05) return;
+
+    const paso = 1 - Math.pow(1 - SUAVIZADO_FONDO, gsap.ticker.deltaRatio());
+    desplazamientoFondoActual += diferencia * paso;
+    aplicarFondoY(desplazamientoFondoActual);
+  });
+}
+
 const obtenerScrollActual = () => {
   if (window.lenis && typeof window.lenis.scroll === "number") {
     return window.lenis.scroll;
@@ -191,9 +250,7 @@ const actualizarProgresoScroll = (scroll = obtenerScrollActual()) => {
 };
 
 const moverFondo = (scroll) => {
-  if (fondo) {
-    fondo.style.backgroundPositionY = `${-Math.max(0, scroll - finAnimacionInicio)}px`;
-  }
+  desplazamientoFondoObjetivo = Math.max(0, scroll - finAnimacionInicio) * FACTOR_FONDO;
   actualizarProgresoScroll(scroll);
 };
 
